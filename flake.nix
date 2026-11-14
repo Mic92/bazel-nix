@@ -23,9 +23,13 @@
         let
           bazelNix = pkgs.callPackage ./nix { };
         in
-        lib.genAttrs [ "bant" "envoy" "perf_data_converter" ] (
-          name: bazelNix.callPackage ./examples/${name}/package.nix { }
-        )
+        lib.genAttrs [
+          "bant"
+          "envoy"
+          "perf_data_converter"
+          "protoc-gen-js"
+          "verible"
+        ] (name: bazelNix.callPackage ./examples/${name}/package.nix { })
       );
 
       formatter = forAllSystems (

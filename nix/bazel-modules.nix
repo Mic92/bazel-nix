@@ -7,6 +7,7 @@
   abseil-cpp,
   boringssl,
   gflags,
+  nlohmann_json,
   protobuf,
   protoc-gen-validate,
   re2,
@@ -33,6 +34,9 @@ lib.fix (self: {
     targets = [ "//:gflags" ];
     libraries = [ "gflags" ];
   };
+
+  # Headers only.
+  nlohmann_json = mkBazelModule { package = nlohmann_json; };
 
   protobuf = mkBazelModule {
     package = protobuf;
