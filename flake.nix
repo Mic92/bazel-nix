@@ -26,6 +26,7 @@
         lib.genAttrs [
           "bant"
           "envoy"
+          "jaxlib"
           "perf_data_converter"
           "protoc-gen-js"
           "verible"
