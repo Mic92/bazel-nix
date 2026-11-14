@@ -5,40 +5,59 @@ individually fetched downloads and libraries from nixpkgs.
 
 Working name. Local only.
 
-## Pieces
+## Use
 
-- `nix/build-bazel.nix` runs Bazel in the sandbox against a repository
-  cache that `nix/repository-cache.nix` assembles from one `fetchurl` per
-  file. The list of files is `downloads.json`, written by the record script.
-- `nix/system-module.nix` turns the source of a Bazel module into a
-  stand-in for the nixpkgs package of the same library, used through
-  `--override_module`. The BUILD files stay, so all labels, `.bzl` files and
-  `.proto` files are where projects expect them. Only the C++ rules are
-  swapped: a library offers the installed headers and libraries, a binary
-  is the installed program. The module's own dependencies are cut down to
-  the ones named, since it builds nothing.
-- Sources that have no usable Bazel files (zlib, gflags) get their targets
-  listed by hand.
+```nix
+{ buildBazelPackage, bazelModules, fetchFromGitHub }:
+buildBazelPackage (finalAttrs: {
+  pname = "bant";
+  version = "0.3.7";
+  src = fetchFromGitHub { ... };
+
+  bazelLock = ./.;
+  bazelTargets = [ "//bant:bant" ];
+  bazelFlags = [ "--compilation_mode=opt" ];
+
+  systemModules = with bazelModules; [ abseil-cpp re2 protobuf ];
+  unusedModules = [ "rules_kotlin" ];
+
+  installPhase = "install -Dm755 bazel-bin/bant/bant $out/bin/bant";
+})
+```
+
+`buildBazelPackage` takes what `stdenv.mkDerivation` takes, with
+`finalAttrs` and `overrideAttrs` working as usual.
+
+- `bazelLock` is a directory with `downloads.json` and
+  `MODULE.bazel.lock`. `nix run .#bant.record -- examples/bant` writes both
+  in seconds: it unpacks and patches the source like the build, lets Bazel
+  analyse the targets with network access, and notes every download with
+  its URL and hash. Nix fetches each one separately, so there is no hash to
+  maintain and an update refetches only what changed.
+- `systemModules` lists libraries to take from nixpkgs. `bazelModules` has
+  them ready, and stand-ins that others need follow by themselves.
+  `mkBazelModule` makes new ones from a package: the module source stays,
+  with its labels, `.bzl` and `.proto` files, and only the C++ rules are
+  swapped for ones giving the installed headers, libraries and programs.
 - `unusedModules` empties modules of the dependency graph that the build
   never loads from.
 
-## Recording
+Against `buildBazelPackage` of nixpkgs:
 
-In the project source, with network access:
-
-    nix develop .#bant -c $(nix build .#bant.record --print-out-paths) examples/bant
-
-This builds once with an empty cache and writes `downloads.json` and
-`MODULE.bazel.lock`. URLs come from the lockfile, the registry's
-`source.json` files and Bazel's log of repository rules. A download whose
-URL cannot be found fails the recording.
+| | nixpkgs | here |
+|---|---|---|
+| downloads | one fixed-output derivation with everything | one `fetchurl` per file |
+| hash | by hand, changes with Bazel and with nixpkgs | none, the lock lists them |
+| update | refetch all | `nix run .#pkg.record`, refetch what changed |
+| libraries | built from Bazel's sources | `systemModules` from nixpkgs |
+| attributes | `fetchAttrs` and `buildAttrs` | those of `mkDerivation` |
 
 ## Findings
 
 | | actions | downloads |
 |---|---|---|
 | bant, all from Bazel's registry | 192 | 200 files, 40 MB |
-| bant, abseil and re2 from nixpkgs | 50 | 141 files, 15 MB |
+| bant, abseil, re2 and protobuf from nixpkgs | 50 | 107 files, 3.3 MB |
 | perf_to_profile, all from Bazel's registry | not finished | 86 MB or more |
 | perf_to_profile, protobuf, abseil, BoringSSL, gflags, zlib from nixpkgs | 45 | 123 files, 3.7 MB |
 
@@ -55,7 +74,9 @@ URL cannot be found fails the recording.
 - rules_kotlin (22 MB) arrives through protobuf and rules_java and
   registers a toolchain, which is enough to fetch it.
 - Bazel 8 loads its proto rules from the protobuf module in every build,
-  so protobuf cannot be emptied. bant's remaining 11 MB are that.
+  so protobuf cannot be emptied. bant lists the stand-in for that reason.
+- Envoy with nothing replaced: 1,272 files, 1.6 GB, a lockfile of 2,848
+  lines, and one download without a fixed content (the list of Go releases).
 - nixpkgs installs no `protoc-gen-cpp`. The stand-in's proto toolchain
   uses the generator built into protoc.
 - Stand-ins use the `cc_library` of rules_cc and keep the visibility of

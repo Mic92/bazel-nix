@@ -1,42 +1,31 @@
 {
   lib,
-  callPackage,
+  buildBazelPackage,
+  bazelModules,
   fetchFromGitHub,
-  abseil-cpp,
-  re2,
 }:
-let
-  systemModule = callPackage ../../nix/system-module.nix { };
-in
-callPackage ../../nix/build-bazel.nix { } rec {
+buildBazelPackage (finalAttrs: {
   pname = "bant";
   version = "0.3.7";
 
   src = fetchFromGitHub {
     owner = "hzeller";
     repo = "bant";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-AYjf4a5fKPEIQzFWGTDF2MGkVwZ5o7AP7I43whgcaMs=";
   };
 
-  recorded = ./.;
-  systemModules = {
-    abseil-cpp = systemModule {
-      package = abseil-cpp;
-      libraries = [ "absl_*" ];
-    };
-    re2 = systemModule {
-      package = re2;
-      moduleDeps = [ "abseil-cpp" ];
-      libraries = [ "re2" ];
-    };
-  };
-  unusedModules = [ "rules_kotlin" ];
-  targets = [ "//bant:bant" ];
-  bazelFlags = [
-    "-c"
-    "opt"
+  bazelLock = ./.;
+  bazelTargets = [ "//bant:bant" ];
+  bazelFlags = [ "--compilation_mode=opt" ];
+
+  systemModules = with bazelModules; [
+    abseil-cpp
+    re2
+    # bant has no .proto files. Bazel loads its proto rules from here.
+    protobuf
   ];
+  unusedModules = [ "rules_kotlin" ];
 
   installPhase = ''
     runHook preInstall
@@ -46,13 +35,13 @@ callPackage ../../nix/build-bazel.nix { } rec {
 
   doInstallCheck = true;
   installCheckPhase = ''
-    $out/bin/bant -V 2>&1 | grep -F ${version}
+    $out/bin/bant -V 2>&1 | grep -F ${finalAttrs.version}
   '';
 
   meta = {
-    description = "Navigate and edit Bazel build files";
+    description = "Navigate, refactor and clean up Bazel projects";
     homepage = "https://github.com/hzeller/bant";
     license = lib.licenses.gpl3Only;
     mainProgram = "bant";
   };
-}
+})
