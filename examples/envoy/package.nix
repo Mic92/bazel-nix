@@ -96,12 +96,14 @@ buildBazelPackage {
     "--compilation_mode=opt"
     # What --config=gcc sets, without its platform for remote execution.
     "--copt=-fno-debug-types-section"
-    "--copt=-Wno-error=restrict"
-    "--copt=-Wno-error=uninitialized"
     "--cxxopt=-Wno-missing-requires"
     "--cxxopt=-Wno-dangling-reference"
     "--cxxopt=-Wno-nonnull-compare"
     "--cxxopt=-Wno-trigraphs"
+    # Envoy sets -Werror in the rules, after --copt. A newer GCC than
+    # upstream tests finds new warnings; these flags come last.
+    "--per_file_copt=.*@-Wno-error"
+    "--host_per_file_copt=.*@-Wno-error"
     # The toolchains that were dropped set the standard.
     "--cxxopt=-std=c++20"
     "--host_cxxopt=-std=c++20"
