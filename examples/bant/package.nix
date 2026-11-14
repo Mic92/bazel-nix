@@ -2,7 +2,12 @@
   lib,
   callPackage,
   fetchFromGitHub,
+  abseil-cpp,
+  re2,
 }:
+let
+  systemModule = callPackage ../../nix/system-module.nix { };
+in
 callPackage ../../nix/build-bazel.nix { } rec {
   pname = "bant";
   version = "0.3.7";
@@ -16,6 +21,20 @@ callPackage ../../nix/build-bazel.nix { } rec {
 
   downloads = ./downloads.json;
   lockFile = ./MODULE.bazel.lock;
+  systemModules = {
+    abseil-cpp = systemModule {
+      name = "abseil-cpp";
+      package = abseil-cpp;
+      targets = ../../modules/abseil-cpp.json;
+      libraries = [ "absl_*" ];
+    };
+    re2 = systemModule {
+      name = "re2";
+      package = re2;
+      targets = ../../modules/re2.json;
+      libraries = [ "re2" ];
+    };
+  };
   targets = [ "//bant:bant" ];
   bazelFlags = [
     "-c"

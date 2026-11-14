@@ -16,6 +16,8 @@
   downloads,
   # MODULE.bazel.lock matching the downloads, if the source has none.
   lockFile ? null,
+  # Bazel module name -> stand-in made by system-module.nix.
+  systemModules ? { },
   targets,
   bazelFlags ? [ ],
   installPhase,
@@ -23,12 +25,14 @@
 }@args:
 let
   cache = callPackage ./repository-cache.nix { } downloads;
+  overrides = lib.mapAttrsToList (name: module: "--override_module=${name}=${module}") systemModules;
 in
 stdenv.mkDerivation (
   removeAttrs args [
     "downloads"
     "lockFile"
     "targets"
+    "systemModules"
     "bazelFlags"
   ]
   // {
@@ -52,14 +56,16 @@ stdenv.mkDerivation (
         --lockfile_mode=error \
         --jobs=$NIX_BUILD_CORES \
         --curses=no \
-        ${lib.escapeShellArgs (bazelFlags ++ targets)}
+        ${lib.escapeShellArgs (overrides ++ bazelFlags ++ targets)}
       runHook postBuild
     '';
 
     inherit installPhase;
 
     passthru = (args.passthru or { }) // {
-      inherit cache;
+      inherit cache systemModules;
+      # Flags for the recording run outside the sandbox.
+      overrideFlags = lib.concatStringsSep " " overrides;
     };
   }
 )
