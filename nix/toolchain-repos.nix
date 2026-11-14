@@ -4,12 +4,42 @@
   lib,
   runCommand,
   stdenv,
+  autoPatchelfHook,
+  unzip,
+  zlib,
 }:
 let
   triple = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux-gnu";
   javaSuffix = lib.optionalString stdenv.hostPlatform.isAarch64 "_aarch64";
 in
 rec {
+  # An archive of prebuilt programs, unpacked and made to run on NixOS.
+  # For repositories that hold tools of a rule set, which Bazel would
+  # unpack as they are.
+  prebuilt =
+    { name, src }:
+    stdenv.mkDerivation {
+      name = "bazel-repo-${name}";
+      inherit src;
+      sourceRoot = ".";
+      nativeBuildInputs = [
+        autoPatchelfHook
+        unzip
+      ];
+      buildInputs = [
+        stdenv.cc.cc.lib
+        zlib
+      ];
+      dontConfigure = true;
+      dontBuild = true;
+      installPhase = ''
+        mkdir $out
+        cp -r . $out
+        rm -f $out/env-vars
+        touch $out/REPO.bazel
+      '';
+    };
+
   # repositoryOverrides making rules_java use a JDK of nixpkgs where it
   # would download the remote JDK of that major version.
   jdkOverrides = jdk: {

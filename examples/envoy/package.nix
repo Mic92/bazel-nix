@@ -5,6 +5,7 @@
   bazelModules,
   bazelToolchainRepos,
   fetchFromGitHub,
+  fetchurl,
   python3,
   jdk25_headless,
   python312,
@@ -49,6 +50,14 @@ buildBazelPackage {
     // bazelToolchainRepos.pythonOverrides python312
     // bazelToolchainRepos.rustOverrides rustPackages
     // {
+      # ijar and singlejar, built for other distributions.
+      "rules_java++toolchains+remote_java_tools_linux" = bazelToolchainRepos.prebuilt {
+        name = "java_tools_linux";
+        src = fetchurl {
+          url = "https://mirror.bazel.build/bazel_java_tools/releases/java/v21.0/java_tools_linux-v21.0.zip";
+          sha256 = "cf585d7dddf524672815bb09d92bcc8a54f55e5ee7b7e5c862756b6e5ef1be1d";
+        };
+      };
       # Headers for the Rust bindings, which are generated for the host only.
       "envoy_toolshed++sysroot_extension+sysroot_linux_amd64" = bazelToolchainRepos.sysroot;
       "envoy_toolshed++sysroot_extension+sysroot_linux_arm64" = bazelToolchainRepos.sysroot;
@@ -58,6 +67,8 @@ buildBazelPackage {
   # version, so it is written anew for the Rust of nixpkgs.
   recordedFiles = [ "Cargo.Bazel.envoy.lock" ];
   recordEnv.CARGO_BAZEL_REPIN = "true";
+
+  toolPackages = [ python312 ];
 
   nativeBuildInputs = [
     python3
@@ -91,6 +102,9 @@ buildBazelPackage {
     "--cxxopt=-Wno-dangling-reference"
     "--cxxopt=-Wno-nonnull-compare"
     "--cxxopt=-Wno-trigraphs"
+    # The toolchains that were dropped set the standard.
+    "--cxxopt=-std=c++20"
+    "--host_cxxopt=-std=c++20"
     "--@proxy-wasm-cpp-host//bazel:engine=disabled"
     "--define=tcmalloc=disabled"
     "--allow_yanked_versions=all"

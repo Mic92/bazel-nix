@@ -16,6 +16,8 @@
 #                  as the lockfile of crate_universe when the Rust
 #                  version differs. Kept beside the lock and put back in
 #                  the build.
+#   toolPackages   packages whose programs actions find in /bin and
+#                  /usr/bin, besides a shell and the tools of stdenv.
 #   recordEnv      environment variables for the recording only.
 #   dropExtensions names that MODULE.bazel binds use_extension results
 #                  to. Their tags and repositories are removed, so the
@@ -39,6 +41,11 @@
   bazel_8,
   bazelRepositoryCache,
   bazel-buildtools,
+  bubblewrap,
+  buildEnv,
+  which,
+  unzip,
+  zip,
   bash,
   python3,
   runCommand,
@@ -57,6 +64,7 @@ lib.extendMkDerivation {
     "dropToolchains"
     "recordedFiles"
     "recordEnv"
+    "toolPackages"
   ];
 
   extendDrvArgs =
@@ -72,6 +80,7 @@ lib.extendMkDerivation {
       dropToolchains ? [ ],
       recordedFiles ? [ ],
       recordEnv ? { },
+      toolPackages ? [ ],
       unusedModules ? [ ],
       bazel ? bazel_8,
       ...
@@ -108,6 +117,33 @@ lib.extendMkDerivation {
         ++ lib.mapAttrsToList (name: path: "--override_repository=${name}=${path}") (
           lib.genAttrs unusedRepositories (_: emptyRepository) // repositoryOverrides
         );
+      # The bash of nixpkgs sets PATH to /no-such-path when it is unset,
+      # where others fall back to /bin and /usr/bin. Actions without an environment
+      # count on that.
+      shell = runCommand "bazel-shell" { } ''
+        mkdir -p $out/bin
+        for name in bash sh; do
+          cat > $out/bin/$name <<'EOF'
+        #!${lib.getExe bash}
+        if [ "$PATH" = /no-such-path ]; then export PATH=/bin:/usr/bin; fi
+        exec -a "$0" ${lib.getExe bash} "$@"
+        EOF
+          chmod +x $out/bin/$name
+        done
+      '';
+      tools = buildEnv {
+        name = "bazel-tools";
+        ignoreCollisions = true;
+        paths = [
+          shell
+          which
+          unzip
+          zip
+        ]
+        ++ stdenv.initialPath
+        ++ toolPackages;
+        pathsToLink = [ "/bin" ];
+      };
       emptyRepository = runCommand "bazel-repo-empty" { } ''
         mkdir $out
         touch $out/REPO.bazel
@@ -183,7 +219,22 @@ lib.extendMkDerivation {
           # Bazel adds to its cache, so it gets a writable directory of links.
           cp -rs ${cache} $NIX_BUILD_TOP/repository-cache
           chmod -R u+w $NIX_BUILD_TOP/repository-cache
-          bazel --output_user_root=$NIX_BUILD_TOP/bazel build \
+          # Rule sets and their launcher scripts start with #!/usr/bin/env
+          # or #!/bin/bash, and projects that fix PATH for actions set it to
+          # /bin:/usr/bin. The sandbox of Nix has neither, so Bazel runs in
+          # a root directory where both hold the usual tools.
+          ${lib.getExe bubblewrap} \
+            --ro-bind /nix /nix \
+            --bind "$NIX_BUILD_TOP" "$NIX_BUILD_TOP" \
+            --dev-bind /dev /dev \
+            --bind /proc /proc \
+            --ro-bind /etc /etc \
+            --dir /tmp \
+            --ro-bind ${tools}/bin /bin \
+            --ro-bind ${tools}/bin /usr/bin \
+            --chdir "$PWD" \
+            --die-with-parent \
+            bazel --output_user_root=$NIX_BUILD_TOP/bazel build \
             --repository_cache=$NIX_BUILD_TOP/repository-cache \
             --lockfile_mode=error \
             "''${bazelArgs[@]}" \
