@@ -8,6 +8,7 @@
   lib,
   stdenvNoCC,
   python3,
+  bazel-buildtools,
 }:
 {
   package,
@@ -29,6 +30,10 @@
   # bazel_skylib and platforms. All other dependencies of the module are
   # dropped, since it builds nothing.
   ruleSets ? [ ],
+  # Whether libraries of the module are the installed ones. Otherwise only
+  # the programs named in binaries are, through installed_binary of
+  # //bazel_nix:cc.bzl.
+  swapLibraries ? true,
   # Shell commands changing the source first.
   prepare ? "",
 }:
@@ -39,7 +44,10 @@ stdenvNoCC.mkDerivation {
   name = "bazel-module-${name}-${package.version}";
   src = if targets == [ ] then src else null;
   dontUnpack = targets != [ ];
-  nativeBuildInputs = [ python3 ];
+  nativeBuildInputs = [
+    python3
+    bazel-buildtools
+  ];
   dontConfigure = true;
   dontBuild = true;
   dontFixup = true;
@@ -48,8 +56,12 @@ stdenvNoCC.mkDerivation {
     PYTHONPATH=${../.} python3 -m bazel_nix.standin \
       --source . \
       ${lib.optionalString (targets != [ ]) (flag "--name" name)} \
-      --include ${lib.getDev package}/include \
-      --lib ${lib.getLib package}/lib \
+      ${
+        if swapLibraries then
+          "--include ${lib.getDev package}/include --lib ${lib.getLib package}/lib"
+        else
+          "--keep-rules"
+      } \
       ${lib.concatStringsSep " " (
         map (flag "--target") targets
         ++ map (flag "--library") libraries

@@ -1,0 +1,174 @@
+"""Structural edits of Bazel files, done by buildozer.
+
+As a program it edits the MODULE.bazel of a project:
+
+    python3 -m bazel_nix.edit --drop-extension go_sdk --drop-toolchains @llvm_toolchain//:all
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+CC_RULES = ["cc_library", "cc_binary", "cc_test", "cc_shared_library"]
+MODULE = "//MODULE.bazel"
+
+
+def buildozer(root: Path, commands: list[str], targets: list[str]) -> list[str]:
+    """Run commands on targets and return what they print."""
+    if not targets:
+        return []
+    result = subprocess.run(
+        [
+            os.environ.get("BUILDOZER", "buildozer"),
+            "-root_dir",
+            str(root),
+            *commands,
+            *targets,
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    # 3 says that nothing had to change.
+    if result.returncode not in (0, 3):
+        sys.exit(f"buildozer {commands} {targets}: {result.stderr.strip()}")
+    return result.stdout.splitlines()
+
+
+def calls(root: Path, kind: str) -> list[tuple[str, str]]:
+    """Target and text of every call of a function in MODULE.bazel."""
+    found = []
+    for line in buildozer(root, ["print startline"], [f"{MODULE}:%{kind}"]):
+        target = f"{MODULE}:%{line.strip()}"
+        text = "\n".join(buildozer(root, ["print rule"], [target]))
+        found.append((target, text))
+    return found
+
+
+def kinds(root: Path) -> set[str]:
+    return {line.strip() for line in buildozer(root, ["print kind"], [f"{MODULE}:all"])}
+
+
+def delete(root: Path, targets: list[str]) -> None:
+    # Line numbers move with every deletion, so the last one goes first.
+    for target in sorted(
+        targets, key=lambda item: int(item.rpartition("%")[2]), reverse=True
+    ):
+        buildozer(root, ["delete"], [target])
+
+
+def drop_extension(root: Path, name: str) -> None:
+    """Remove the tags and repositories of the extension bound to a name.
+
+    The use_extension line stays. Bazel does not evaluate an extension
+    that nothing is taken from.
+    """
+    tags = [f"{MODULE}:%{kind}" for kind in kinds(root) if kind.startswith(f"{name}.")]
+    buildozer(root, ["delete"], tags)
+    used = [
+        target
+        for target, text in calls(root, "use_repo")
+        if text.split("(", 1)[1].lstrip().startswith(name)
+    ]
+    if not tags and not used:
+        sys.exit(f"MODULE.bazel takes nothing from an extension called {name}")
+    delete(root, used)
+
+
+def drop_toolchains(root: Path, label: str) -> None:
+    """Remove the register_toolchains call that names a label."""
+    found = [
+        target
+        for target, text in calls(root, "register_toolchains")
+        if f'"{label}"' in text
+    ]
+    if not found:
+        sys.exit(f"MODULE.bazel registers no toolchains {label}")
+    delete(root, found)
+
+
+def reduced_module(root: Path, keep: list[str]) -> tuple[str, list[str]]:
+    """A MODULE.bazel with only the module and the named dependencies.
+
+    Also returns the names the dependencies go by in the module.
+    """
+
+    def attributes(target: str, names: list[str]) -> list[dict[str, str]]:
+        rows = buildozer(root, [f"print {' '.join(names)}"], [target])
+        return [
+            {
+                name: value
+                for name, value in zip(names, row.split(), strict=True)
+                if value != "(missing)"
+            }
+            for row in rows
+        ]
+
+    def call(function: str, values: dict[str, str]) -> str:
+        arguments = ", ".join(
+            f"{name} = {json.dumps(value)}" for name, value in values.items()
+        )
+        return f"{function}({arguments})"
+
+    module = attributes(f"{MODULE}:%module", ["name", "repo_name"])
+    lines = [call("module", module[0] if module else {}), ""]
+    repos = []
+    for dep in attributes(
+        f"{MODULE}:%bazel_dep", ["name", "version", "repo_name", "dev_dependency"]
+    ):
+        if dep["name"] in keep and dep.pop("dev_dependency", "False") != "True":
+            lines.append(call("bazel_dep", dep))
+            repos.append(dep.get("repo_name", dep["name"]))
+    return "\n".join(lines) + "\n", repos
+
+
+def swap_cc_rules(root: Path, path: str) -> None:
+    """Make the BUILD and .bzl files load the C++ rules from another file."""
+    files = [*root.rglob("BUILD.bazel"), *root.rglob("BUILD"), *root.rglob("*.bzl")]
+    for file in files:
+        if not file.is_file():
+            continue
+        text = file.read_text()
+        loaded = [
+            rule
+            for rule in CC_RULES
+            if re.search(rf'^load\([^)]*"{rule}"', text, re.MULTILINE)
+        ]
+        if loaded:
+            target = f"//{file.relative_to(root).as_posix()}:__pkg__"
+            buildozer(root, [f"replace_load {path} {' '.join(loaded)}"], [target])
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Edit the MODULE.bazel of a project.")
+    parser.add_argument("--root", type=Path, default=Path())
+    parser.add_argument(
+        "--drop-extension",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="name a use_extension result is bound to; its tags and repositories go",
+    )
+    parser.add_argument(
+        "--drop-toolchains",
+        action="append",
+        default=[],
+        metavar="LABEL",
+        help="label in a register_toolchains call, which goes",
+    )
+    args = parser.parse_args()
+    for name in args.drop_extension:
+        drop_extension(args.root, name)
+    for label in args.drop_toolchains:
+        drop_toolchains(args.root, label)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

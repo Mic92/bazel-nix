@@ -10,6 +10,9 @@ lib.makeScope newScope (self: {
   # Stand-ins ready to be listed in systemModules.
   bazelModules = lib.recurseIntoAttrs (self.callPackage ./bazel-modules.nix { });
 
+  # Stand-ins for downloaded SDKs, for repositoryOverrides.
+  bazelToolchainRepos = self.callPackage ./toolchain-repos.nix { };
+
   # A --repository_cache directory from a downloads.json.
   bazelRepositoryCache = self.callPackage ./repository-cache.nix { };
 })

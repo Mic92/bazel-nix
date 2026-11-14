@@ -864,10 +864,6 @@
     "sha256": "e375d5d6e9a6ca59b0cb38b0540bc9a05b6aa926d322f2de268ad267a2ee74c0"
   },
   {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.37.0/MODULE.bazel",
-    "sha256": "d1327ba0907d0275ed5103bfbbb13518f6c04955b402213319d0d6c0ce9839d4"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/gazelle/0.39.1/MODULE.bazel",
     "sha256": "1fa3fefad240e535066fd0e6950dfccd627d36dc699ee0034645e51dbde3980f"
   },
@@ -880,10 +876,6 @@
     "sha256": "ecd19ebe9f8e024e1ccffb6d997cc893a974bcc581f1ae08f386bdd448b10687"
   },
   {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.46.0/MODULE.bazel",
-    "sha256": "3dec215dacf2427df87b524a2c99da387882a18d753f0b1b38675992bd0a99c6"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/gazelle/0.47.0/MODULE.bazel",
     "sha256": "b61bb007c4efad134aa30ee7f4a8e2a39b22aa5685f005edaa022fbd1de43ebc"
   },
@@ -894,10 +886,6 @@
   {
     "url": "https://bcr.bazel.build/modules/gazelle/0.54.0/MODULE.bazel",
     "sha256": "10620287bdf57c55c2321ed5a387ade11c7187aba444fdec583c9f21c3263f45"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.54.0/patches/module_dot_bazel_version.patch",
-    "sha256": "6a93d355ba0ff944784ad313e45a7818320a4d000b8abbc6b9f761252b61eed9"
   },
   {
     "url": "https://bcr.bazel.build/modules/gazelle/0.54.0/source.json",
@@ -1704,22 +1692,6 @@
     "sha256": "9f25044d646c9c1b1e03b25aa3818bf5250078eabadbd213ea940262dba99471"
   },
   {
-    "url": "https://bcr.bazel.build/modules/protoc-gen-validate/1.0.4.bcr.2/MODULE.bazel",
-    "sha256": "c4bd2c850211ff5b7dadf9d2d0496c1c922fdedc303c775b01dfd3b3efc907ed"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protoc-gen-validate/1.0.4/MODULE.bazel",
-    "sha256": "b8913c154b16177990f6126d2d2477d187f9ddc568e95ee3e2d50fc65d2c494a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protoc-gen-validate/1.2.1.bcr.1/MODULE.bazel",
-    "sha256": "4bf09676b62fa587ae07e073420a76ec8766dcce7545e5f8c68cfa8e484b5120"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protoc-gen-validate/1.2.1/MODULE.bazel",
-    "sha256": "52b51f50533ec4fbd5d613cd093773f979ac2e035d954e02ca11de383f502505"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/proxy-wasm-rust-sdk/0.2.5/MODULE.bazel",
     "sha256": "c44116b797e7f37fa3dcd379befe5b29753add6d16d7c6a02af84522960072e7"
   },
@@ -2132,10 +2104,6 @@
     "sha256": "a4ec4f2db570171e3e5eb753276ee4b389bae16b96207e9d3230895c99644b86"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_java/5.5.0/MODULE.bazel",
-    "sha256": "486ad1aa15cdc881af632b4b1448b0136c76025a1fe1ad1b65c5899376b83a50"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_java/6.0.0/MODULE.bazel",
     "sha256": "8a43b7df601a7ec1af61d79345c17b31ea1fedc6711fd4abfd013ea612978e39"
   },
@@ -2448,10 +2416,6 @@
     "sha256": "bfe14d17f20e3fe900b9588f526f52c967a6f281e47a1d6b988679bd15082286"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.22.0/MODULE.bazel",
-    "sha256": "b8057bafa11a9e0f4b08fc3b7cd7bee0dcbccea209ac6fc9a3ff051cd03e19e9"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_python/0.22.1/MODULE.bazel",
     "sha256": "26114f0c0b5e93018c0c066d6673f1a2c3737c7e90af95eff30cfee38d0bbac7"
   },
@@ -2474,10 +2438,6 @@
   {
     "url": "https://bcr.bazel.build/modules/rules_python/0.31.0/MODULE.bazel",
     "sha256": "93a43dc47ee570e6ec9f5779b2e64c1476a6ce921c48cc9a1678a91dd5f8fd58"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.32.2/MODULE.bazel",
-    "sha256": "01052470fc30b49de91fb8483d26bea6f664500cfad0b078d4605b03e3a83ed4"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_python/0.33.2/MODULE.bazel",
@@ -3024,17 +2984,6 @@
     "sha256": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450"
   },
   {
-    "url": "https://cdn.azul.com/zulu/bin/zulu25.36.15-ca-jdk25.0.4-linux_x64.tar.gz",
-    "sha256": "e476f5c98952cb365ca77a814dbe3c74341e71ae76d1a87d1c0a69c7d2b1b2d0",
-    "ids": [
-      "id-19f55677f1b197271c809b82cc73ffc594898124cb6ee3327db9ae510fdd3b53"
-    ]
-  },
-  {
-    "url": "https://dl.google.com/go/go1.27.3.linux-amd64.tar.gz",
-    "sha256": "65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40"
-  },
-  {
     "url": "https://github.com/Cyan4973/xxHash/archive/refs/tags/v0.8.3.tar.gz",
     "sha256": "aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80",
     "ids": [
@@ -3126,10 +3075,6 @@
     ]
   },
   {
-    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.12.13+20260414-x86_64-unknown-linux-gnu-install_only.tar.gz",
-    "sha256": "cdcf8724d46e4857f8db5ee9f4252dc2f5da34f7940294ec6b312389dd3f41e0"
-  },
-  {
     "url": "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz",
     "sha256": "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a",
     "ids": [
@@ -3141,13 +3086,6 @@
     "sha256": "a1a9f7875aa4b6a9480ca384d5865f1ccf1b0b1faead6b47aa47d79709a5c5fd",
     "ids": [
       "id-13af01978e3f456cfc5d84ccc4f6bedb9e25a38266d4d2c7dce6f9eeea752e3b"
-    ]
-  },
-  {
-    "url": "https://github.com/bazel-contrib/bazel-gazelle/releases/download/v0.54.0/bazel-gazelle-v0.54.0.tar.gz",
-    "sha256": "9dae87c03ea06b2990b8836256909a18367e191f885d5bb1d030e8ba80491b42",
-    "ids": [
-      "id-cd11a628f0b19693309ba012cc2eada183502ffef6571a3ade553bf44cff93b5"
     ]
   },
   {
@@ -3232,13 +3170,6 @@
     "sha256": "a147d473a359742db2a43c8a9a8e04e31321582e6bb669dafc5ba6b2c59845d1",
     "ids": [
       "id-c637356e6544de7e58447060eb6508894bfc210c9732bf102d6e82c55785a510"
-    ]
-  },
-  {
-    "url": "https://github.com/bazel-contrib/toolchains_llvm/releases/download/v1.9.1/toolchains_llvm-v1.9.1.tar.gz",
-    "sha256": "40999e5a7db6262684571479e8dafb9c0adefa0efbe66db22b137872178cd473",
-    "ids": [
-      "id-3c3d1a2288a89afb8cd7cdbc76d38e8114bb104ddfaca2f8aa12681005c5f8d3"
     ]
   },
   {
@@ -3372,13 +3303,6 @@
     ]
   },
   {
-    "url": "https://github.com/bufbuild/protoc-gen-validate/archive/refs/tags/v1.3.3.tar.gz",
-    "sha256": "9e47ef41ec0e269a173a94b6766cc4be4e1a1098fcda040b2f0441c51bfb6ae2",
-    "ids": [
-      "id-8c978cddaf2ace5be5c8574bbd157221eb12b6d928a0790789aebf03e036ea78"
-    ]
-  },
-  {
     "url": "https://github.com/bufbuild/rules_buf/releases/download/v0.5.4/rules_buf-0.5.4.tar.gz",
     "sha256": "6675ba41a9e8ae2950602ce366b14815476714760286ca8d17c9418a07fdf35c",
     "ids": [
@@ -3440,18 +3364,6 @@
     "ids": [
       "id-3daa4c7fda7e5fc9a7851667f98c4e6d8313634196578c64f0a08dd8f01983be"
     ]
-  },
-  {
-    "url": "https://github.com/envoyproxy/toolshed/releases/download/bins-v0.2.23/llvm-minimal-22.1.8-Linux-X64.tar.zst",
-    "sha256": "6cb4cca6df33be00c80fa1639062c973d1cafe4e7ad98a9b4bdf21bf9dec5806"
-  },
-  {
-    "url": "https://github.com/envoyproxy/toolshed/releases/download/bins-v0.2.23/sysroot-glibc2.31-libstdc++13-amd64.tar.xz",
-    "sha256": "a7292fa1631db7f385d142451776e088a17182f0140b299720b5213ab599e861"
-  },
-  {
-    "url": "https://github.com/envoyproxy/toolshed/releases/download/bins-v0.2.23/sysroot-glibc2.31-libstdc++13-arm64.tar.xz",
-    "sha256": "2e2c3669a2066a2455864ef4a54ee53d5ff09ab76579d5249b4cbde6b5aa1e4c"
   },
   {
     "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
@@ -3626,13 +3538,6 @@
     "sha256": "1bfbf8efba3ed6462e04e225906ad5ce5fe958aa3d626a1235b2a2253d600743",
     "ids": [
       "id-3d591c4675745222fbfa881375ab3742d277f2f1b6cbe15c9c9fe922af7683e7"
-    ]
-  },
-  {
-    "url": "https://github.com/mboworks/bzl/releases/download/0.5.1/bzl-0.5.1.tar.gz",
-    "sha256": "0c51edbd3a3b69ebff59b5ffec411a3ab8cb137a845b9bba9803738cd7bd5c28",
-    "ids": [
-      "id-75d7ccef56852aaa5de9ea199a9b63c68a8738b1e307a56eb961d9b1877484d2"
     ]
   },
   {
@@ -4317,26 +4222,6 @@
     "sha256": "1e41359b39620019d80e22316fb8762780330dfbae99ea32e0dd98f3db233e56"
   },
   {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel",
-    "sha256": "48db25694ec054d0bf9039ce2d51d292daf67b8ff8fc3c4071b43a807f313b41"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protoc-gen-validate/1.3.3.envoy/patches/bazel_9_fixes.patch",
-    "sha256": "75263d566dbbc83e6b62ee0d18717139ed49d698ea6bf488d47dc3ace74c9127"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protoc-gen-validate/1.3.3.envoy/patches/pgv.patch",
-    "sha256": "d1f81ecafcae2ef2c6e6d132d84a0e3e69c026e6a3b39c02bf34e31b14f0ea95"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protoc-gen-validate/1.3.3.envoy/patches/self_labels.patch",
-    "sha256": "c9811abb8844650f3585a2ffe6bcb4577df73e8cedbbbcee679ee601ac73ab10"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protoc-gen-validate/1.3.3.envoy/source.json",
-    "sha256": "1c2acb99b8b3e7c57b5d43d06a71e65be1ba5f62ff327e126699ebad6defc018"
-  },
-  {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-host/0.0.0-260704-f2db56a.envoy/MODULE.bazel",
     "sha256": "5ec13aeb03c5c148f1d340127d5f225c5094bc80a152b4c7c90708c529d57722"
   },
@@ -4483,14 +4368,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/toolchains_llvm/1.9.1.envoy/MODULE.bazel",
     "sha256": "a80b6b1ccd6a9e3166723874d6b37a9acc5b84252e332ffb468ade7ff135cd90"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/toolchains_llvm/1.9.1.envoy/patches/allow_nonroot.patch",
-    "sha256": "3e0f177ba24c65595461b02cd4056336491fb1f59904f24b2d2797e89c7a299a"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/toolchains_llvm/1.9.1.envoy/patches/x_compile.patch",
-    "sha256": "3d33d6825f14f6898db4da0a2eb806d158a298feb03388ff7152241c82357fca"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/toolchains_llvm/1.9.1.envoy/source.json",
@@ -5922,54 +5799,6 @@
     "ids": [
       "id-c49eb8ccd4ff9dc55a85b9f9091759d8125da6c7878574041daf59377a64d440"
     ]
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/2026-08-20/rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "f87315bbf4c701afb2759abcb04a94c0567977d75ec2f0056797897358bbcfb8"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/cargo-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "e1be5f5ff7f7f80ca506fb65770b759edbdc6d303781ed71c5de8ec8a8394779"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/cargo-1.98.0-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "2f512d170d3dd23e16ababcda32ee2e6d5172d861a7af1f504e0b1e270cafab9"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/clippy-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "3441df8fb54db985f8c8a3e8356b8874a3f92cc8cca8565cfe36f1dc15935e72"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/clippy-1.98.0-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "646c6bd2450ea4c32a3c78ad7a3727294eea1f1519718a3f1487424021695ffa"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/llvm-tools-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "3e7a1c596a42dea6bf625ec6f006ce2fbcf5d1ff892f082828eb182a5d483b95"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/llvm-tools-1.98.0-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "100c9e4326c2526101c98e751893f5cc8448337a980395f89ebc8f99fc7ce392"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/rust-std-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "1c1e704ae80126b7de34f72ea2825f7fd01736dec20732faed47374b95282fba"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/rust-std-1.98.0-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "f5022e6c95a5ad23cca2513dc8281200f585fa188de6370aa37b128a43f876a3"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/rustc-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "9819d0a32d56bd339585319c80260e332779f5541fd66838ab7e016d6c814819"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/rustc-1.98.0-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "0e37cb339f447fc44d6d781073bacacebfdc5612f2600e4c7e84c266f5f3aced"
-  },
-  {
-    "url": "https://static.rust-lang.org/dist/rustfmt-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
-    "sha256": "907fe97d6afbde1eca1b34c992c76e1406d422e2e6f137813d382acec7eb4d14"
   },
   {
     "url": "https://www.antlr.org/download/antlr-4.13.2-complete.jar",

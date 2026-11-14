@@ -2,12 +2,32 @@
 {
   lib,
   buildBazelPackage,
+  bazelModules,
+  bazelToolchainRepos,
   fetchFromGitHub,
   python3,
+  jdk25_headless,
+  python312,
+  rustPackages,
+  llvmPackages,
+  symlinkJoin,
 }:
 let
   version = "1.40.2";
   revision = "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2";
+
+  # Envoy takes objcopy and libclang, for its Rust bindings, from one
+  # LLVM installation directory.
+  llvmRoot = symlinkJoin {
+    name = "llvm-${llvmPackages.llvm.version}";
+    paths = with llvmPackages; [
+      clang-unwrapped
+      clang-unwrapped.lib
+      libclang.dev
+      llvm
+      libllvm.lib
+    ];
+  };
 in
 buildBazelPackage {
   pname = "envoy";
@@ -22,17 +42,55 @@ buildBazelPackage {
 
   bazelLock = ./.;
 
-  nativeBuildInputs = [ python3 ];
+  systemModules = [ bazelModules.protoc-gen-validate ];
+
+  repositoryOverrides =
+    bazelToolchainRepos.jdkOverrides jdk25_headless
+    // bazelToolchainRepos.pythonOverrides python312
+    // bazelToolchainRepos.rustOverrides rustPackages
+    // {
+      # Headers for the Rust bindings, which are generated for the host only.
+      "envoy_toolshed++sysroot_extension+sysroot_linux_amd64" = bazelToolchainRepos.sysroot;
+      "envoy_toolshed++sysroot_extension+sysroot_linux_arm64" = bazelToolchainRepos.sysroot;
+    };
+
+  # The lockfile of crate_universe holds a digest that covers the Rust
+  # version, so it is written anew for the Rust of nixpkgs.
+  recordedFiles = [ "Cargo.Bazel.envoy.lock" ];
+  recordEnv.CARGO_BAZEL_REPIN = "true";
+
+  nativeBuildInputs = [
+    python3
+  ];
 
   postPatch = ''
     echo ${revision} > SOURCE_VERSION
+    sed -i '/^envoy_llvm_ext = use_extension/a envoy_llvm_ext.host(path = "${llvmRoot}")' MODULE.bazel
   '';
+
+  # A compiler download with sysroots, a GCC expected in /usr, and Go,
+  # which only built protoc-gen-validate.
+  dropToolchains = [
+    "@llvm_toolchain//:all"
+    "@envoy//bazel/rbe/toolchains/configs/linux/gcc/config:cc-toolchain"
+    "@go_toolchains//:all"
+  ];
+  dropExtensions = [
+    "llvm"
+    "go_sdk"
+  ];
 
   bazelTargets = [ "//source/exe:envoy-static" ];
   bazelFlags = [
-    "--config=gcc"
-    "-c"
-    "opt"
+    "--compilation_mode=opt"
+    # What --config=gcc sets, without its platform for remote execution.
+    "--copt=-fno-debug-types-section"
+    "--copt=-Wno-error=restrict"
+    "--copt=-Wno-error=uninitialized"
+    "--cxxopt=-Wno-missing-requires"
+    "--cxxopt=-Wno-dangling-reference"
+    "--cxxopt=-Wno-nonnull-compare"
+    "--cxxopt=-Wno-trigraphs"
     "--@proxy-wasm-cpp-host//bazel:engine=disabled"
     "--define=tcmalloc=disabled"
     "--allow_yanked_versions=all"

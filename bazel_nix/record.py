@@ -200,11 +200,19 @@ def main() -> int:
             )
     files.sort(key=lambda item: item["url"])
     args.output.write_text(json.dumps(files, indent=2) + "\n")
-    print(f"{len(files)} files, {len(unknown)} of unknown origin", file=sys.stderr)
+    print(f"{len(files)} files", file=sys.stderr)
+    if unknown:
+        # Such a download has no checksum, so Bazel cannot take it from a
+        # cache. A build only works if it does not ask for it again, which
+        # is the case for what module extensions keep in the lockfile.
+        print(
+            f"{len(unknown)} downloads without a known URL are left out:",
+            file=sys.stderr,
+        )
     for digest in unknown:
         size = (store / digest / "file").stat().st_size
         print(f"  {digest} ({size} bytes)", file=sys.stderr)
-    return 1 if unknown else 0
+    return 0
 
 
 if __name__ == "__main__":

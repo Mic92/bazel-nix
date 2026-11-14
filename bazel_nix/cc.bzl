@@ -71,13 +71,17 @@ _installed_binary = rule(
     executable = True,
 )
 
+def installed_binary(name, visibility = None):
+    """The installed program registered under this name."""
+    _installed_binary(
+        name = name,
+        src = Label("//bazel_nix:bin/" + BINARIES[name]),
+        visibility = visibility,
+    )
+
 def cc_binary(name, visibility = None, **_kwargs):
     if name in BINARIES:
-        _installed_binary(
-            name = name,
-            src = Label("//bazel_nix:bin/" + BINARIES[name]),
-            visibility = visibility,
-        )
+        installed_binary(name, visibility)
 
 def cc_test(**_kwargs):
     pass

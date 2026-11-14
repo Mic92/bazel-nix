@@ -8,6 +8,24 @@
 #                  `nix run .#<package>.record -- <directory>` writes both.
 #   systemModules  stand-ins from bazelModules or mkBazelModule. Bazel
 #                  uses them in place of the modules of the same name.
+#   repositoryOverrides
+#                  canonical repository name -> directory, for the
+#                  repositories that module extensions make, such as
+#                  downloaded SDKs. bazelToolchainRepos has stand-ins.
+#   recordedFiles  files of the source that the recording rewrites, such
+#                  as the lockfile of crate_universe when the Rust
+#                  version differs. Kept beside the lock and put back in
+#                  the build.
+#   recordEnv      environment variables for the recording only.
+#   dropExtensions names that MODULE.bazel binds use_extension results
+#                  to. Their tags and repositories are removed, so the
+#                  extension is never evaluated and fetches nothing.
+#   dropToolchains labels whose register_toolchains calls are removed.
+#                  A registered toolchain is fetched even when another
+#                  one is chosen.
+#   unusedRepositories
+#                  canonical names of repositories that are fetched and
+#                  never read, to leave empty.
 #   unusedModules  names of modules in the dependency graph that the build
 #                  never loads from, such as rule sets for other
 #                  languages. They become empty, which saves fetching them
@@ -20,6 +38,7 @@
   stdenv,
   bazel_8,
   bazelRepositoryCache,
+  bazel-buildtools,
   bash,
   python3,
   runCommand,
@@ -32,6 +51,12 @@ lib.extendMkDerivation {
     "bazelLock"
     "systemModules"
     "unusedModules"
+    "repositoryOverrides"
+    "unusedRepositories"
+    "dropExtensions"
+    "dropToolchains"
+    "recordedFiles"
+    "recordEnv"
   ];
 
   extendDrvArgs =
@@ -41,6 +66,12 @@ lib.extendMkDerivation {
       bazelTargets,
       bazelFlags ? [ ],
       systemModules ? [ ],
+      repositoryOverrides ? { },
+      unusedRepositories ? [ ],
+      dropExtensions ? [ ],
+      dropToolchains ? [ ],
+      recordedFiles ? [ ],
+      recordEnv ? { },
       unusedModules ? [ ],
       bazel ? bazel_8,
       ...
@@ -73,7 +104,14 @@ lib.extendMkDerivation {
         '';
       overrides =
         map (name: "--override_module=${name}=${emptyModule name}") unusedModules
-        ++ map (module: "--override_module=${module.moduleName}=${module}") modules;
+        ++ map (module: "--override_module=${module.moduleName}=${module}") modules
+        ++ lib.mapAttrsToList (name: path: "--override_repository=${name}=${path}") (
+          lib.genAttrs unusedRepositories (_: emptyRepository) // repositoryOverrides
+        );
+      emptyRepository = runCommand "bazel-repo-empty" { } ''
+        mkdir $out
+        touch $out/REPO.bazel
+      '';
 
       flags = lib.escapeShellArgs (overrides ++ finalAttrs.bazelFlags ++ finalAttrs.bazelTargets);
 
@@ -93,6 +131,8 @@ lib.extendMkDerivation {
       # `nix develop` gets at it.
       environment = finalAttrs.finalPackage.overrideAttrs (old: {
         name = "${old.pname}-environment";
+        # Recording must not wait for the downloads of the last recording.
+        buildPhase = null;
         builder = lib.getExe bash;
         args = [
           "-c"
@@ -110,10 +150,31 @@ lib.extendMkDerivation {
       postPatch = ''
         rm -f .bazelversion
       ''
+      + lib.optionalString (dropExtensions != [ ] || dropToolchains != [ ]) ''
+        PYTHONPATH=${../.} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} \
+          ${lib.getExe python3} -m bazel_nix.edit ${
+            lib.escapeShellArgs (
+              lib.concatMap (name: [
+                "--drop-extension"
+                name
+              ]) dropExtensions
+              ++ lib.concatMap (label: [
+                "--drop-toolchains"
+                label
+              ]) dropToolchains
+            )
+          }
+      ''
       + (args.postPatch or "")
       + lib.optionalString (builtins.pathExists lockFile) ''
         cp ${lockFile} MODULE.bazel.lock
-      '';
+      ''
+      + lib.concatMapStrings (
+        file:
+        lib.optionalString (builtins.pathExists (bazelLock + "/files/${file}")) ''
+          cp ${bazelLock + "/files/${file}"} ${lib.escapeShellArg file}
+        ''
+      ) recordedFiles;
 
       buildPhase =
         args.buildPhase or ''
@@ -145,15 +206,19 @@ lib.extendMkDerivation {
           fi
           target=$(realpath "$1")
           work=$(mktemp -d)
-          trap 'status=$?; chmod -R u+w "$work"; if [ $status = 0 ]; then rm -rf "$work"; else echo "kept $work" >&2; fi' EXIT
           cd "$work"
           set +u
           source ${environment}
           export NIX_BUILD_TOP=$work TMPDIR=$work TMP=$work TEMP=$work TEMPDIR=$work out=$work/out
           source $stdenv/setup
           phases="unpackPhase patchPhase" genericBuild
+          # After the setup of stdenv, which has an exit trap of its own.
+          trap 'status=$?; chmod -R u+w "$work"; if [ $status = 0 ]; then rm -rf "$work"; else echo "kept $work" >&2; fi' EXIT
           ${setup}
           rm -f MODULE.bazel.lock
+          ${lib.concatStrings (
+            lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}\n") recordEnv
+          )}
           bazel --output_user_root=$work/bazel build \
             --repository_cache=$work/cache \
             --lockfile_mode=update \
@@ -166,6 +231,10 @@ lib.extendMkDerivation {
             --lockfile MODULE.bazel.lock --cache $work/cache --rules-log $work/rules.log \
             --output "$target/downloads.json"
           cp MODULE.bazel.lock "$target/MODULE.bazel.lock"
+          for file in ${lib.escapeShellArgs recordedFiles}; do
+            mkdir -p "$(dirname "$target/files/$file")"
+            cp "$file" "$target/files/$file"
+          done
         '';
       };
     };
