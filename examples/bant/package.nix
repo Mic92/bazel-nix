@@ -19,22 +19,19 @@ callPackage ../../nix/build-bazel.nix { } rec {
     hash = "sha256-AYjf4a5fKPEIQzFWGTDF2MGkVwZ5o7AP7I43whgcaMs=";
   };
 
-  downloads = ./downloads.json;
-  lockFile = ./MODULE.bazel.lock;
+  recorded = ./.;
   systemModules = {
     abseil-cpp = systemModule {
-      name = "abseil-cpp";
       package = abseil-cpp;
-      targets = ../../modules/abseil-cpp.json;
       libraries = [ "absl_*" ];
     };
     re2 = systemModule {
-      name = "re2";
       package = re2;
-      targets = ../../modules/re2.json;
+      moduleDeps = [ "abseil-cpp" ];
       libraries = [ "re2" ];
     };
   };
+  unusedModules = [ "rules_kotlin" ];
   targets = [ "//bant:bant" ];
   bazelFlags = [
     "-c"

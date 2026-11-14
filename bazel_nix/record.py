@@ -11,6 +11,7 @@ import argparse
 import base64
 import json
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 
@@ -56,6 +57,92 @@ def origins(lock: dict, cache: Path) -> dict[str, str]:
     return found
 
 
+def fields(data: bytes) -> list[tuple[int, bytes]] | None:
+    """The length-delimited fields of a protobuf message, if it is one."""
+    found = []
+    position = 0
+
+    def varint() -> int:
+        nonlocal position
+        value = shift = 0
+        while True:
+            byte = data[position]
+            position += 1
+            value |= (byte & 0x7F) << shift
+            shift += 7
+            if byte < 0x80:
+                return value
+
+    try:
+        while position < len(data):
+            key = varint()
+            kind = key & 7
+            if kind == 0:
+                varint()
+            elif kind == 1:
+                position += 8
+            elif kind == 5:
+                position += 4
+            elif kind == 2:
+                length = varint()
+                if position + length > len(data):
+                    return None
+                found.append((key >> 3, data[position : position + length]))
+                position += length
+            else:
+                return None
+    except IndexError:
+        return None
+    return found
+
+
+def delimited(data: bytes) -> Iterator[bytes]:
+    """Messages that each follow their length."""
+    position = 0
+    while position < len(data):
+        length = shift = 0
+        while True:
+            byte = data[position]
+            position += 1
+            length |= (byte & 0x7F) << shift
+            shift += 7
+            if byte < 0x80:
+                break
+        yield data[position : position + length]
+        position += length
+
+
+def logged(data: bytes) -> dict[str, str]:
+    """Hash -> URL for the downloads of repository rules.
+
+    The log of ``--experimental_workspace_rules_log_file`` is a sequence of
+    messages. A download is a message with URLs and a checksum among its
+    strings, wherever it is nested.
+    """
+    found: dict[str, str] = {}
+    parsed = fields(data)
+    if parsed is None:
+        return found
+    urls = []
+    digest = None
+    for _, value in parsed:
+        try:
+            text = value.decode()
+        except UnicodeDecodeError:
+            text = ""
+        if text.startswith(("http://", "https://")):
+            urls.append(text)
+        elif text.startswith("sha256-"):
+            digest = hex_digest(text)
+        elif len(text) == 64 and all(c in "0123456789abcdef" for c in text):
+            digest = text
+        else:
+            found.update(logged(value))
+    if urls and digest:
+        found.setdefault(digest, urls[0])
+    return found
+
+
 def is_metadata(path: Path) -> bool:
     """Whether this is a module's metadata.json, which lists its versions.
 
@@ -82,11 +169,20 @@ def main() -> int:
         required=True,
         help="the --repository_cache directory the build filled",
     )
+    parser.add_argument(
+        "--rules-log",
+        type=Path,
+        help="written by --experimental_workspace_rules_log_file",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
     store = args.cache / "content_addressable" / "sha256"
     known = origins(json.loads(args.lockfile.read_text()), store)
+    if args.rules_log:
+        for message in delimited(args.rules_log.read_bytes()):
+            for origin in logged(message).items():
+                known.setdefault(*origin)
     files: list[dict[str, str]] = []
     unknown: list[str] = []
     for entry in sorted(store.iterdir()):

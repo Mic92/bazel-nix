@@ -14,6 +14,7 @@
     {
       packages = forAllSystems (pkgs: {
         bant = pkgs.callPackage ./examples/bant/package.nix { };
+        perf_data_converter = pkgs.callPackage ./examples/perf_data_converter/package.nix { };
       });
 
       formatter = forAllSystems (
