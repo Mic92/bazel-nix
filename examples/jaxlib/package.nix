@@ -3,10 +3,12 @@
   lib,
   buildBazelPackage,
   bazel_9,
+  bazelToolchainRepos,
+  llvmPackages_latest,
+  python312,
   fetchFromGitHub,
-  python3,
 }:
-buildBazelPackage (finalAttrs: {
+(buildBazelPackage.override { inherit (llvmPackages_latest) stdenv; }) (finalAttrs: {
   pname = "jaxlib";
   version = "0.12.0.1";
 
@@ -18,11 +20,17 @@ buildBazelPackage (finalAttrs: {
   };
 
   bazel = bazel_9;
-  nativeBuildInputs = [ python3 ];
+  nativeBuildInputs = [ python312 ];
 
   bazelLock = ./.;
   bazelTargets = [ "//jaxlib:jaxlib" ];
-  bazelFlags = [ ];
+  bazelFlags = [
+    # The compiler of the build environment in place of a downloaded
+    # Clang with its sysroot.
+    "--config=clang_local"
+  ];
+
+  repositoryOverrides = bazelToolchainRepos.pythonOverrides python312;
 
   installPhase = ''
     runHook preInstall

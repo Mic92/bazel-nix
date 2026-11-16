@@ -2524,10 +2524,6 @@
     ]
   },
   {
-    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.12.13+20260414-x86_64-unknown-linux-gnu-install_only.tar.gz",
-    "sha256": "cdcf8724d46e4857f8db5ee9f4252dc2f5da34f7940294ec6b312389dd3f41e0"
-  },
-  {
     "url": "https://github.com/bats-core/bats-core/archive/v1.10.0.tar.gz",
     "sha256": "a1a9f7875aa4b6a9480ca384d5865f1ccf1b0b1faead6b47aa47d79709a5c5fd",
     "ids": [
@@ -2873,119 +2869,164 @@
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/download.open-mpi.org/release/hwloc/v2.7/hwloc-2.7.1.tar.gz",
+    "mirrors": [
+      "https://download.open-mpi.org/release/hwloc/v2.7/hwloc-2.7.1.tar.gz"
+    ],
     "sha256": "4cb0a781ed980b03ad8c48beb57407aa67c4b908e45722954b9730379bc7f6d5"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz",
+    "mirrors": [
+      "https://github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz"
+    ],
     "sha256": "a8424ad3b0affd4c57ed26f0f3d8a29604f0e1f2ef2089f497f614b1c94c7236"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz",
+    "mirrors": [
+      "https://github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz"
+    ],
     "sha256": "c32e9389f4cb079a3d1fdf0077c257650d00f824df4c079c9468b29fcafcfec7"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dsharlet/slinky/archive/a3eec6fcfe3093be04d6c3d7dcab7d4e70bdd0dc.zip",
+    "mirrors": [
+      "https://github.com/dsharlet/slinky/archive/a3eec6fcfe3093be04d6c3d7dcab7d4e70bdd0dc.zip"
+    ],
     "sha256": "cca25390873ad01a6e461edd39d220fb16c912beba2ebe02ae3b897ca63f30ef"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/eschnett/mpitrampoline/archive/25efb0f7a4cd00ed82bafb8b1a6285fc50d297ed.tar.gz",
+    "mirrors": [
+      "https://github.com/eschnett/mpitrampoline/archive/25efb0f7a4cd00ed82bafb8b1a6285fc50d297ed.tar.gz"
+    ],
     "sha256": "5a36656205c472bdb639bffebb0f014523b32dda0c2cbedd9ce7abfc9e879e84"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/facebook/zstd/archive/v1.5.7.zip",
+    "mirrors": [
+      "https://github.com/facebook/zstd/archive/v1.5.7.zip"
+    ],
     "sha256": "7897bc5d620580d9b7cd3539c44b59d78f3657d33663fe97a145e07b4ebd69a4"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/facebookincubator/gloo/archive/54cbae0d3a67fa890b4c3d9ee162b7860315e341.tar.gz",
+    "mirrors": [
+      "https://github.com/facebookincubator/gloo/archive/54cbae0d3a67fa890b4c3d9ee162b7860315e341.tar.gz"
+    ],
     "sha256": "61089361dbdbc9d6f75e297148369b13f615a3e6b78de1be56cce74ca2f64940"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/XNNPACK/archive/0a66ebb5817fce48df605451444dcfc27a5e4ee4.zip",
+    "mirrors": [
+      "https://github.com/google/XNNPACK/archive/0a66ebb5817fce48df605451444dcfc27a5e4ee4.zip"
+    ],
     "sha256": "cb485a0fe76dec243568ec6ce6c0b75e18909ed7df5459921b46eaada332fe8f"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz",
+    "mirrors": [
+      "https://github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz"
+    ],
     "sha256": "18392cf0736e1d62ecbb8d695c31496b6507859e8c75541d7ad0ba092dc52115"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/highwayhash/archive/c13d28517a4db259d738ea4886b1f00352a3cc33.tar.gz",
+    "mirrors": [
+      "https://github.com/google/highwayhash/archive/c13d28517a4db259d738ea4886b1f00352a3cc33.tar.gz"
+    ],
     "sha256": "c0e2b9931fbcce3bfbcd7999c3c114f404ac0f8b89775a5bbccbcaa501868e58"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/riegeli/archive/9f2744dc23e81d84c02f6f51244e9e9bb9802d57.tar.gz",
+    "mirrors": [
+      "https://github.com/google/riegeli/archive/9f2744dc23e81d84c02f6f51244e9e9bb9802d57.tar.gz"
+    ],
     "sha256": "f63337f63f794ba9dc7dd281b20af3d036dfe0c1a5a4b7b8dc20b39f7e323b97"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/jax-ml/ml_dtypes/archive/00d98cd92ade342fef589c0470379abb27baebe9/ml_dtypes-00d98cd92ade342fef589c0470379abb27baebe9.tar.gz",
+    "mirrors": [
+      "https://github.com/jax-ml/ml_dtypes/archive/00d98cd92ade342fef589c0470379abb27baebe9/ml_dtypes-00d98cd92ade342fef589c0470379abb27baebe9.tar.gz"
+    ],
     "sha256": "f6e5880666661351e6cd084ac4178ddc4dabcde7e9a73722981c0d1500cf5937"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/llvm/llvm-project/archive/2b35fb9283a44aae92cb72a41d077ee8de2be7ad.tar.gz",
+    "mirrors": [
+      "https://github.com/llvm/llvm-project/archive/2b35fb9283a44aae92cb72a41d077ee8de2be7ad.tar.gz"
+    ],
     "sha256": "b61c85c97cde1c3e96ea7cfd09737c24578d6d0656c392d79ce402da6904b828"
   },
   {
-    "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/clang+llvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04.tar.xz",
-    "sha256": "54ec30358afcc9fb8aa74307db3046f5187f9fb89fb37064cdde906e062ebf36"
-  },
-  {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/oneapi-src/oneDNN/archive/refs/tags/v3.12.3.tar.gz",
+    "mirrors": [
+      "https://github.com/oneapi-src/oneDNN/archive/refs/tags/v3.12.3.tar.gz"
+    ],
     "sha256": "12d8551668515c64adae2b26e5ebeeefa48b1ad1035717fe8718fd702c5e066b"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/openxla/shardy/archive/38ab99f4d252c59d491899a694fe8cbadfeccec3.zip",
+    "mirrors": [
+      "https://github.com/openxla/shardy/archive/38ab99f4d252c59d491899a694fe8cbadfeccec3.zip"
+    ],
     "sha256": "f8a14581ac86bf170c1aa6814daa000112f9c3a93afa677c28315433e7b2a33f"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/openxla/stablehlo/archive/b9029ac2228a12e176ea20e56f7d3dcb6bf8a019.zip",
+    "mirrors": [
+      "https://github.com/openxla/stablehlo/archive/b9029ac2228a12e176ea20e56f7d3dcb6bf8a019.zip"
+    ],
     "sha256": "16af6c8f0baacda15dd72d98dc295a213be455b8fa1899af46e144d6dae670bd"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/pytorch/cpuinfo/archive/8ce83db858065145192c97af90cb668ad72a12e9.zip",
+    "mirrors": [
+      "https://github.com/pytorch/cpuinfo/archive/8ce83db858065145192c97af90cb668ad72a12e9.zip"
+    ],
     "sha256": "fe2aa43254838a2eb5658d1742696473a1d834a57f2a0b38d533346bcd212482"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/triton-lang/triton/archive/b575c0c38d428a609e25487db64051a5fa7bfab8.tar.gz",
+    "mirrors": [
+      "https://github.com/triton-lang/triton/archive/b575c0c38d428a609e25487db64051a5fa7bfab8.tar.gz"
+    ],
     "sha256": "8af8fff829127873870396b6fc0a6e402b1fb5ca96692126c9138ba2710b0346"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz",
+    "mirrors": [
+      "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
+    ],
     "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/wjakob/nanobind/archive/da42c8a5890eff09e672e7cfd953627655aa3e28.tar.gz",
+    "mirrors": [
+      "https://github.com/wjakob/nanobind/archive/da42c8a5890eff09e672e7cfd953627655aa3e28.tar.gz"
+    ],
     "sha256": "3b24ad20ce0429b1a501151eeaeff723451b9e9b812887b7f9cb8575fa5e7ec7"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/ea13a98decd497a8c5588fb5de71b57bcf10d864/eigen-ea13a98decd497a8c5588fb5de71b57bcf10d864.tar.gz",
+    "mirrors": [
+      "https://gitlab.com/libeigen/eigen/-/archive/ea13a98decd497a8c5588fb5de71b57bcf10d864/eigen-ea13a98decd497a8c5588fb5de71b57bcf10d864.tar.gz"
+    ],
     "sha256": "35c6126e246585d9cf6600b65471582c2701aae64b784a6fd19168a90cfc841e"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.mpcdf.mpg.de/mtr/ducc/-/archive/aa46a4c21e440b3d416c16eca3c96df19c74f316/ducc-aa46a4c21e440b3d416c16eca3c96df19c74f316.tar.gz",
+    "mirrors": [
+      "https://gitlab.mpcdf.mpg.de/mtr/ducc/-/archive/aa46a4c21e440b3d416c16eca3c96df19c74f316/ducc-aa46a4c21e440b3d416c16eca3c96df19c74f316.tar.gz"
+    ],
     "sha256": "077cf4bd0bd7eddaa6649a024285fff96e2662c5e6f2fb6ed5c5771f9de093f3"
   },
   {
     "url": "https://storage.googleapis.com/mirror.tensorflow.org/sqlite.org/2026/sqlite-amalgamation-3530200.zip",
+    "mirrors": [
+      "https://sqlite.org/2026/sqlite-amalgamation-3530200.zip"
+    ],
     "sha256": "8a310d0a16c7a90cacd4c884e70faa51c902afed2a89f63aaa0126ab83558a32"
-  },
-  {
-    "url": "https://storage.googleapis.com/mirror.tensorflow.org/storage.googleapis.com/ml-sysroot-testing/x86_64/x86_64_ubuntu18_gcc8.4-0.2.1.tar.xz",
-    "sha256": "9a06397f9dc4fe2237d126f964f1a3c942ce0036ba51976ea0d7fce0bc3e2fb7"
-  },
-  {
-    "url": "https://storage.googleapis.com/ml-sysroot-testing/libtinfo/copyright.txt",
-    "sha256": "5e8ee902c8906ddb7779fd36dc9979cb08b51fbebf7c0b1a9aeb78af382af590"
-  },
-  {
-    "url": "https://storage.googleapis.com/ml-sysroot-testing/libtinfo/libtinfo.so.5",
-    "sha256": "12cffc7274190ca1693a52ccd8303e719407e707c8557ddfb7eef81f208efaab"
-  },
-  {
-    "url": "https://storage.googleapis.com/ml-sysroot-testing/tar_x86_64-1.35.tar.xz",
-    "sha256": "d3be6744685d7a90adc16e3d5342ba9b28fc388422629a1bea146b3798229af6"
-  },
-  {
-    "url": "https://storage.googleapis.com/ml-sysroot-testing/xz_x86_64-5.8.1.tar.xz",
-    "sha256": "59b9f6681b2aa395a07908d6875ce47eae8e2a5af496449b827bd0370947d355"
   },
   {
     "url": "https://us-python.pkg.dev/ml-oss-artifacts-published/pypi-mirror/ml-dtypes/ml_dtypes-0.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",

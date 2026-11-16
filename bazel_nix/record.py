@@ -112,14 +112,14 @@ def delimited(data: bytes) -> Iterator[bytes]:
         position += length
 
 
-def logged(data: bytes) -> dict[str, str]:
-    """Hash -> URL for the downloads of repository rules.
+def logged(data: bytes) -> dict[str, list[str]]:
+    """Hash -> URLs for the downloads of repository rules.
 
     The log of ``--experimental_workspace_rules_log_file`` is a sequence of
     messages. A download is a message with URLs and a checksum among its
     strings, wherever it is nested.
     """
-    found: dict[str, str] = {}
+    found: dict[str, list[str]] = {}
     parsed = fields(data)
     if parsed is None:
         return found
@@ -139,7 +139,7 @@ def logged(data: bytes) -> dict[str, str]:
         else:
             found.update(logged(value))
     if urls and digest:
-        found.setdefault(digest, urls[0])
+        found.setdefault(digest, urls)
     return found
 
 
@@ -178,16 +178,19 @@ def main() -> int:
     args = parser.parse_args()
 
     store = args.cache / "content_addressable" / "sha256"
-    known = origins(json.loads(args.lockfile.read_text()), store)
+    known = {
+        digest: [url]
+        for digest, url in origins(json.loads(args.lockfile.read_text()), store).items()
+    }
     if args.rules_log:
         for message in delimited(args.rules_log.read_bytes()):
             for origin in logged(message).items():
                 known.setdefault(*origin)
-    files: list[dict[str, str]] = []
+    files: list[dict] = []
     unknown: list[str] = []
     for entry in sorted(store.iterdir()):
-        url = known.get(entry.name)
-        if url is None:
+        urls = known.get(entry.name)
+        if urls is None:
             if not is_metadata(entry / "file"):
                 unknown.append(entry.name)
         else:
@@ -195,8 +198,14 @@ def main() -> int:
             # names the same source. It notes each source as an empty file
             # named after a hash of it.
             ids = sorted(path.name for path in entry.glob("id-*"))
+            # A rule may name mirrors, and the first is not always there.
             files.append(
-                {"url": url, "sha256": entry.name, **({"ids": ids} if ids else {})}
+                {
+                    "url": urls[0],
+                    **({"mirrors": urls[1:]} if urls[1:] else {}),
+                    "sha256": entry.name,
+                    **({"ids": ids} if ids else {}),
+                }
             )
     files.sort(key=lambda item: item["url"])
     args.output.write_text(json.dumps(files, indent=2) + "\n")

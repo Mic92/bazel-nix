@@ -8,6 +8,8 @@ downloads:
 linkFarm "bazel-repository-cache" (
   lib.concatMap (
     file:
+    # Bazel only takes a cached file if an empty id-<hash> file next to it
+    # names the same source.
     map (id: {
       name = "content_addressable/sha256/${file.sha256}/${id}";
       path = builtins.toFile "empty" "";
@@ -15,7 +17,8 @@ linkFarm "bazel-repository-cache" (
     ++ lib.singleton {
       name = "content_addressable/sha256/${file.sha256}/file";
       path = fetchurl {
-        inherit (file) url sha256;
+        urls = [ file.url ] ++ (file.mirrors or [ ]);
+        inherit (file) sha256;
         # Registry files are all called MODULE.bazel or source.json.
         name = lib.strings.sanitizeDerivationName (
           lib.removePrefix "https://" (
