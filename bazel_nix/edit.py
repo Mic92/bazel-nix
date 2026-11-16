@@ -93,10 +93,10 @@ def drop_toolchains(root: Path, label: str) -> None:
     delete(root, found)
 
 
-def reduced_module(root: Path, keep: list[str]) -> tuple[str, list[str]]:
+def reduced_module(root: Path, keep: list[str]) -> tuple[str, dict[str, str]]:
     """A MODULE.bazel with only the module and the named dependencies.
 
-    Also returns the names the dependencies go by in the module.
+    Also returns the name each dependency goes by in the module.
     """
 
     def attributes(target: str, names: list[str]) -> list[dict[str, str]]:
@@ -118,13 +118,13 @@ def reduced_module(root: Path, keep: list[str]) -> tuple[str, list[str]]:
 
     module = attributes(f"{MODULE}:%module", ["name", "repo_name"])
     lines = [call("module", module[0] if module else {}), ""]
-    repos = []
+    repos = {}
     for dep in attributes(
         f"{MODULE}:%bazel_dep", ["name", "version", "repo_name", "dev_dependency"]
     ):
         if dep["name"] in keep and dep.pop("dev_dependency", "False") != "True":
             lines.append(call("bazel_dep", dep))
-            repos.append(dep.get("repo_name", dep["name"]))
+            repos[dep["name"]] = dep.get("repo_name", dep["name"])
     return "\n".join(lines) + "\n", repos
 
 

@@ -4,106 +4,6 @@
     "sha256": "8a28e4aff06ee60aed2a8c281907fb8bcbf3b753c91fb5a5c57da3215d5b3497"
   },
   {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20210324.2/MODULE.bazel",
-    "sha256": "7cd0312e064fde87c8d1cd79ba06c876bd23630c83466e9500321be55c96ace2"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20211102.0/MODULE.bazel",
-    "sha256": "70390338f7a5106231d20620712f7cccb659cd0e9d073d1991c038eb9fc57589"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20220623.1/MODULE.bazel",
-    "sha256": "73ae41b6818d423a11fd79d95aedef1258f304448193d4db4ff90e5e7a0f076c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20230125.1/MODULE.bazel",
-    "sha256": "89047429cb0207707b2dface14ba7f8df85273d484c2572755be4bab7ce9c3a0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20230802.0.bcr.1/MODULE.bazel",
-    "sha256": "1c8cec495288dccd14fdae6e3f95f772c1c91857047a098fad772034264cc8cb"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20230802.0/MODULE.bazel",
-    "sha256": "d253ae36a8bd9ee3c5955384096ccb6baf16a1b1e93e858370da0a3b94f77c16"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20230802.1/MODULE.bazel",
-    "sha256": "fa92e2eb41a04df73cdabeec37107316f7e5272650f81d6cc096418fe647b915"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20240116.0/MODULE.bazel",
-    "sha256": "98dc378d64c12a4e4741ad3362f87fb737ee6a0886b2d90c3cdbb4d93ea3e0bf"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20240116.1/MODULE.bazel",
-    "sha256": "37bcdb4440fbb61df6a1c296ae01b327f19e9bb521f9b8e26ec854b6f97309ed"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20240116.2/MODULE.bazel",
-    "sha256": "73939767a4686cd9a520d16af5ab440071ed75cec1a876bf2fcfaf1f71987a16"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20240722.0.bcr.1/MODULE.bazel",
-    "sha256": "c0aa5eaefff1121b40208397f229604c717bd2fdf214ff67586d627118e17720"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20240722.0/MODULE.bazel",
-    "sha256": "88668a07647adbdc14cb3a7cd116fb23c9dda37a90a1681590b6c9d8339a5b84"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20250127.0/MODULE.bazel",
-    "sha256": "d1086e248cda6576862b4b3fe9ad76a214e08c189af5b42557a6e1888812c5d5"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20250127.1/MODULE.bazel",
-    "sha256": "c4a89e7ceb9bf1e25cf84a9f830ff6b817b72874088bf5141b314726e46a57c1"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20250512.0/MODULE.bazel",
-    "sha256": "c4d02dd22cd87458516655a45512060246ee2a4732f1fbe948a5bd9eb614e626"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20250512.1/MODULE.bazel",
-    "sha256": "d209fdb6f36ffaf61c509fcc81b19e81b411a999a934a032e10cd009a0226215"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20250814.0/MODULE.bazel",
-    "sha256": "c43c16ca2c432566cdb78913964497259903ebe8fb7d9b57b38e9f1425b427b8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20250814.1/MODULE.bazel",
-    "sha256": "51f2312901470cdab0dbdf3b88c40cd21c62a7ed58a3de45b365ddc5b11bcab2"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20260107.0/MODULE.bazel",
-    "sha256": "94bdc259eccc59d880d3ae55e35ff1f27a289618a023cb1ed87182e17887b7c3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20260107.1/MODULE.bazel",
-    "sha256": "e33b3801443f5fd64465262084534115db76363df13d2168a42bbfacc747be81"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20260526.0/MODULE.bazel",
-    "sha256": "b4a76a8d70ba08aa0253fd5e374ca5a5fa6b15aba985a7bbe4467c138954830f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20260817.0/MODULE.bazel",
-    "sha256": "026d79f94313a7b41e1d133834b802713b2d86faee4acf6008ad1dce5f0c4de3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-cpp/20260817.0/source.json",
-    "sha256": "d25e9948901242071dd567462d04fa13c40bfe27ad8b9a4bbc9cc243e84202cb"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-py/2.1.0/MODULE.bazel",
-    "sha256": "5ebe5bf853769c65707e5c28f216798f7a4b1042015e6a36e6d03094d94bec8a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/abseil-py/2.1.0/source.json",
-    "sha256": "0e8fc4f088ce07099c1cd6594c20c7ddbb48b4b3c0849b7d94ba94be88ff042b"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/antlr4-cpp-runtime/4.13.2.bcr.2/MODULE.bazel",
     "sha256": "746535182c0824d4c7367d4e2f4588999adb11fff0f77d5d96a900588e5cab20"
   },
@@ -120,18 +20,6 @@
     "sha256": "6cf2fbbd0fd937e132af3229b0febdb36424d4ab6df31fde3c363f49c0289384"
   },
   {
-    "url": "https://bcr.bazel.build/modules/apple_support/1.11.1/MODULE.bazel",
-    "sha256": "1843d7cd8a58369a444fc6000e7304425fba600ff641592161d9f15b179fb896"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/apple_support/1.13.0/MODULE.bazel",
-    "sha256": "7c8cdea7e031b7f9f67f0b497adf6d2c6a2675e9304ca93a9af6ed84eef5a524"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/apple_support/1.14.0/MODULE.bazel",
-    "sha256": "ff6681d5678559b588b5062313e6314be77d560d546e28833e10d6d1b54d18ee"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/apple_support/1.15.1/MODULE.bazel",
     "sha256": "a0556fefca0b1bb2de8567b8827518f94db6a6e7e7d632b4c48dc5f865bc7c85"
   },
@@ -144,28 +32,12 @@
     "sha256": "195d987152354e9e4cab8f5635b55d39632b1542a8854b2012727d3a7bb02df4"
   },
   {
-    "url": "https://bcr.bazel.build/modules/apple_support/1.22.1/MODULE.bazel",
-    "sha256": "90bd1a660590f3ceffbdf524e37483094b29352d85317060b2327fff8f3f4458"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/apple_support/1.23.0/MODULE.bazel",
-    "sha256": "317d47e3f65b580e7fb4221c160797fda48e32f07d2dfff63d754ef2316dcd25"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/apple_support/1.23.1/MODULE.bazel",
     "sha256": "53763fed456a968cf919b3240427cf3a9d5481ec5466abc9d5dc51bc70087442"
   },
   {
     "url": "https://bcr.bazel.build/modules/apple_support/1.24.1/MODULE.bazel",
     "sha256": "f46e8ddad60aef170ee92b2f3d00ef66c147ceafea68b6877cb45bd91737f5f8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/apple_support/1.24.2/MODULE.bazel",
-    "sha256": "0e62471818affb9f0b26f128831d5c40b074d32e6dda5a0d3852847215a41ca4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/apple_support/2.3.0/MODULE.bazel",
-    "sha256": "d48f824ae8eeea5f837eb3038cef3615075d996d3e82eb9187192c2820605a81"
   },
   {
     "url": "https://bcr.bazel.build/modules/apple_support/2.5.4/MODULE.bazel",
@@ -188,18 +60,6 @@
     "sha256": "1c9c86472ed56669622b46e2ddfeb36f58e1234cea73d52740f09de58e93ec6e"
   },
   {
-    "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/1.31.2/MODULE.bazel",
-    "sha256": "7bee702b4862612f29333590f4b658a5832d433d6f8e4395f090e8f4e85d442f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/1.38.0/MODULE.bazel",
-    "sha256": "6307fec451ba9962c1c969eb516ebfe1e46528f7fa92e1c9ac8646bef4cdaa3f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/1.40.3/MODULE.bazel",
-    "sha256": "668e6bcb4d957fc0e284316dba546b705c8d43c857f87119619ee83c4555b859"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/1.42.3/MODULE.bazel",
     "sha256": "e4529e12d8cd5b828e2b5960d07d3ec032541740d419d7d5b859cabbf5b056f9"
   },
@@ -214,10 +74,6 @@
   {
     "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.19.3/MODULE.bazel",
     "sha256": "253d739ba126f62a5767d832765b12b59e9f8d2bc88cc1572f4a73e46eb298ca"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.21.2/MODULE.bazel",
-    "sha256": "276347663a25b0d5bd6cad869252bea3e160c4d980e764b15f3bae7f80b30624"
   },
   {
     "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.22.5/MODULE.bazel",
@@ -236,20 +92,12 @@
     "sha256": "ac2c3213df8f985785f1d0aeb7f0f73d5324e6e67d593d9b9470fb74a25d4a9b"
   },
   {
-    "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.7.0/MODULE.bazel",
-    "sha256": "2ee4360a135da51ec06ca49cc4310f5a4c2839118f38ea8417f7f2db56967285"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.7.7/MODULE.bazel",
     "sha256": "491f8681205e31bb57892d67442ce448cda4f472a8e6b3dc062865e29a64f89c"
   },
   {
     "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.8.1/MODULE.bazel",
     "sha256": "812d2dd42f65dca362152101fbec418029cc8fd34cbad1a2fde905383d705838"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.9.3/MODULE.bazel",
-    "sha256": "66baf724dbae7aff4787bf2245cc188d50cb08e07789769730151c0943587c14"
   },
   {
     "url": "https://bcr.bazel.build/modules/aspect_rules_esbuild/0.21.0/MODULE.bazel",
@@ -262,14 +110,6 @@
   {
     "url": "https://bcr.bazel.build/modules/aspect_rules_esbuild/0.21.0/source.json",
     "sha256": "062b1d3dba8adcfeb28fe60c185647f5a53ec0487ffe93cf0ae91566596e4b49"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_rules_js/1.33.1/MODULE.bazel",
-    "sha256": "db3e7f16e471cf6827059d03af7c21859e7a0d2bc65429a3a11f005d46fc501b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_rules_js/1.39.0/MODULE.bazel",
-    "sha256": "aece421d479e3c31dc3e5f6d49a12acc2700457c03c556650ec7a0ff23fc0d95"
   },
   {
     "url": "https://bcr.bazel.build/modules/aspect_rules_js/1.42.0/MODULE.bazel",
@@ -292,26 +132,6 @@
     "sha256": "411ec9d79d6f5fe8a083359588c21d01a5b48d88a2cbd334a4c90365015b7836"
   },
   {
-    "url": "https://bcr.bazel.build/modules/aspect_rules_lint/0.12.0/MODULE.bazel",
-    "sha256": "e767c5dbfeb254ec03275a7701b5cfde2c4d2873676804bc7cb27ddff3728fed"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_rules_ts/3.6.0/MODULE.bazel",
-    "sha256": "d0045b5eabb012be550a609589b3e5e47eba682344b19cfd9365d4d896ed07df"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/aspect_rules_ts/3.6.0/source.json",
-    "sha256": "5593e3f1cd0dd5147f7748e163307fd5c2e1077913d6945b58739ad8d770a290"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/0.1.0/MODULE.bazel",
-    "sha256": "47011d645b0f949f42ee67f2e8775188a9cf4a0a1528aa2fa4952f2fd00906fd"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.1.0/MODULE.bazel",
-    "sha256": "cfd42ff3b815a5f39554d97182657f8c4b9719568eb7fded2b9135f084bf760b"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/bazel_features/1.1.1/MODULE.bazel",
     "sha256": "27b8c79ef57efe08efccbd9dd6ef70d61b4798320b8d3c134fd571f78963dbcd"
   },
@@ -322,18 +142,6 @@
   {
     "url": "https://bcr.bazel.build/modules/bazel_features/1.11.0/MODULE.bazel",
     "sha256": "f9382337dd5a474c3b7d334c2f83e50b6eaedc284253334cf823044a26de03e8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.13.0/MODULE.bazel",
-    "sha256": "c14c33c7c3c730612bdbe14ebbb5e61936b6f11322ea95a6e91cd1ba962f94df"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.15.0/MODULE.bazel",
-    "sha256": "d38ff6e517149dc509406aca0db3ad1efdd890a85e049585b7234d04238e2a4d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.17.0/MODULE.bazel",
-    "sha256": "039de32d21b816b47bd42c778e0454217e9c9caac4a3cf8e15c7231ee3ddee4d"
   },
   {
     "url": "https://bcr.bazel.build/modules/bazel_features/1.18.0/MODULE.bazel",
@@ -350,14 +158,6 @@
   {
     "url": "https://bcr.bazel.build/modules/bazel_features/1.21.0/MODULE.bazel",
     "sha256": "675642261665d8eea09989aa3b8afb5c37627f1be178382c320d1b46afba5e3b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.23.0/MODULE.bazel",
-    "sha256": "fd1ac84bc4e97a5a0816b7fd7d4d4f6d837b0047cf4cbd81652d616af3a6591a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.25.0/MODULE.bazel",
-    "sha256": "e2e60a10a6da64bbf533f15ca652bf61a033e41c2ed734d79a9a08ba87f68c1a"
   },
   {
     "url": "https://bcr.bazel.build/modules/bazel_features/1.27.0/MODULE.bazel",
@@ -382,22 +182,6 @@
   {
     "url": "https://bcr.bazel.build/modules/bazel_features/1.33.0/MODULE.bazel",
     "sha256": "8b8dc9d2a4c88609409c3191165bccec0e4cb044cd7a72ccbe826583303459f6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.34.0/MODULE.bazel",
-    "sha256": "e8475ad7c8965542e0c7aac8af68eb48c4af904be3d614b6aa6274c092c2ea1e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.36.0/MODULE.bazel",
-    "sha256": "596cb62090b039caf1cad1d52a8bc35cf188ca9a4e279a828005e7ee49a1bec3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.38.0/MODULE.bazel",
-    "sha256": "f9b8a9c890ebd216b4049fd12a31d3c2602e3403c7af636b04fbbd7453edc9c9"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_features/1.39.0/MODULE.bazel",
-    "sha256": "28739425c1fc283c91931619749c832b555e60bcd1010b40d8441ce0a5cf726d"
   },
   {
     "url": "https://bcr.bazel.build/modules/bazel_features/1.4.1/MODULE.bazel",
@@ -444,44 +228,24 @@
     "sha256": "8f679097876a9b609ad1f60249c49d68bfab783dd9be012faf9d82547b14815a"
   },
   {
-    "url": "https://bcr.bazel.build/modules/bazel_lib/3.0.0-rc.0/MODULE.bazel",
-    "sha256": "d6e00979a98ac14ada5e31c8794708b41434d461e7e7ca39b59b765e6d233b18"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/bazel_lib/3.0.0/MODULE.bazel",
     "sha256": "22b70b80ac89ad3f3772526cd9feee2fa412c2b01933fea7ed13238a448d370d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_lib/3.1.0/MODULE.bazel",
-    "sha256": "6809765c14e3c766a9b9286c7b0ec56ed87a73326e48fe01749f0c0fdcfe3287"
   },
   {
     "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/MODULE.bazel",
     "sha256": "39b50d94b9be6bda507862254e20c263f9b950e3160112348d10a938be9ce2c2"
   },
   {
-    "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.2/MODULE.bazel",
-    "sha256": "e2c890c8a515d6bca9c66d47718aa9e44b458fde64ec7204b8030bf2d349058c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.2/patches/go_dev_dep.patch",
+    "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/patches/go_dev_dep.patch",
     "sha256": "6e85a9eecbc488b0c55c4220ea1abbd09713a26e2b605373bf07e908faeeb03c"
   },
   {
-    "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.2/patches/module_dot_bazel_version.patch",
-    "sha256": "1f2468b6b119210547b701e3d55bbb3c784433231d2efca0719924692d94528e"
+    "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/patches/module_dot_bazel_version.patch",
+    "sha256": "5ed4352cf4e632404390986cc38b81a3ce10920fa80d55474acdd9f4c271ac41"
   },
   {
-    "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.2/source.json",
-    "sha256": "9e84e115c20e14652c5c21401ae85ff4daa8702e265b5c0b3bf89353f17aa212"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_linux_packages/0.4.1/MODULE.bazel",
-    "sha256": "9bcd612b78aa98db07f01ca7edc3129148aced24d3726884bba1f321031e724d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_linux_packages/0.4.1/source.json",
-    "sha256": "f3bbbf0f046fbc692b5e00f317088c6163b1874213027f1047bf505a1b9c647b"
+    "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/source.json",
+    "sha256": "a6f45a903134bebbf33a6166dd42b4c7ab45169de094b37a85f348ca41170a84"
   },
   {
     "url": "https://bcr.bazel.build/modules/bazel_skylib/1.0.3/MODULE.bazel",
@@ -494,10 +258,6 @@
   {
     "url": "https://bcr.bazel.build/modules/bazel_skylib/1.2.0/MODULE.bazel",
     "sha256": "44fe84260e454ed94ad326352a698422dbe372b21a1ac9f3eab76eb531223686"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_skylib/1.2.1/MODULE.bazel",
-    "sha256": "f35baf9da0efe45fa3da1696ae906eea3d615ad41e2e3def4aeb4e8bc0ef9a7a"
   },
   {
     "url": "https://bcr.bazel.build/modules/bazel_skylib/1.3.0/MODULE.bazel",
@@ -556,46 +316,6 @@
     "sha256": "41cbde7546542dee2f26e3f10bf1c4ac57909943194b7ac48cc5238a01893aa8"
   },
   {
-    "url": "https://bcr.bazel.build/modules/bazel_worker_api/0.0.1/MODULE.bazel",
-    "sha256": "02a13b77321773b2042e70ee5e4c5e099c8ddee4cf2da9cd420442c36938d4bd"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_worker_api/0.0.4/MODULE.bazel",
-    "sha256": "460aa12d01231a80cce03c548287b433b321d205b0028ae596728c35e5ee442e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_worker_api/0.0.8/MODULE.bazel",
-    "sha256": "396c1ef53835aafe3d42ce6619080531ee770648303731f16cfaa33fa056bf0c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_worker_api/0.0.8/source.json",
-    "sha256": "abaf8ac9d2ab2f47bda9af4c0c080ff7907378888e1f4bc62a0539dd13ba61e8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_worker_java/0.0.4/MODULE.bazel",
-    "sha256": "82494a01018bb7ef06d4a17ec4cd7a758721f10eb8b6c820a818e70d669500db"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_worker_java/0.0.8/MODULE.bazel",
-    "sha256": "e76479eae70bd4e8f5f4c2dfc5d03ab971cfb18750246c7b3f3454c5c2ee6629"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bazel_worker_java/0.0.8/source.json",
-    "sha256": "9395c4679444bc47bf7e51a710366a4480aa371c6f6bed01868e2fabcf11acec"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/boringssl/0.20260929.0/MODULE.bazel",
-    "sha256": "6e1f31b52510f9cb78a6ac24035617a091664ea3b086af5a2d50057e98619e04"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/boringssl/0.20260929.0/source.json",
-    "sha256": "fac11c1605b2d83da089d954ff10faf1b3db92715de819e032e9265d2a3b2018"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/brotli/1.1.0/MODULE.bazel",
-    "sha256": "3b5b90488995183419c4b5c9b063a164f6c0bc4d0d6b40550a612a5e860cc0fe"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/buildifier_prebuilt/10.0.1/MODULE.bazel",
     "sha256": "5befcf0b6bf57fdf132ae6f4b19a43a766a78a09d017031edcac38dbac8817e1"
   },
@@ -610,22 +330,6 @@
   {
     "url": "https://bcr.bazel.build/modules/buildifier_prebuilt/10.1.0/source.json",
     "sha256": "984c35566e7637562e96e2ae9fa65a34982a76b612bdff8408c46a85e847eea7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/buildozer/7.1.2/MODULE.bazel",
-    "sha256": "2e8dd40ede9c454042645fd8d8d0cd1527966aa5c919de86661e62953cd73d84"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/buildozer/7.1.2/source.json",
-    "sha256": "c9028a501d2db85793a6996205c8de120944f50a0d570438fcae0457a5f9d1f8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bzip2/1.0.8/MODULE.bazel",
-    "sha256": "83ee443b286b0b91566e5ee77e74ba6445895f3135467893871560f9e4ebc159"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/bzip2/1.0.8/source.json",
-    "sha256": "b64f3a2f973749cf5f6ee32b3d804af56a35a746228a7845ed5daa31c8cc8af1"
   },
   {
     "url": "https://bcr.bazel.build/modules/c-ares/1.15.0/MODULE.bazel",
@@ -684,14 +388,6 @@
     "sha256": "67453e911b15d825c82cf6a39bbdccf1729b473fadd460c3bcae55024c48982e"
   },
   {
-    "url": "https://bcr.bazel.build/modules/c4core/0.5.0/MODULE.bazel",
-    "sha256": "6f59de982e2ef2bea13f01b4ec8ac5cde012749063c051d7d927b43abd28543d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/c4core/0.5.0/source.json",
-    "sha256": "e01a9fca38b42c874e2860b6bcbb028237c0c2f9bd2deda185f41b10fe633573"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/cel-spec/0.15.0/MODULE.bazel",
     "sha256": "e1eed53d233acbdcf024b4b0bc1528116d92c29713251b5154078ab1348cb600"
   },
@@ -712,18 +408,6 @@
     "sha256": "af0408f0108ba99b834e426b83205ead3eb820a55dd9ef8a78b2512d751e4072"
   },
   {
-    "url": "https://bcr.bazel.build/modules/civetweb/1.16.bcr.1/MODULE.bazel",
-    "sha256": "d4cd273eae3ab919f6ae2eb7da3692e9bc1420346f645916290d4d8688b1bd06"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/civetweb/1.16.bcr.1/source.json",
-    "sha256": "a2dddab6e51dfbf8480a43a6a5d7272f88cb4cde53a5b6ebcd13ca76b1b68721"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/civetweb/1.16/MODULE.bazel",
-    "sha256": "46a38f9daeb57392e3827fce7d40926be0c802bd23cdd6bfd3a96c804de42fae"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/cmake_configure_file/0.1.4/MODULE.bazel",
     "sha256": "07acee851bb68a1a1dc5d09e7a454a5166fa86341738df49752843b65fb0d275"
   },
@@ -734,58 +418,6 @@
   {
     "url": "https://bcr.bazel.build/modules/cmake_configure_file/0.1.4/source.json",
     "sha256": "78b94a44bdca0c7f7c8a4d446122671e5cadaa74ac4db2bfcc195089bdd751a1"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/cpp-httplib/0.22.0/MODULE.bazel",
-    "sha256": "ae52a6b756b927694d99fd69328245763106361bfca873eec09194d92349f2a8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/cpp-httplib/0.22.0/source.json",
-    "sha256": "949832f5919eb3e3771e0b03a9ce65a20b4bcc36be9bbce7e82435aaab01ea61"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/curl/8.12.0.bcr.1/MODULE.bazel",
-    "sha256": "4f44af081ff8e3ae3fe09bf60da815002320fb4d27f0c3013c4057db4beef591"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/curl/8.21.0.bcr.1/MODULE.bazel",
-    "sha256": "f55df5f829919eddbb235c79fd58e8acb99d4dd38d692588080e9c29dd5076e3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/curl/8.21.0.bcr.1/source.json",
-    "sha256": "a29d0712a994f5c42d21b170c016e9880b400fb9170181194796bed7959382de"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/curl/8.4.0/MODULE.bazel",
-    "sha256": "0bc250aa1cb69590049383df7a9537c809591fcf876c620f5f097c58fdc9bc10"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/curl/8.7.1/MODULE.bazel",
-    "sha256": "088221c35a2939c555e6e47cb31a81c15f8b59f4daa8009b1e9271a502d33485"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/curl/8.8.0/MODULE.bazel",
-    "sha256": "7da3b3e79b0b4ee8f8c95d640bc6ad7b430ce66ef6e9c9d2bc29b3b5ef85f6fe"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/cython/3.0.11-1/MODULE.bazel",
-    "sha256": "868b3f5c956c3657420d2302004c6bb92606bfa47e314bab7f2ba0630c7c966c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/cython/3.0.11-1/source.json",
-    "sha256": "da318be900b8ca9c3d1018839d3bebc5a8e1645620d0848fa2c696d4ecf7c296"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/fast_float/8.0.2/MODULE.bazel",
-    "sha256": "43504664efdfa4c6cf1349626c87135c9b87926325c720458f396eee25568eda"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/fast_float/8.2.4/MODULE.bazel",
-    "sha256": "38f33a09e0c1f4d91aa68f2434e13d1d1b3e4a1522078204a389bb264c781a73"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/fast_float/8.2.4/source.json",
-    "sha256": "ce06290cf97317011fe09366b7cfef8d9de3413cdf8f343d95a493865f62e6ec"
   },
   {
     "url": "https://bcr.bazel.build/modules/flatbuffers/25.12.19/MODULE.bazel",
@@ -824,118 +456,6 @@
     "sha256": "0f55e72316f1593d78998e2dc2ddf2d80697c226c43dc66e4bf2e2e9fd99f52d"
   },
   {
-    "url": "https://bcr.bazel.build/modules/fuzztest/20241028.0/MODULE.bazel",
-    "sha256": "55ccf828e88fb6ef6aa7fc477f7d0d442c5e740f8c7581294862645069b4a88d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/fuzztest/20241028.0/source.json",
-    "sha256": "dc9bc5801d78274b062ee1dc1a27a0e1e63f8bd505cd46cc1e914a62c0f5c274"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gawk/5.3.2.bcr.1/MODULE.bazel",
-    "sha256": "cdf8cbe5ee750db04b78878c9633cc76e80dcf4416cbe982ac3a9222f80713c8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gawk/5.3.2.bcr.1/source.json",
-    "sha256": "fa7b512dfcb5eafd90ce3959cf42a2a6fe96144ebbb4b3b3928054895f2afac2"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.27.0/MODULE.bazel",
-    "sha256": "3446abd608295de6d90b4a8a118ed64a9ce11dcb3dda2dc3290a22056bd20996"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.30.0/MODULE.bazel",
-    "sha256": "f888a1effe338491f35f0e0e85003b47bb9d8295ccba73c37e07702d8d31c65b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.32.0/MODULE.bazel",
-    "sha256": "b499f58a5d0d3537f3cf5b76d8ada18242f64ec474d8391247438bf04f58c7b8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.33.0/MODULE.bazel",
-    "sha256": "a13a0f279b462b784fb8dd52a4074526c4a2afe70e114c7d09066097a46b3350"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.34.0/MODULE.bazel",
-    "sha256": "abdd8ce4d70978933209db92e436deb3a8b737859e9354fb5fd11fb5c2004c8a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.36.0/MODULE.bazel",
-    "sha256": "e375d5d6e9a6ca59b0cb38b0540bc9a05b6aa926d322f2de268ad267a2ee74c0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.39.1/MODULE.bazel",
-    "sha256": "1fa3fefad240e535066fd0e6950dfccd627d36dc699ee0034645e51dbde3980f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.40.0/MODULE.bazel",
-    "sha256": "42ba5378ebe845fca43989a53186ab436d956db498acde790685fe0e8f9c6146"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.45.0/MODULE.bazel",
-    "sha256": "ecd19ebe9f8e024e1ccffb6d997cc893a974bcc581f1ae08f386bdd448b10687"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.47.0/MODULE.bazel",
-    "sha256": "b61bb007c4efad134aa30ee7f4a8e2a39b22aa5685f005edaa022fbd1de43ebc"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.51.3/MODULE.bazel",
-    "sha256": "618a729142f66de1e2cb776d026413763be5b80d5e3d29ffb9d3d90c5defde90"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.54.0/MODULE.bazel",
-    "sha256": "10620287bdf57c55c2321ed5a387ade11c7187aba444fdec583c9f21c3263f45"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gazelle/0.54.0/source.json",
-    "sha256": "6c9639ac87508c7edea37bd9d5380581c96defde056ca26518d201a8816805e4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gloop/20260708.rc1/MODULE.bazel",
-    "sha256": "279ffe031c3e905d6c175ccbc10cf8f7e4418a39eaf2bbc950f385e8adad64e2"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gloop/20260708.rc1/patches/add_build.patch",
-    "sha256": "152c82c8d19b8da46f31c878cbad34662eb915d38e09caf10f877782d85a32ae"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gloop/20260708.rc1/patches/module_dot_bazel.patch",
-    "sha256": "f34673e026d0efff12fc473f114848bc4bf29235e66531ccbf8b75b29a243828"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gloop/20260708.rc1/source.json",
-    "sha256": "5479fb0b525efab73f527cf0267a55c29123e8e59b8e8c6b693d80d18704b206"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/google_benchmark/1.8.2/MODULE.bazel",
-    "sha256": "a70cf1bba851000ba93b58ae2f6d76490a9feb74192e57ab8e8ff13c34ec50cb"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/google_benchmark/1.8.3/MODULE.bazel",
-    "sha256": "2349ac3adb7917fdc4378e85fae533015dae3cb583ad1bd5d2c2185106c7c403"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/google_benchmark/1.8.4/MODULE.bazel",
-    "sha256": "c6d54a11dcf64ee63545f42561eda3fd94c1b5f5ebe1357011de63ae33739d5e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/google_benchmark/1.8.5/MODULE.bazel",
-    "sha256": "9ba9b31b984022828a950e3300410977eda2e35df35584c6b0b2d0c2e52766b7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/google_benchmark/1.9.2/MODULE.bazel",
-    "sha256": "1d30f717f00d5f18e7d8e55d18573bab80651d75b40e3391af2992cd2568577a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/google_benchmark/1.9.5/MODULE.bazel",
-    "sha256": "8a85cfd90b1e45e6e68f1aa2aa9efce3c04add57df732571d7fd54c07e7c5143"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/google_benchmark/1.9.5/source.json",
-    "sha256": "0bd357fd9db30ee31d5eb4c78b1086ce3d79b4423ce76de19e8a2fa7b2fa2e10"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/googleapis-cc/1.0.0/MODULE.bazel",
     "sha256": "cf01757e7590c56140a4b81638ff2b3e7074769e6271720bbf738fcda25b6fc2"
   },
@@ -944,36 +464,12 @@
     "sha256": "ab0e3a2ee9968a8848f59872fbbfa3e1f768597d71d2229e6caa319d357967c7"
   },
   {
-    "url": "https://bcr.bazel.build/modules/googleapis-go/1.0.0/MODULE.bazel",
-    "sha256": "0a207a4c49da28c5cc1f7b3aeb23c2f7828c85c14aa8d9db0e30357a8d2250ed"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googleapis-go/1.0.0/source.json",
-    "sha256": "ef189be4e7853e1ebc6123fe20b71822bf9896bd1f8eed8f68505c4585f72a48"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/googleapis-grpc-cc/1.0.0/MODULE.bazel",
     "sha256": "3553358a9d8d96026c9e28d9fb6c268574950d0be7fa9b4c0aeaf3c37c73f2d3"
   },
   {
     "url": "https://bcr.bazel.build/modules/googleapis-grpc-cc/1.0.0/source.json",
     "sha256": "fa7b79043b3c82bf74f1f2fa45af289e19b247375868d0752db2c114a1c7366c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googleapis-java/1.0.0/MODULE.bazel",
-    "sha256": "d633989337d069b5a95e6101777319681d7a4af4677e36801f11839d6512095c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googleapis-java/1.0.0/source.json",
-    "sha256": "ee59e2de37e4b531172870ac0296afa38f1ea004105ee21b2793c31a9d0ddccd"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googleapis-python/1.0.0/MODULE.bazel",
-    "sha256": "0ccd1614a914fb524b3ac267f9c97f9a5cd5412b027f0176b81a725882ec42ff"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googleapis-python/1.0.0/source.json",
-    "sha256": "24364f075ec5e6d5e0cfc5d651bd833b119e0cea1a45d51330c93461e3586e42"
   },
   {
     "url": "https://bcr.bazel.build/modules/googleapis-rules-registry/1.0.0/MODULE.bazel",
@@ -1032,74 +528,6 @@
     "sha256": "21558a194c519e27262cca9cf031bb166a666a8b7fb89993b700c828f8dc0857"
   },
   {
-    "url": "https://bcr.bazel.build/modules/googletest/1.11.0/MODULE.bazel",
-    "sha256": "3a83f095183f66345ca86aa13c58b59f9f94a2f81999c093d4eeaa2d262d12f4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.13.0/MODULE.bazel",
-    "sha256": "369533f4a302dc7d9ad1cd9a09a9e820a1d9a4011fad2dfa636b5bb225b9a6c7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.14.0.bcr.1/MODULE.bazel",
-    "sha256": "22c31a561553727960057361aa33bf20fb2e98584bc4fec007906e27053f80c6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.14.0/MODULE.bazel",
-    "sha256": "cfbcbf3e6eac06ef9d85900f64424708cc08687d1b527f0ef65aa7517af8118f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.15.2/MODULE.bazel",
-    "sha256": "6de1edc1d26cafb0ea1a6ab3f4d4192d91a312fd2d360b63adaa213cd00b2108"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.16.0/MODULE.bazel",
-    "sha256": "a175623c69e94fca4ca7acbc12031e637b0c489318cd4805606981d4d7adb34a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.17.0.bcr.2/MODULE.bazel",
-    "sha256": "827f54f492a3ce549c940106d73de332c2b30cebd0c20c0bc5d786aba7f116cb"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.17.0/MODULE.bazel",
-    "sha256": "dbec758171594a705933a29fcf69293d2468c49ec1f2ebca65c36f504d72df46"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.18.0.bcr.1/MODULE.bazel",
-    "sha256": "b489ffe6790bb6a3544b64c7604cbbea8a5529574cd4697dac227472656cea2b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.18.0.bcr.1/source.json",
-    "sha256": "963014628876b76748ab3babb368f53ff4afe6ee327bf9fc1e893e62757b6ac4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/googletest/1.18.0/MODULE.bazel",
-    "sha256": "00f855225d5746ca0d59965b09762e278b7259a6dfb7840d1b034ab60e72921e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gperftools/2.18.1/MODULE.bazel",
-    "sha256": "2bfde64989ae531d9fd9da9c2ccfff1212eafcfcb26b0594b59667d0190b6252"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/gperftools/2.18.1/source.json",
-    "sha256": "3425124f51a743ab03b3145f55bff4c0d255b5311b4ca54886db79ea461ebedb"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/grpc-java/1.62.2/MODULE.bazel",
-    "sha256": "99b8771e8c7cacb130170fed2a10c9e8fed26334a93e73b42d2953250885a158"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/grpc-java/1.66.0/MODULE.bazel",
-    "sha256": "86ff26209fac846adb89db11f3714b3dc0090fb2fb81575673cc74880cda4e7e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/grpc-java/1.69.0/MODULE.bazel",
-    "sha256": "53887af6a00b3b406d70175d3d07e84ea9362016ff55ea90b9185f0227bfaf98"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/grpc-proto/0.0.0-20240627-ec30f58/MODULE.bazel",
-    "sha256": "88de79051e668a04726e9ea94a481ec6f1692086735fd6f488ab908b3b909238"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/grpc/1.41.0/MODULE.bazel",
     "sha256": "5bcbfc2b274dabea628f0649dc50c90cf36543b1cfc31624832538644ad1aae8"
   },
@@ -1120,10 +548,6 @@
     "sha256": "0fa2b0fd028ce354febf0fe90f1ed8fecfbfc33118cddd95ac0418cc283333a0"
   },
   {
-    "url": "https://bcr.bazel.build/modules/grpc/1.66.0.bcr.3/MODULE.bazel",
-    "sha256": "f6047e89faf488f5e3e65cb2594c6f5e86992abec7487163ff6b623526e543b0"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/grpc/1.68.0/MODULE.bazel",
     "sha256": "6691126221dbfd615990cc81d0d9705b74937dbc4206fb9921cb0fc7b4fd4c6a"
   },
@@ -1136,72 +560,20 @@
     "sha256": "b800cd8e3e7555c1e61cba2e02d3a2fcf0e91f66e800db286d965d3b7a6a721a"
   },
   {
-    "url": "https://bcr.bazel.build/modules/grpc/1.71.0/MODULE.bazel",
-    "sha256": "7fcab2c05530373f1a442c362b17740dd0c75b6a2a975eec8f5bf4c70a37928a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/grpc/1.74.1/MODULE.bazel",
-    "sha256": "09523be10ba2bfd999683671d0f8f22fb5b20ec77ad89b05ef58ff19a1b65c82"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/grpc/1.80.0/MODULE.bazel",
     "sha256": "35ef253a0a31055c8a2495640516224647545b51673b0ccb956b116ee92ef554"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/highway/1.2.0/MODULE.bazel",
-    "sha256": "605dc84b4931a409f16d920409dc38718798754c1afa4c80115a32118d67acb3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/highway/1.2.0/source.json",
-    "sha256": "01a2c7e56a1850a28c0026c0adc32e52db44c6a1df142b3f88b2a3747a5bff7d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/highwayhash/0.0.0-20240305-5ad3bf8/MODULE.bazel",
-    "sha256": "5c7f29d5bd70feff14b0f65b39584957e18e4a8d555e5a29a4c36019afbb44b9"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/highwayhash/0.0.0-20240305-5ad3bf8/source.json",
-    "sha256": "211c0937ef5f537da6c3c135d12e60927c71b380642e207e4a02b86d29c55e85"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/jemalloc/5.3.0-bcr.4/MODULE.bazel",
-    "sha256": "1b8f4135f785f7277207ff99795a12482d8623f6ce038ec11175900088bceecf"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/jemalloc/5.3.0-bcr.4/source.json",
-    "sha256": "1ee14acb7c059e13402ce1d5ab9b4a05d05eac89f8d13a0052b8911bf1d0aede"
   },
   {
     "url": "https://bcr.bazel.build/modules/jq.bzl/0.1.0/MODULE.bazel",
     "sha256": "2ce69b1af49952cd4121a9c3055faa679e748ce774c7f1fda9657f936cae902f"
   },
   {
-    "url": "https://bcr.bazel.build/modules/jq.bzl/0.4.0/MODULE.bazel",
-    "sha256": "a7b39b37589f2b0dad53fd6c1ccaabbdb290330caa920d7ef3e6aad068cd4ab2"
+    "url": "https://bcr.bazel.build/modules/jq.bzl/0.1.0/patches/module_dot_bazel_version.patch",
+    "sha256": "c86a20ffbb78fef68e867e3048e2a4f949bac41ddcb353daccf190130d098842"
   },
   {
-    "url": "https://bcr.bazel.build/modules/jq.bzl/0.4.0/patches/module_dot_bazel_version.patch",
-    "sha256": "6e6807a6305ea3625d3e7edbd6e13ea19257c3e84cdc65d433b44c78ba433327"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/jq.bzl/0.4.0/source.json",
-    "sha256": "52ec7530c4618e03f634b30ff719814a68d7d39c235938b7aa2abbfe1eb1c52c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/jsoncpp/1.9.5/MODULE.bazel",
-    "sha256": "31271aedc59e815656f5736f282bb7509a97c7ecb43e927ac1a37966e0578075"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/jsoncpp/1.9.6.bcr.2/MODULE.bazel",
-    "sha256": "64f508885f907ac2518039b3d0c5c1703a8f6137d9f5d635067ba93d33c2670a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/jsoncpp/1.9.6.bcr.2/source.json",
-    "sha256": "13199fa0a267ca46814e9e6ab313a71890c8f1822e57376fdc23a2d2cd384051"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/jsoncpp/1.9.6/MODULE.bazel",
-    "sha256": "2f8d20d3b7d54143213c4dfc3d98225c42de7d666011528dc8fe91591e2e17b0"
+    "url": "https://bcr.bazel.build/modules/jq.bzl/0.1.0/source.json",
+    "sha256": "746bf13cac0860f091df5e4911d0c593971cd8796b5ad4e809b2f8e133eee3d5"
   },
   {
     "url": "https://bcr.bazel.build/modules/libmaxminddb/1.12.2/MODULE.bazel",
@@ -1218,26 +590,6 @@
   {
     "url": "https://bcr.bazel.build/modules/libmaxminddb/1.12.2/source.json",
     "sha256": "a0463895650ed75a4b73c7834af6dbd4f9083e7b486102933abe83dd12cecb04"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/libpfm/4.11.0.bcr.1/MODULE.bazel",
-    "sha256": "e5362dadc90aab6724c83a2cc1e67cbed9c89a05d97fb1f90053c8deb1e445c8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/libpfm/4.11.0.bcr.1/source.json",
-    "sha256": "0646414d9037f8aad148781dd760bec90b0b25ac12fda5e03f8aadbd6b9c61e6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/libpfm/4.11.0/MODULE.bazel",
-    "sha256": "45061ff025b301940f1e30d2c16bea596c25b176c8b6b3087e92615adbd52902"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/libprotobuf-mutator/1.5.bcr.1/MODULE.bazel",
-    "sha256": "148dd93e6eb15d32984af052c829cf7a5078911cd620b672fcd8bd4358171611"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/libprotobuf-mutator/1.5.bcr.1/source.json",
-    "sha256": "14e129dcbff9b660e44bc55fda0d5000c8ee842b8aabd341d081ecd70383ce1c"
   },
   {
     "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/MODULE.bazel",
@@ -1272,58 +624,6 @@
     "sha256": "f2b2f7240884946edffb820d9b1d2ad536de5c7f2ea220bfbb0b629e96dee4af"
   },
   {
-    "url": "https://bcr.bazel.build/modules/libunwind/1.8.3/MODULE.bazel",
-    "sha256": "ecc153c0d2f661fd730243439b2ca454968f21b7e73ff5f1ff1545b70e87a8a7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/libunwind/1.8.3/source.json",
-    "sha256": "8bba6459bed0b337c50f554292d724e2736edf906379556fa56a8a57d5a5299d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/lz4/1.9.4/MODULE.bazel",
-    "sha256": "e3d307b1d354d70f6c809167eafecf5d622c3f27e3971ab7273410f429c7f83a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/m4/1.4.21.bcr.4/MODULE.bazel",
-    "sha256": "40fef4b9091aea8e97b76a5706b3490b8d731ba008b02a883751ee2abf84daf4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/m4/1.4.21.bcr.4/source.json",
-    "sha256": "c4add456cedd43c0c0d1329bd52120f8eedb6191c6d8299448bce1ed81be60a4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/make/4.4.1.bcr.1/MODULE.bazel",
-    "sha256": "8ade2c4f2ebfc6389f8192d031d5702e84780069a096761aa2e502089fbb30f2"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/make/4.4.1.bcr.1/source.json",
-    "sha256": "dfe32147a5bc8ec7e4684e5dc753a1ebcf8084234d60c1e2ef478187727bc3ae"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/mbedtls/3.6.0/MODULE.bazel",
-    "sha256": "8e380e4698107c5f8766264d4df92e36766248447858db28187151d884995a09"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/mbedtls/3.6.5/MODULE.bazel",
-    "sha256": "f68edc3db5a01add21c85c2dc2211ecef43a974756656268d8171ad4fb1f30e3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/mbedtls/3.6.7/MODULE.bazel",
-    "sha256": "93022414b1cbf149efc1c904a16d6b18b03a73ee0e01518404cceeb780d22a41"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/mbedtls/3.6.7/source.json",
-    "sha256": "6f805859f925f191394ee7a773a7e76c16bf53ebf011f1bbff5e03834dc3e5af"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/mboworks_bzl/0.5.1/MODULE.bazel",
-    "sha256": "20c921aded4f4e00a6128dad47a843371c196ba8987474c11c8ba7b9da8c16f1"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/mboworks_bzl/0.5.1/source.json",
-    "sha256": "3d9086bb203475113a16afb0ca0c9b97fdb37fc6e5a62b604b60ffc2450dc8c5"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/msgpack-c/7.0.0/MODULE.bazel",
     "sha256": "265dab2386e30faade04da04efcbd8f6c73a0fff4d6480adc9ed7ebbcb438ab0"
   },
@@ -1342,74 +642,6 @@
   {
     "url": "https://bcr.bazel.build/modules/msgpack-c/7.0.0/source.json",
     "sha256": "5602873d1a0c1a995aa9ac09fe09e745a058e082cccaad833cbf2788419bfb3c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/ninja/1.13.2/MODULE.bazel",
-    "sha256": "5f28c618cff63811e0d1c4d264afc4eb86b9a660bf1baca38ea385c0dbfe3d26"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/ninja/1.13.2/source.json",
-    "sha256": "e6d388520a5881ab4f274c5c47a854f5ad401e9aa931da7550992ce15fd4c465"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/nlohmann_json/3.11.3/MODULE.bazel",
-    "sha256": "87023db2f55fc3a9949c7b08dc711fae4d4be339a80a99d04453c4bb3998eefc"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/nlohmann_json/3.12.0.bcr.1/MODULE.bazel",
-    "sha256": "a1c8bb07b5b91d971727c635f449d05623ac9608f6fe4f5f04254ea12f08e349"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/nlohmann_json/3.12.0.bcr.2/MODULE.bazel",
-    "sha256": "5c5596def463aeee17e5a4848a50f02f0cf4a351fc2f0dcc4444f1d87d2d3b08"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/nlohmann_json/3.12.0.bcr.2/patches/add_target_and_license.patch",
-    "sha256": "40915f1de2132a5ed7759af20051c83bd20e9426d3f132722109e7fe1c2868db"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/nlohmann_json/3.12.0.bcr.2/patches/module_dot_bazel.patch",
-    "sha256": "a2e776af201fa9e53d746875579dc6cb1d5abe2c0ef21198f5ae53544f43f38f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/nlohmann_json/3.12.0.bcr.2/source.json",
-    "sha256": "2b8823c08a9b22f5d516619e437059e449159e7472bffba256cced8ba74643b5"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/nlohmann_json/3.6.1/MODULE.bazel",
-    "sha256": "6f7b417dcc794d9add9e556673ad25cb3ba835224290f4f848f8e2db1e1fca74"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/numactl/2.0.19/MODULE.bazel",
-    "sha256": "4905b12bdbd33fa33f16ed1084939eea0d5081ea72b5d42591c32670009ef5c6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/numactl/2.0.19/source.json",
-    "sha256": "12874a996a808a6a8afc8f6251ceb95ee3d7f8aad2054f4f3e334076dbe3ea5b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/opencensus-cpp/0.0.0-20230502-50eb5de.bcr.2/MODULE.bazel",
-    "sha256": "cc18734138dd18c912c6ce2a59186db28f85d8058c99c9f21b46ca3e0aba0ebe"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/opencensus-cpp/0.0.0-20230502-50eb5de.bcr.2/source.json",
-    "sha256": "7c135f9d42bb3b045669c3c6ab3bb3c208e00b46aca4422eea64c29811a5b240"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/opencensus-cpp/0.0.0-20230502-50eb5de/MODULE.bazel",
-    "sha256": "02201d2921dadb4ec90c4980eca4b2a02904eddcf6fa02f3da7594fb7b0d821c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/opencensus-proto/0.4.1.bcr.2/MODULE.bazel",
-    "sha256": "789706a714855f92c5c8cfcf1ef32bbb64dcd3b7c9066756ad7986ec59709d29"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/opencensus-proto/0.4.1.bcr.2/source.json",
-    "sha256": "aadf3f53e08b72376506b7c4ea3d167010c9efb160d7d6e1e304ed646bac1b36"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/opencensus-proto/0.4.1/MODULE.bazel",
-    "sha256": "4a2e8b4d0b544002502474d611a5a183aa282251e14f6a01afe841c0c1b10372"
   },
   {
     "url": "https://bcr.bazel.build/modules/opentelemetry-cpp/1.14.2/MODULE.bazel",
@@ -1456,14 +688,6 @@
     "sha256": "407cd35e6a9ec89e542a575f4107bd637813170e68129c8f7471b341824b23e7"
   },
   {
-    "url": "https://bcr.bazel.build/modules/opentracing-cpp/1.6.0/MODULE.bazel",
-    "sha256": "b3925269f63561b8b880ae7cf62ccf81f6ece55b62cd791eda9925147ae116ec"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/opentracing-cpp/1.6.0/source.json",
-    "sha256": "da1cb1add160f5e5074b7272e9db6fd8f1b3336c15032cd0a653af9d2f484aed"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/package_metadata/0.0.2/MODULE.bazel",
     "sha256": "fb8d25550742674d63d7b250063d4580ca530499f045d70748b1b142081ebb92"
   },
@@ -1472,24 +696,12 @@
     "sha256": "77890552ecea9e284b5424c9de827a58099348763a4359e975c359a83d4faa83"
   },
   {
-    "url": "https://bcr.bazel.build/modules/package_metadata/0.0.5/MODULE.bazel",
-    "sha256": "ef4f9439e3270fdd6b9fd4dbc3d2f29d13888e44c529a1b243f7a31dfbc2e8e4"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/MODULE.bazel",
     "sha256": "7adb03933fc8401f495800cf4eafcff0edc6da0ff55c7db223ef69d19f689486"
   },
   {
     "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/source.json",
     "sha256": "50639625e937b56115012674c797cca7a05a96b4878c87d803c13dc2b31de8a0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pkgconf/3.0.7/MODULE.bazel",
-    "sha256": "b40f6bfd17bebe65e7606e978417ec45ed16672cd7b2c5c43f7a55fc91aa4f0c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pkgconf/3.0.7/source.json",
-    "sha256": "d6657631d2ee8ca9abb92f51794ed07c8bf75e75e9f5e8dc8eadbb74b8a11b9b"
   },
   {
     "url": "https://bcr.bazel.build/modules/platforms/0.0.10/MODULE.bazel",
@@ -1536,276 +748,8 @@
     "sha256": "fcf351c47596c939140ab0d333dfdd08ed1ea6ce33c2fe70c12493a301cf1344"
   },
   {
-    "url": "https://bcr.bazel.build/modules/prometheus-cpp/1.2.4/MODULE.bazel",
-    "sha256": "0fbe5dcff66311947a3f6b86ebc6a6d9328e31a28413ca864debc4a043f371e5"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/prometheus-cpp/1.3.0.bcr.1/MODULE.bazel",
-    "sha256": "116ad46e97c1d2aeb020fe2899a342a7e703574ce7c0faf7e4810f938c974a9a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/prometheus-cpp/1.3.0.bcr.2/MODULE.bazel",
-    "sha256": "51570a6677b34eacb44808e9e3e4552a451a184f4a8773f5bb275937955dfb41"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/prometheus-cpp/1.3.0.bcr.2/source.json",
-    "sha256": "e05ed9ce09a1179566ba841a0915f71563c089a349428abf8adb3d9ebbb81190"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/prometheus-cpp/1.3.0/MODULE.bazel",
-    "sha256": "ce82e086bbc0b60267e970f6a54b2ca6d0f22d3eb6633e00e2cc2899c700f3d8"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/proto-converter/0.0.0-20230607-d77ff30/MODULE.bazel",
     "sha256": "2f90a76957eb1260f952182aa4b201ba09231822b7b8e3646d12df787e81baac"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/21.7/MODULE.bazel",
-    "sha256": "a5a29bb89544f9b97edce05642fac225a808b5b7be74038ea3640fae2f8e66a7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/23.1/MODULE.bazel",
-    "sha256": "88b393b3eb4101d18129e5db51847cd40a5517a53e81216144a8c32dfeeca52a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/24.4/MODULE.bazel",
-    "sha256": "7bc7ce5f2abf36b3b7b7c8218d3acdebb9426aeb35c2257c96445756f970eb12"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/25.6/MODULE.bazel",
-    "sha256": "fc0ae073b47c7ede88b825ff79e64f1c058967c7a87a86cdf4abecd9e0516625"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/26.0.bcr.1/MODULE.bazel",
-    "sha256": "8f04d38c2da40a3715ff6bdce4d32c5981e6432557571482d43a62c31a24c2cf"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/26.0.bcr.2/MODULE.bazel",
-    "sha256": "62e0b84ca727bdeb55a6fe1ef180e6b191bbe548a58305ea1426c158067be534"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/26.0/MODULE.bazel",
-    "sha256": "8402da964092af40097f4a205eec2a33fd4a7748dc43632b7d1629bfd9a2b856"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/27.0-rc2/MODULE.bazel",
-    "sha256": "b2b0dbafd57b6bec0ca9b251da02e628c357dab53a097570aa7d79d020f107cf"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/27.0/MODULE.bazel",
-    "sha256": "7873b60be88844a0a1d8f80b9d5d20cfbd8495a689b8763e76c6372998d3f64c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/27.1/MODULE.bazel",
-    "sha256": "703a7b614728bb06647f965264967a8ef1c39e09e8f167b3ca0bb1fd80449c0d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/27.2/MODULE.bazel",
-    "sha256": "32450b50673882e4c8c3d10a83f3bc82161b213ed2f80d17e38bece8f165c295"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/27.5/MODULE.bazel",
-    "sha256": "1723de82125423bba88590fbbbe7d84792b9de70fa2bd76e9e3d83f9d7f1640b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/28.2/MODULE.bazel",
-    "sha256": "c0c8e51757df486d0314fa290e174d707bad4a6c2aa5ccb08a4b4abd76a23e90"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/28.3/MODULE.bazel",
-    "sha256": "2b3764bbab2e46703412bd3b859efcf0322638ed015e88432df3bb740507a1e9"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/29.0-rc2.bcr.1/MODULE.bazel",
-    "sha256": "52f4126f63a2f0bbf36b99c2a87648f08467a4eaf92ba726bc7d6a500bbf770c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/29.0-rc2/MODULE.bazel",
-    "sha256": "6241d35983510143049943fc0d57937937122baf1b287862f9dc8590fc4c37df"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/29.0-rc3/MODULE.bazel",
-    "sha256": "33c2dfa286578573afc55a7acaea3cada4122b9631007c594bf0729f41c8de92"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/29.0/MODULE.bazel",
-    "sha256": "319dc8bf4c679ff87e71b1ccfb5a6e90a6dbc4693501d471f48662ac46d04e4e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/29.1/MODULE.bazel",
-    "sha256": "557c3457560ff49e122ed76c0bc3397a64af9574691cb8201b4e46d4ab2ecb95"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/29.3/MODULE.bazel",
-    "sha256": "77480eea5fb5541903e49683f24dc3e09f4a79e0eea247414887bb9fc0066e94"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/3.19.0/MODULE.bazel",
-    "sha256": "6b5fbb433f760a99a22b18b6850ed5784ef0e9928a72668b66e4d7ccd47db9b0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/3.19.2/MODULE.bazel",
-    "sha256": "532ffe5f2186b69fdde039efe6df13ba726ff338c6bc82275ad433013fa10573"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/3.19.6/MODULE.bazel",
-    "sha256": "9233edc5e1f2ee276a60de3eaa47ac4132302ef9643238f23128fea53ea12858"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/30.0/MODULE.bazel",
-    "sha256": "0e736de5d52ad7824113f47e65256a26ee74b689ba859c5447a0663e5a075409"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/31.1/MODULE.bazel",
-    "sha256": "379a389bb330b7b8c1cdf331cc90bf3e13de5614799b3b52cdb7c6f389f6b38e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/32.0/MODULE.bazel",
-    "sha256": "0741cf24f8e1185286578069060e905ed67d68eef5990bfa3dea3fc1afba14c7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/32.1/MODULE.bazel",
-    "sha256": "89cd2866a9cb07fee9ff74c41ceace11554f32e0d849de4e23ac55515cfada4d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/33.0/MODULE.bazel",
-    "sha256": "c5270efb4aad37a2f893536076518793f409ea7df07a06df995d848d1690f21c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/33.2/MODULE.bazel",
-    "sha256": "e8d408653b855e467ac7f99f2dfae8f073ae421fd4eb9a05b5ade5118d66cc3d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/33.4/MODULE.bazel",
-    "sha256": "114775b816b38b6d0ca620450d6b02550c60ceedfdc8d9a229833b34a223dc42"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/34.0.bcr.1/MODULE.bazel",
-    "sha256": "74e541b0ba877813da786a11707d4e394433c157841d5111a36be0d44b907931"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/35.0/MODULE.bazel",
-    "sha256": "ee97170c013d94c366bbb5fe8a97b0650477cbc00e5e0f6a2c297484bc34d81b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/protobuf/35.1/MODULE.bazel",
-    "sha256": "9f25044d646c9c1b1e03b25aa3818bf5250078eabadbd213ea940262dba99471"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/proxy-wasm-rust-sdk/0.2.5/MODULE.bazel",
-    "sha256": "c44116b797e7f37fa3dcd379befe5b29753add6d16d7c6a02af84522960072e7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/proxy-wasm-rust-sdk/0.2.5/source.json",
-    "sha256": "a3efa79635a285eb2c9d36e3c69e138881932e03de3e240662eb7bbbd330b675"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pybind11_bazel/2.11.1.bzl.1/MODULE.bazel",
-    "sha256": "1ef2994c097ee88f8f7ae8fbf991aaefb0603b2540fe575eca14943bc9f220a6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pybind11_bazel/2.11.1.bzl.3/MODULE.bazel",
-    "sha256": "a1b973f5bfa6df193ec17010c461494fae18a2b4477ff3dc8086846ca806683d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pybind11_bazel/2.11.1/MODULE.bazel",
-    "sha256": "88af1c246226d87e65be78ed49ecd1e6f5e98648558c14ce99176da041dc378e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pybind11_bazel/2.12.0/MODULE.bazel",
-    "sha256": "e6f4c20442eaa7c90d7190d8dc539d0ab422f95c65a57cc59562170c58ae3d34"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pybind11_bazel/2.13.6/MODULE.bazel",
-    "sha256": "2d746fda559464b253b2b2e6073cb51643a2ac79009ca02100ebbc44b4548656"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pybind11_bazel/3.0.0/MODULE.bazel",
-    "sha256": "a2bfa6020ed603a00d944161c63173c7f109774e99bee0c2cd8dbf24159f8134"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/pybind11_bazel/3.0.0/source.json",
-    "sha256": "d8f5104d4c21d272bf327ebe44366fb0b4c036cdaa1f5cceb21a408ca4ef2ef8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel",
-    "sha256": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json",
-    "sha256": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rapidyaml/0.15.2/MODULE.bazel",
-    "sha256": "963d4b073bdfd453fe6bc4fb2943046092230dc49a9855d78da602490913491f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rapidyaml/0.15.2/source.json",
-    "sha256": "24770b69b08f79a7737341c5f27ae4b42f7fd7c972f390091e6006eb7408abc6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2021-09-01/MODULE.bazel",
-    "sha256": "bcb6b96f3b071e6fe2d8bed9cc8ada137a105f9d2c5912e91d27528b3d123833"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2023-09-01/MODULE.bazel",
-    "sha256": "cb3d511531b16cfc78a225a9e2136007a48cf8a677e4264baeab57fe78a80206"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2024-02-01/MODULE.bazel",
-    "sha256": "5ed922cb8b6c110e30969695e73bd0d3159576bf17ce8ee2443a7d07bf500551"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2024-04-01/MODULE.bazel",
-    "sha256": "eb949379b51784dcc859dfa3655b6e46da179837873ee05aaf7f3b811a7a03ac"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2024-05-01/MODULE.bazel",
-    "sha256": "55a3f059538f381107824e7d00df5df6d061ba1fb80e874e4909c0f0549e8f3e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2024-07-02.bcr.1/MODULE.bazel",
-    "sha256": "b4963dda9b31080be1905ef085ecd7dd6cd47c05c79b9cdf83ade83ab2ab271a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2024-07-02/MODULE.bazel",
-    "sha256": "0eadc4395959969297cbcf31a249ff457f2f1d456228c67719480205aa306daa"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2025-08-12.bcr.1/MODULE.bazel",
-    "sha256": "e09b434b122bfb786a69179f9b325e35cb1856c3f56a7a81dd61609260ed46e1"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2025-11-05.bcr.1/MODULE.bazel",
-    "sha256": "3d9d4995833fc0334fc5c88b56a05288dd25d651544cd7b2233bbd6357bbeba0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/re2/2025-11-05.bcr.1/source.json",
-    "sha256": "7df1394aabda1c9bc188a302f5d54b1c657924edd04ebc57d2be29dbd7efd141"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/riegeli/0.0.0-20240606-973b6f0/MODULE.bazel",
-    "sha256": "3e8067b12d3a3bb4bc297b29c66a778af0c1da0cddbfde37d18c077ffc365602"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/riegeli/0.0.0-20240606-973b6f0/source.json",
-    "sha256": "7383c71350a45496e37b4e55974fb5c9e90ec7397070a4d6fc7c9a00117f95cf"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_android/0.1.1/MODULE.bazel",
-    "sha256": "48809ab0091b07ad0182defb787c4c5328bd3a278938415c00a7b69b50c4d3a8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_android/0.6.4/MODULE.bazel",
-    "sha256": "b4cde12d506dd65d82b2be39761f49f5797303343a3d5b4ee191c0cdf9ef387c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_android/0.7.1/MODULE.bazel",
-    "sha256": "a806fc382a774252f228a40e3b11b9fcc6276f8778c7fb33e9f72937c6258363"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_android/0.7.1/source.json",
-    "sha256": "151440aed3f0f73a00d4ed5cec5d31f63a6fef9b95d8fab1eb1810150fa525f2"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_apple/3.13.0/MODULE.bazel",
@@ -1832,10 +776,6 @@
     "sha256": "33eea0f632b6175f9433bdecb36794ab8c831d15cd3bc54e57743b22b3e220c0"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_buf/0.1.1/MODULE.bazel",
-    "sha256": "6189aec18a4f7caff599ad41b851ab7645d4f1e114aa6431acf9b0666eb92162"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_buf/0.5.4/MODULE.bazel",
     "sha256": "735754ce5c8ed7ddf38201b8d937cc8f055dd7218e8a7c0d5b2b539d9cc66e44"
   },
@@ -1850,10 +790,6 @@
   {
     "url": "https://bcr.bazel.build/modules/rules_cc/0.0.10/MODULE.bazel",
     "sha256": "ec1705118f7eaedd6e118508d3d26deba2a4e76476ada7e0e3965211be012002"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_cc/0.0.13/MODULE.bazel",
-    "sha256": "0e8529ed7b323dad0775ff924d2ae5af7640b23553dfcd4d34344c7e7a867191"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_cc/0.0.14/MODULE.bazel",
@@ -1876,14 +812,6 @@
     "sha256": "6915987c90970493ab97393024c156ea8fb9f3bea953b2f3ec05c34f19b5695c"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_cc/0.0.5/MODULE.bazel",
-    "sha256": "be41f87587998fe8890cd82ea4e848ed8eb799e053c224f78f3ff7fe1a1d9b74"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_cc/0.0.6/MODULE.bazel",
-    "sha256": "abf360251023dfe3efcef65ab9d56beefa8394d4176dd29529750e1c57eaa33f"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_cc/0.0.8/MODULE.bazel",
     "sha256": "964c85c82cfeb6f3855e6a07054fdb159aced38e99a5eecf7bce9d53990afa3e"
   },
@@ -1896,10 +824,6 @@
     "sha256": "2f0222a6f229f0bf44cd711dc13c858dad98c62d52bd51d8fc3a764a83125513"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_cc/0.1.2/MODULE.bazel",
-    "sha256": "557ddc3a96858ec0d465a87c0a931054d7dcfd6583af2c7ed3baf494407fd8d0"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_cc/0.1.4/MODULE.bazel",
     "sha256": "bb03a452a7527ac25a7518fb86a946ef63df860b9657d8323a0c50f8504fb0b9"
   },
@@ -1910,10 +834,6 @@
   {
     "url": "https://bcr.bazel.build/modules/rules_cc/0.2.0/MODULE.bazel",
     "sha256": "b5c17f90458caae90d2ccd114c81970062946f49f355610ed89bebf954f5783c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_cc/0.2.11/MODULE.bazel",
-    "sha256": "e94f24f065bf2191dba2dace951814378b66a94bb3bcc48077492fe0508059b5"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_cc/0.2.13/MODULE.bazel",
@@ -1972,26 +892,6 @@
     "sha256": "f1df20f0bf22c28192a794f29b501ee2018fa37a3862a1a2132ae2940a23a642"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_cc/0.2.9/MODULE.bazel",
-    "sha256": "34263f1dca62ea664265438cef714d7db124c03e1ed55ebb4f1dc860164308d1"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_cc_autoconf/0.13.2/MODULE.bazel",
-    "sha256": "3ec13b93183a28b7088563e0fef1a51835dde06c272a1dabc5900e8bc26b2188"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_cc_autoconf/0.24.0/MODULE.bazel",
-    "sha256": "332e2a2972ef5d5a537b2dbc23bea7a0d5d97fc5fa82cebe032b1b8d509b06a1"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_cc_autoconf/0.24.0/source.json",
-    "sha256": "7b729d9f90f03cfd1214a69ddb1f7efd0009d68271ccdbfa7dec9f2dcabaaa55"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_foreign_cc/0.10.1/MODULE.bazel",
-    "sha256": "b9527010e5fef060af92b6724edb3691970a5b1f76f74b21d39f7d433641be60"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_foreign_cc/0.15.1/MODULE.bazel",
     "sha256": "c2c60d26c79fda484acb95cdbec46e89d6b28b4845cb277160ce1e0c8622bb88"
   },
@@ -2008,14 +908,6 @@
     "sha256": "a22a8da3386e9b042fdfebf9d4e79f4a71d1f088e5b41194cd7b2e51412f41a4"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_foreign_cc/0.9.0/MODULE.bazel",
-    "sha256": "c9e8c682bf75b0e7c704166d79b599f93b72cfca5ad7477df596947891feeef6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_fuzzing/0.5.2/MODULE.bazel",
-    "sha256": "40c97d1144356f52905566c55811f13b299453a14ac7769dfba2ac38192337a8"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_fuzzing/0.6.0/MODULE.bazel",
     "sha256": "85e11f0640353bd11190db8d8e11162ab7684f382085b81c1bab0702d568f445"
   },
@@ -2028,124 +920,24 @@
     "sha256": "5dda75d267a03611001147cb00874de5c8e7503e1cfbe3c225479dff89bfd111"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.33.0/MODULE.bazel",
-    "sha256": "a2b11b64cd24bf94f57454f53288a5dacfe6cb86453eee7761b7637728c1910c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.38.1/MODULE.bazel",
-    "sha256": "fb8e73dd3b6fc4ff9d260ceacd830114891d49904f5bda1c16bc147bcc254f71"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.39.1/MODULE.bazel",
-    "sha256": "d34fb2a249403a5f4339c754f1e63dc9e5ad70b47c5e97faee1441fc6636cd61"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.41.0/MODULE.bazel",
-    "sha256": "55861d8e8bb0e62cbd2896f60ff303f62ffcb0eddb74ecb0e5c0cbe36fc292c8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.42.0/MODULE.bazel",
-    "sha256": "8cfa875b9aa8c6fce2b2e5925e73c1388173ea3c32a0db4d2b4804b453c14270"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.45.1/MODULE.bazel",
-    "sha256": "6d7884f0edf890024eba8ab31a621faa98714df0ec9d512389519f0edff0281a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.46.0/MODULE.bazel",
-    "sha256": "3477df8bdcc49e698b9d25f734c4f3a9f5931ff34ee48a2c662be168f5f2d3fd"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.48.0/MODULE.bazel",
-    "sha256": "d00ebcae0908ee3f5e6d53f68677a303d6d59a77beef879598700049c3980a03"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.49.0/MODULE.bazel",
-    "sha256": "61cfc1ba17123356d1b12b6c50f6e0162b2cc7fd6f51753c12471e973a0f72a5"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.50.1/MODULE.bazel",
-    "sha256": "b91a308dc5782bb0a8021ad4330c81fea5bda77f96b9e4c117b9b9c8f6665ee0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.51.0-rc2/MODULE.bazel",
-    "sha256": "edfc3a9cea7bedb0eaaff37b0d7817c1a4bf72b3c615580b0ffcee6c52690fd4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.53.0/MODULE.bazel",
-    "sha256": "a4ed760d3ac0dbc0d7b967631a9a3fd9100d28f7d9fcf214b4df87d4bfff5f9a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.59.0/MODULE.bazel",
-    "sha256": "b7e43e7414a3139a7547d1b4909b29085fbe5182b6c58cbe1ed4c6272815aeae"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.63.0/MODULE.bazel",
-    "sha256": "a2079e783a5d2715a90e6e2970ec8ffd717a487ff2aecb5f553e3975c5294a21"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.63.0/patches/module_dot_bazel_version.patch",
-    "sha256": "efc5070546df568ff2bb1c5623e73e22bb34ba311372355586bed5efaac09158"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_go/0.63.0/source.json",
-    "sha256": "5bf37b45c440ac03abad0cbfa8b8b8dd89cc4e82bc8305f468b8436fa58bae78"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/4.0.0/MODULE.bazel",
-    "sha256": "5a78a7ae82cd1a33cef56dc578c7d2a46ed0dca12643ee45edbb8417899e6f74"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_java/5.1.0/MODULE.bazel",
     "sha256": "324b6478b0343a3ce7a9add8586ad75d24076d6d43d2f622990b9c1cfd8a1b15"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/5.3.5/MODULE.bazel",
-    "sha256": "a4ec4f2db570171e3e5eb753276ee4b389bae16b96207e9d3230895c99644b86"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_java/6.0.0/MODULE.bazel",
     "sha256": "8a43b7df601a7ec1af61d79345c17b31ea1fedc6711fd4abfd013ea612978e39"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_java/6.3.0/MODULE.bazel",
-    "sha256": "a97c7678c19f236a956ad260d59c86e10a463badb7eb2eda787490f4c969b963"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/6.4.0/MODULE.bazel",
-    "sha256": "e986a9fe25aeaa84ac17ca093ef13a4637f6107375f64667a15999f77db6c8f6"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_java/6.5.2/MODULE.bazel",
     "sha256": "1d440d262d0e08453fa0c4d8f699ba81609ed0e9a9a0f02cd10b3e7942e61e31"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/7.1.0/MODULE.bazel",
-    "sha256": "30d9135a2b6561c761bd67bd4990da591e6bdc128790ce3e7afd6a3558b2fb64"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/7.10.0/MODULE.bazel",
-    "sha256": "530c3beb3067e870561739f1144329a21c851ff771cd752a49e06e3dc9c2e71a"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_java/7.12.2/MODULE.bazel",
     "sha256": "579c505165ee757a4280ef83cda0150eea193eed3bef50b1004ba88b99da6de6"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_java/7.2.0/MODULE.bazel",
-    "sha256": "06c0334c9be61e6cef2c8c84a7800cef502063269a5af25ceb100b192453d4ab"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/7.3.2/MODULE.bazel",
-    "sha256": "50dece891cfdf1741ea230d001aa9c14398062f2b7c066470accace78e412bc2"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_java/7.4.0/MODULE.bazel",
     "sha256": "a592852f8a3dd539e82ee6542013bf2cadfc4c6946be8941e189d224500a8934"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/7.6.1/MODULE.bazel",
-    "sha256": "2f14b7e8a1aa2f67ae92bc69d1ec0fa8d9f827c4e17ff5e5f02e91caa3b2d0fe"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_java/7.6.5/MODULE.bazel",
@@ -2160,36 +952,12 @@
     "sha256": "0f20b1cecaa8e52f60a8f071e59a20b4e3b9a67f6c56c802ea256f6face692d3"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_java/8.3.2/MODULE.bazel",
-    "sha256": "7336d5511ad5af0b8615fdc7477535a2e4e723a357b6713af439fe8cf0195017"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_java/8.5.0/MODULE.bazel",
     "sha256": "c081eda83625b6d97144f2da9dd5f074ecd56ba10f238257e7a90f56ee8a9c3c"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_java/8.5.1/MODULE.bazel",
-    "sha256": "d8a9e38cc5228881f7055a6079f6f7821a073df3744d441978e7a43e20226939"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/8.6.0/MODULE.bazel",
-    "sha256": "9c064c434606d75a086f15ade5edb514308cccd1544c2b2a89bbac4310e41c71"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_java/8.6.1/MODULE.bazel",
     "sha256": "f4808e2ab5b0197f094cabce9f4b006a27766beb6a9975931da07099560ca9c2"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/8.6.3/MODULE.bazel",
-    "sha256": "e90505b7a931d194245ffcfb6ff4ca8ef9d46b4e830d12e64817752e0198e2ed"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/8.9.0/MODULE.bazel",
-    "sha256": "e17c876cb53dcd817b7b7f0d2985b710610169729e8c371b2221cacdcd3dce4a"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_java/9.3.0/MODULE.bazel",
-    "sha256": "f657c72d65ac449caae9abf2e68e66c0d36f9416848c4c4903d0b3234229e7f2"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_java/9.9.0/MODULE.bazel",
@@ -2200,86 +968,6 @@
     "sha256": "9c4e694db18812d19b5c1e279ba9dffc1adc3fcac163896829f374a7c426fe12"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/4.4.2/MODULE.bazel",
-    "sha256": "a56b85e418c83eb1839819f0b515c431010160383306d13ec21959ac412d2fe7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/5.1/MODULE.bazel",
-    "sha256": "33f6f999e03183f7d088c9be518a63467dfd0be94a11d0055fe2d210f89aa909"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/5.2/MODULE.bazel",
-    "sha256": "d9351ba35217ad0de03816ef3ed63f89d411349353077348a45348b096615036"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/5.3/MODULE.bazel",
-    "sha256": "bf93870767689637164657731849fb887ad086739bd5d360d90007a581d5527d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/6.0/MODULE.bazel",
-    "sha256": "37c93a5a78d32e895d52f86a8d0416176e915daabd029ccb5594db422e87c495"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/6.1/MODULE.bazel",
-    "sha256": "75b5fec090dbd46cf9b7d8ea08cf84a0472d92ba3585b476f44c326eda8059c4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/6.2/MODULE.bazel",
-    "sha256": "36a6e52487a855f33cb960724eb56547fa87e2c98a0474c3acad94339d7f8e99"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/6.3/MODULE.bazel",
-    "sha256": "c998e060b85f71e00de5ec552019347c8bca255062c990ac02d051bb80a38df0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/6.6/MODULE.bazel",
-    "sha256": "153042249c7060536dc95b6bb9f9bb8063b8a0b0cb7acdb381bddbc2374aed55"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/6.7/MODULE.bazel",
-    "sha256": "e717beabc4d091ecb2c803c2d341b88590e9116b8bf7947915eeb33aab4f96dd"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/6.9/MODULE.bazel",
-    "sha256": "07c5db05527db7744a54fcffd653e1550d40e0540207a7f7e6d0a4de5bef8274"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/7.1/MODULE.bazel",
-    "sha256": "e151b1beaa45bfc9e5de4df637d980e27039eb2b1092a95972bf2adbf99ac1a0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_jvm_external/7.1/source.json",
-    "sha256": "8cb571a9631c39bf29c1842958542f14bba1c704fe2bcde4fa54679b2a6b3d6f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_kotlin/1.9.0/MODULE.bazel",
-    "sha256": "ef85697305025e5a61f395d4eaede272a5393cee479ace6686dba707de804d59"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_kotlin/1.9.5/MODULE.bazel",
-    "sha256": "043a16a572f610558ec2030db3ff0c9938574e7dd9f58bded1bb07c0192ef025"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_kotlin/1.9.6/MODULE.bazel",
-    "sha256": "d269a01a18ee74d0335450b10f62c9ed81f2321d7958a2934e44272fe82dcef3"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_kotlin/2.2.2/MODULE.bazel",
-    "sha256": "00d39c5e0fa78cd86193946265bb849e7878c24e44260f9525108428852b315c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_kotlin/2.3.20/MODULE.bazel",
-    "sha256": "3443d53d275e14fecfebd0b491f01d06ea3883c04a1b3336e7ae9d5ec9066bef"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_kotlin/2.3.20/patches/module_dot_bazel_version.patch",
-    "sha256": "9bebfb0d2b0d6b8de289115a21ddcc9846f4efa112468e5571c1115eca6bf424"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_kotlin/2.3.20/source.json",
-    "sha256": "5a5553cffea43f2c5156c8ad0de4a14ad95413ceb39cd4d08f50e2aea86927e8"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_license/0.0.3/MODULE.bazel",
     "sha256": "627e9ab0247f7d1e05736b59dbb1b6871373de5ad31c3011880b4133cafd4bd0"
   },
@@ -2288,24 +976,12 @@
     "sha256": "088fbeb0b6a419005b89cf93fe62d9517c0a2b8bb56af3244af65ecfe37e7d5d"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_license/0.0.8/MODULE.bazel",
-    "sha256": "5669c6fe49b5134dbf534db681ad3d67a2d49cfc197e4a95f1ca2fd7f3aebe96"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/MODULE.bazel",
     "sha256": "a7fda60eefdf3d8c827262ba499957e4df06f659330bbe6cdbdb975b768bb65c"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/source.json",
     "sha256": "a52c89e54cc311196e478f8382df91c15f7a2bfdf4c6cd0e2675cc2ff0b56efb"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_m4/0.3.1/MODULE.bazel",
-    "sha256": "dcfb70aa14ba4ab99bcda9605d6fd0c8de4531a74bf854fb76ecd9f93a6f1e7e"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_m4/0.3.1/source.json",
-    "sha256": "43e9093a7921c709a70395f4af26da7af6e1419c8e9d76726bce1ea9d90557fd"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_nodejs/5.8.2/MODULE.bazel",
@@ -2392,40 +1068,8 @@
     "sha256": "39f89066c12c24097854e8f57ab8558929f9c8d474d34b2c00ac04630ad8940e"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_proto_grpc/5.8.0/MODULE.bazel",
-    "sha256": "38e2acb9aa480a04c780fa4b11bfaae0fa16e05f85f6d8fc32e044bad683ed86"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_proto_grpc/5.8.0/source.json",
-    "sha256": "142d5c5dd650d0f817936835738daa7df2256dfb33c247163b600ab28cba31d1"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_proto_grpc_cpp/5.8.0/MODULE.bazel",
-    "sha256": "7d61151dd22f6df5fc81eda68b0c4a09eb21c9ecb8ccbd2aea1ad772d536e278"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_proto_grpc_cpp/5.8.0/source.json",
-    "sha256": "d02c9e2c9b3168e06e306fe337e1c5a00e778e7c504fdbf1fbb77c0105c4a234"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.10.2/MODULE.bazel",
-    "sha256": "cc82bc96f2997baa545ab3ce73f196d040ffb8756fd2d66125a530031cd90e5f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.20.0/MODULE.bazel",
-    "sha256": "bfe14d17f20e3fe900b9588f526f52c967a6f281e47a1d6b988679bd15082286"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_python/0.22.1/MODULE.bazel",
     "sha256": "26114f0c0b5e93018c0c066d6673f1a2c3737c7e90af95eff30cfee38d0bbac7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.23.1/MODULE.bazel",
-    "sha256": "49ffccf0511cb8414de28321f5fcf2a31312b47c40cc21577144b7447f2bf300"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.25.0/MODULE.bazel",
-    "sha256": "72f1506841c920a1afec76975b35312410eea3aa7b63267436bfb1dd91d2d382"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_python/0.28.0/MODULE.bazel",
@@ -2440,24 +1084,12 @@
     "sha256": "93a43dc47ee570e6ec9f5779b2e64c1476a6ce921c48cc9a1678a91dd5f8fd58"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.33.2/MODULE.bazel",
-    "sha256": "3e036c4ad8d804a4dad897d333d8dce200d943df4827cb849840055be8d2e937"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.34.0/MODULE.bazel",
-    "sha256": "1d623d026e075b78c9fde483a889cda7996f5da4f36dffb24c246ab30f06513a"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_python/0.35.0/MODULE.bazel",
     "sha256": "c3657951764cdcdb5a7370d5e885fad5e8c1583320aad18d46f9f110d2c22755"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_python/0.37.1/MODULE.bazel",
     "sha256": "3faeb2d9fa0a81f8980643ee33f212308f4d93eea4b9ce6f36d0b742e71e9500"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/0.37.2/MODULE.bazel",
-    "sha256": "b5ffde91410745750b6c13be1c5dc4555ef5bc50562af4a89fd77807fdde626a"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_python/0.4.0/MODULE.bazel",
@@ -2478,14 +1110,6 @@
   {
     "url": "https://bcr.bazel.build/modules/rules_python/1.3.0/MODULE.bazel",
     "sha256": "8361d57eafb67c09b75bf4bbe6be360e1b8f4f18118ab48037f2bd50aa2ccb13"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/1.4.1/MODULE.bazel",
-    "sha256": "8991ad45bdc25018301d6b7e1d3626afc3c8af8aaf4bc04f23d0b99c938b73a6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_python/1.5.1/MODULE.bazel",
-    "sha256": "acfe65880942d44a69129d4c5c3122d57baaf3edf58ae5a6bd4edea114906bf5"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_python/1.6.0/MODULE.bazel",
@@ -2520,40 +1144,8 @@
     "sha256": "8dbd175f0d158d0a0aa35581584f075b598a00be3a39b04d57e30b3c0ccdd16c"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_robolectric/4.14.1.2/MODULE.bazel",
-    "sha256": "d44fec647d0aeb67b9f3b980cf68ba634976f3ae7ccd6c07d790b59b87a4f251"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_robolectric/4.14.1.2/source.json",
-    "sha256": "37c10335f2361c337c5c1f34ed36d2da70534c23088062b33a8bdaab68aa9dea"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_rust/0.45.1/MODULE.bazel",
-    "sha256": "a69d0db3a958fab2c6520961e1b2287afcc8b36690fd31bbc4f6f7391397150d"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_rust/0.51.0/MODULE.bazel",
-    "sha256": "2b6d1617ac8503bfdcc0e4520c20539d4bba3a691100bee01afe193ceb0310f9"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_rust/0.66.0/MODULE.bazel",
-    "sha256": "86ef763a582f4739a27029bdcc6c562258ed0ea6f8d58294b049e215ceb251b3"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_rust/0.68.1/MODULE.bazel",
     "sha256": "8d3332ef4079673385eb81f8bd68b012decc04ac00c9d5a01a40eff90301732c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_rust/0.69.0/MODULE.bazel",
-    "sha256": "4326fec48f2fef0d514de46346f7f77e200c82936dd08b91c9ef039fbdad5c10"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_rust/0.70.0/MODULE.bazel",
-    "sha256": "5b1407b11c305bc2522e204e7f170faf8399e836e49b6afef9074dfe532e6c3f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/rules_shell/0.1.2/MODULE.bazel",
-    "sha256": "66e4ca3ce084b04af0b9ff05ff14cab4e5df7503973818bb91cbc6cda08d32fc"
   },
   {
     "url": "https://bcr.bazel.build/modules/rules_shell/0.2.0/MODULE.bazel",
@@ -2600,10 +1192,6 @@
     "sha256": "145ce8525188d23871d9ee105e3a7635b7a45671a20c400b34a4124420700f8f"
   },
   {
-    "url": "https://bcr.bazel.build/modules/rules_swift/1.16.0/MODULE.bazel",
-    "sha256": "4a09f199545a60d09895e8281362b1ff3bb08bbde69c6fc87aff5b92fcc916ca"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/rules_swift/1.18.0/MODULE.bazel",
     "sha256": "a6aba73625d0dc64c7b4a1e831549b6e375fbddb9d2dde9d80c9de6ec45b24c9"
   },
@@ -2628,14 +1216,6 @@
     "sha256": "77c535c18868a21e3109be7e96acd5cf9811fdee19c1bfcd50909121c643d26c"
   },
   {
-    "url": "https://bcr.bazel.build/modules/snappy/1.2.0/MODULE.bazel",
-    "sha256": "cc7a727b46089c7fdae0ede21b1fd65bdb14d01823da118ef5c48044f40b6b27"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/snappy/1.2.0/source.json",
-    "sha256": "17f5527e15d30a9d9eebf79ed73b280b56cac44f8c8fea696666d99943f84c33"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/spdlog/1.10.0/MODULE.bazel",
     "sha256": "57c572ca15f41f1f577c01aa411ce473fd92c73114fbc75ad72b0be8f7519526"
   },
@@ -2652,66 +1232,6 @@
     "sha256": "62ba6fc81ead9d2bd05578c92643fa9abfa230c4ac238dbf10e75e3e1aaea4ee"
   },
   {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.5.0/MODULE.bazel",
-    "sha256": "f9f1f46ba8d9c3362648eea571c6f9100680efc44913618811b58cc9c02cd678"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.5.1/MODULE.bazel",
-    "sha256": "1a05d92974d0c122f5ccf09291442580317cdd859f07a8655f1db9a60374f9f8"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.5.3/MODULE.bazel",
-    "sha256": "c7f6948dae6999bf0db32c1858ae345f112cacf98f174c7a8bb707e41b974f1c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.5.4/MODULE.bazel",
-    "sha256": "6569966df04610b8520957cb8e97cf2e9faac2c0309657c537ab51c16c18a2a4"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.5.6/MODULE.bazel",
-    "sha256": "c43dabc564990eeab55e25ed61c07a1aadafe9ece96a4efabb3f8bf9063b71ef"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.6.2/MODULE.bazel",
-    "sha256": "7060193196395f5dd668eda046ccbeacebfd98efc77fed418dbe2b82ffaa39fd"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.7.0/MODULE.bazel",
-    "sha256": "05e3d6d30c099b6770e97da986c53bd31844d7f13d41412480ea265ac9e8079c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.7.1/MODULE.bazel",
-    "sha256": "3548faea4ee5dda5580f9af150e79d0f6aea934fc60c1cc50f4efdd9420759e7"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.7.2/MODULE.bazel",
-    "sha256": "fc152419aa2ea0f51c29583fab1e8c99ddefd5b3778421845606ee628629e0e5"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/stardoc/0.7.2/source.json",
-    "sha256": "58b029e5e901d6802967754adf0a9056747e8176f017cfe3607c0851f4d42216"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/su-exec/0.3/MODULE.bazel",
-    "sha256": "6bb423d69ced425a1cd73940a58b796ab680dcd501436d22cad441781be27711"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/su-exec/0.3/source.json",
-    "sha256": "25ef2c3fe01ff465eafe06bc16a3c7cbaf836eb92d1dd77c9415bf8059289328"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/swift_argument_parser/1.3.1.1/MODULE.bazel",
-    "sha256": "5e463fbfba7b1701d957555ed45097d7f984211330106ccd1352c6e0af0dcf91"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/swift_argument_parser/1.7.0/MODULE.bazel",
-    "sha256": "40d4e44950e44973dcf8590bcee637591de196b5dbe3696d07eb342b74d53672"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/swift_argument_parser/1.7.0/source.json",
-    "sha256": "b9b952cba0c748083b9b891e6ac46d347c92d37e8a92ead96d2a54b966bacd87"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/tar.bzl/0.2.1/MODULE.bazel",
     "sha256": "52d1c00a80a8cc67acbd01649e83d8dd6a9dc426a6c0b754a04fe8c219c76468"
   },
@@ -2720,16 +1240,12 @@
     "sha256": "7c2eb3dcfc53b0f3d6f9acdfd911ca803eaf92aadf54f8ca6e4c1f3aee288351"
   },
   {
-    "url": "https://bcr.bazel.build/modules/tar.bzl/0.6.0/MODULE.bazel",
-    "sha256": "a3584b4edcfafcabd9b0ef9819808f05b372957bbdff41601429d5fd0aac2e7c"
+    "url": "https://bcr.bazel.build/modules/tar.bzl/0.5.1/patches/module_dot_bazel_version.patch",
+    "sha256": "e2e7c2defabbcc79aa605e7b7efa306439adcf02fc0b332bc82881dfa51f315a"
   },
   {
-    "url": "https://bcr.bazel.build/modules/tar.bzl/0.6.0/patches/module_dot_bazel_version.patch",
-    "sha256": "82f299f6f94ea911d5e22d3f237e18f9f8530666f23880abd3b9987b25d4ec50"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/tar.bzl/0.6.0/source.json",
-    "sha256": "4a620381df075a16cb3a7ed57bd1d05f7480222394c64a20fa51bdb636fda658"
+    "url": "https://bcr.bazel.build/modules/tar.bzl/0.5.1/source.json",
+    "sha256": "deed3094f7cc779ed1d37a68403847b0e38d9dd9d931e03cb90825f3368b515f"
   },
   {
     "url": "https://bcr.bazel.build/modules/tclap/1.2.5.bcr.1/MODULE.bazel",
@@ -2744,14 +1260,6 @@
     "sha256": "3f51d07ad439a4d8986ecb69699d768397c34050eb8489673fa3e68317e909c8"
   },
   {
-    "url": "https://bcr.bazel.build/modules/tcmalloc/0.0.0-20250927-12f2552/MODULE.bazel",
-    "sha256": "b702a6b6806b1041d84918c5098b765b204261647f8cb3e75e0f439106b65ddd"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/toml.bzl/0.3.0/MODULE.bazel",
-    "sha256": "5016e5dd1ad2200e119a4b28b2b3935e276c4b480f2fe3e952bea7eeba88f578"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/MODULE.bazel",
     "sha256": "6bc0b938f03ade8d58c2fca0ad5c3fa12b4764e1e1927ad50b0c860286db2167"
   },
@@ -2762,42 +1270,6 @@
   {
     "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/source.json",
     "sha256": "86a90afd8b43c9b69ad31f5c03998c3adcf4b08175e621addb93e3a38eec538b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/toolchains_protoc/0.5.0/MODULE.bazel",
-    "sha256": "e649dcd74790d8b186517588c827a777dfa67acfc4cbd733721c4be143ea107f"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/toolchains_protoc/0.5.0/patches/module_dot_bazel_version.patch",
-    "sha256": "b387a786bc222992d52b9afbfc99716226568e9bd913d3bac78d25c77bf7154c"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/toolchains_protoc/0.5.0/source.json",
-    "sha256": "9152bf33827a44f796f94f486252fc0128d9efc2413246ebb09a234bb628a846"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/upb/0.0.0-20211020-160625a/MODULE.bazel",
-    "sha256": "6cced416be2dc5b9c05efd5b997049ba795e5e4e6fafbe1624f4587767638928"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/upb/0.0.0-20220923-a547704/MODULE.bazel",
-    "sha256": "7298990c00040a0e2f121f6c32544bab27d4452f80d9ce51349b1a28f3005c43"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/upb/0.0.0-20230516-61a97ef/MODULE.bazel",
-    "sha256": "c0df5e35ad55e264160417fd0875932ee3c9dda63d9fccace35ac62f45e1b6f9"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/upb/0.0.0-20230907-e7430e6/MODULE.bazel",
-    "sha256": "3a7dedadf70346e678dc059dbe44d05cbf3ab17f1ce43a1c7a42edc7cbf93fd9"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/xctestrunner/0.2.16-20260212-4c6f493/MODULE.bazel",
-    "sha256": "df9d74c77698e7dbc52a65ebdd6de5727044e98121ac309b5d046f2d04121d56"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/xctestrunner/0.2.16-20260212-4c6f493/source.json",
-    "sha256": "73a5421c8ef51cd455a572dee5bb9415351ab5acbcb65d4efa56a574790bd2f2"
   },
   {
     "url": "https://bcr.bazel.build/modules/xds/0.0.0-20240423-555b57e/MODULE.bazel",
@@ -2826,18 +1298,6 @@
   {
     "url": "https://bcr.bazel.build/modules/xxhash/0.8.3.bcr.1/source.json",
     "sha256": "2b432c0271c0420fbf84af72e27496bb2ea57b4fb68b33a1a40be13565678024"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/xz/5.4.5.bcr.1/MODULE.bazel",
-    "sha256": "c037f75fa1b7e1ff15fbd15d807a8ce545e9b02f02df0a9777aa9aa7d8b268bb"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/xz/5.4.5.bcr.8/MODULE.bazel",
-    "sha256": "e48a69bd54053c2ec5fffc2a29fb70122afd3e83ab6c07068f63bc6553fa57cc"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/xz/5.4.5.bcr.8/source.json",
-    "sha256": "bd7e928ccd63505b44f4784f7bbf12cc11f9ff23bf3ca12ff2c91cd74846099e"
   },
   {
     "url": "https://bcr.bazel.build/modules/yaml-cpp/0.9.0.bcr.1/MODULE.bazel",
@@ -2912,62 +1372,6 @@
     "sha256": "7aa4112eb2fbb99757e97cf0b7a4e2bdb3464b2b3cfb351bc807ffcb34bd349f"
   },
   {
-    "url": "https://bcr.bazel.build/modules/zlib/1.2.11/MODULE.bazel",
-    "sha256": "07b389abc85fdbca459b69e2ec656ae5622873af3f845e1c9d80fe179f3effa0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.2.12/MODULE.bazel",
-    "sha256": "3b1a8834ada2a883674be8cbd36ede1b6ec481477ada359cd2d3ddc562340b27"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.2.13/MODULE.bazel",
-    "sha256": "aa6deb1b83c18ffecd940c4119aff9567cd0a671d7bba756741cb2ef043a29d5"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.1.bcr.1/MODULE.bazel",
-    "sha256": "6a9fe6e3fc865715a7be9823ce694ceb01e364c35f7a846bf0d2b34762bc066b"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.1.bcr.3/MODULE.bazel",
-    "sha256": "af322bc08976524477c79d1e45e241b6efbeb918c497e8840b8ab116802dda79"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.1.bcr.4/MODULE.bazel",
-    "sha256": "fc880fa3bd9c5299be64b712fbc60a1978ea9ce0a9f74f6bbd0b61c12db1aee6"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.1.bcr.5/MODULE.bazel",
-    "sha256": "eec517b5bbe5492629466e11dae908d043364302283de25581e3eb944326c4ca"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.1.bcr.6/MODULE.bazel",
-    "sha256": "e937cf0a3772f93ad91f3c7af4f330b76a878bbfee06527ca1a9673b790eb896"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.1.bcr.8/MODULE.bazel",
-    "sha256": "772c674bb78a0342b8caf32ab5c25085c493ca4ff08398208dcbe4375fe9f776"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.1/MODULE.bazel",
-    "sha256": "751c9940dcfe869f5f7274e1295422a34623555916eb98c174c1e945594bf198"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.2/MODULE.bazel",
-    "sha256": "7303cb87d80e438f313194fc640e38475a8d337b8c70ff6a0725f55236566a33"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3.2/source.json",
-    "sha256": "8f35ed65174ee2ad9630baeccd243cadf482b72d2ab32b57f9d84dc30ab076e0"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zlib/1.3/MODULE.bazel",
-    "sha256": "6a9c02f19a24dcedb05572b2381446e27c272cd383aed11d41d99da9e3167a72"
-  },
-  {
-    "url": "https://bcr.bazel.build/modules/zstd/1.5.6/MODULE.bazel",
-    "sha256": "471ebe7d3cdd8c6469390fcf623eb4779ff55fbee0a87f1dc57a1def468b96d4"
-  },
-  {
     "url": "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.2/MODULE.bazel",
     "sha256": "d20bf700aacefca7c09840baa4bae9b347ddb31bd9125f4e592998f80b980cd7"
   },
@@ -3009,20 +1413,6 @@
     "sha256": "d7e52f517de5a1dc7d927dd63a2e5aa5cf8c2dcfd8fcf6b64e179978daf1c3ed",
     "ids": [
       "id-8cf9a6a96319a18ff6f487c8b84503bbd6186faa21bf0727459d9b105c1793dd"
-    ]
-  },
-  {
-    "url": "https://github.com/abseil/abseil-cpp/releases/download/20260817.0/abseil-cpp-20260817.0.tar.gz",
-    "sha256": "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d",
-    "ids": [
-      "id-4f808141e994787b79d22f7232ce5b3fa0dad03fd5e6d06085171eec92dd6d46"
-    ]
-  },
-  {
-    "url": "https://github.com/abseil/gloop/archive/refs/tags/20260708.rc1.tar.gz",
-    "sha256": "40a58eb478a8045101e4ff37d15f2cbf0b0f1db9e54fbc1ef60dceb10ec7bf01",
-    "ids": [
-      "id-3fffcafef6a37eaf45dc0d1fbf07adb7428839e96864a6c7cd06c5f38a961375"
     ]
   },
   {
@@ -3068,13 +1458,6 @@
     ]
   },
   {
-    "url": "https://github.com/aspect-build/toolchains_protoc/releases/download/v0.5.0/toolchains_protoc-v0.5.0.tar.gz",
-    "sha256": "77f0fa14b217d328a83b5d0e4d65f84141a19b882c497537237f26ef381ca0f2",
-    "ids": [
-      "id-c734bc0534d8c66b49269a22229b64a68d262e85a3e65def54887b9afe8259cd"
-    ]
-  },
-  {
     "url": "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz",
     "sha256": "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a",
     "ids": [
@@ -3096,10 +1479,10 @@
     ]
   },
   {
-    "url": "https://github.com/bazel-contrib/bazel-lib/releases/download/v3.2.2/bazel-lib-v3.2.2.tar.gz",
-    "sha256": "3d62bf30b95b71a566d9ebca50ee78d370b12522d244235b41166f65b142705d",
+    "url": "https://github.com/bazel-contrib/bazel-lib/releases/download/v3.2.0/bazel-lib-v3.2.0.tar.gz",
+    "sha256": "e733937de2f542436c5d3d618e22c638489b40dfd251284050357babe71103d7",
     "ids": [
-      "id-b54c52ac7d138d6e235c08be9da3caab6af958f64dec0cbb98f13a9cad92cf99"
+      "id-43b9b09fa14b1bc9561e0469e47e99570159a51d05a584f9954fa7b80be049b5"
     ]
   },
   {
@@ -3110,10 +1493,10 @@
     ]
   },
   {
-    "url": "https://github.com/bazel-contrib/jq.bzl/releases/download/v0.4.0/jq.bzl-v0.4.0.tar.gz",
-    "sha256": "21617eb71fb775a748ef5639131ab943ef39946bd2a4ce96ea60b03f985db0c5",
+    "url": "https://github.com/bazel-contrib/jq.bzl/releases/download/v0.1.0/jq.bzl-v0.1.0.tar.gz",
+    "sha256": "7b63435aa19cc6a0cfd1a82fbdf2c7a2f0a94db1a79ff7a4469ffa94286261ab",
     "ids": [
-      "id-bc815b0403d4a6e34dc2c1c0db60dddca8005ed50444d643655af44a9335efed"
+      "id-45e41790437fd2c783596d2c04a4bd7feb177ff0902a5c8d75725234ba2f4607"
     ]
   },
   {
@@ -3128,13 +1511,6 @@
     "sha256": "e4b0329bb6335689d03961549a8227192cc6bf9458b20b07cbd735ec5c58e7d7",
     "ids": [
       "id-0cca95679849d2f4832cb0a1181b2281b594f6e0c84df89705a219efc3021c70"
-    ]
-  },
-  {
-    "url": "https://github.com/bazel-contrib/rules_go/releases/download/v0.63.0/rules_go-v0.63.0.zip",
-    "sha256": "c3e253237109ab2e2a8d3cb075688b98a6e6fce43d849849648e8e3a84f20d6f",
-    "ids": [
-      "id-ec3a23872894e508b80d2513deff74e7ab17497ebdb2890b8a2c94023ec143d1"
     ]
   },
   {
@@ -3166,10 +1542,10 @@
     ]
   },
   {
-    "url": "https://github.com/bazel-contrib/tar.bzl/releases/download/v0.6.0/tar.bzl-v0.6.0.tar.gz",
-    "sha256": "a147d473a359742db2a43c8a9a8e04e31321582e6bb669dafc5ba6b2c59845d1",
+    "url": "https://github.com/bazel-contrib/tar.bzl/releases/download/v0.5.1/tar.bzl-v0.5.1.tar.gz",
+    "sha256": "b47e3c83a0c1440ce335aa1ae18753da6eb7cd551d4946fa303de2abde07e20b",
     "ids": [
-      "id-c637356e6544de7e58447060eb6508894bfc210c9732bf102d6e82c55785a510"
+      "id-56efe8d10f45a5c0a440f31d266b96ea3f2d01f2fd344d38ec0ab337d7035b40"
     ]
   },
   {
@@ -3201,13 +1577,6 @@
     ]
   },
   {
-    "url": "https://github.com/bazelbuild/rules_android/releases/download/v0.7.1/rules_android-v0.7.1.tar.gz",
-    "sha256": "7c45b6aaa837fb6f2f23ad11387638cb00fa9f839a04ec564caac70a543a9cd5",
-    "ids": [
-      "id-71fa5a3da2ceccc262a4f3c42380d245514bd76f86d05691ce897f112b57afa6"
-    ]
-  },
-  {
     "url": "https://github.com/bazelbuild/rules_apple/releases/download/5.1.0/rules_apple.5.1.0.tar.gz",
     "sha256": "ee54e3624f2c0fcac47ce917dcaae13810c83d846163f46172ec98840b49e8da",
     "ids": [
@@ -3226,13 +1595,6 @@
     "sha256": "0ad9898f81f8a3caf143fdbcf6229dbbff5da398b04c44c1c99c24888469a176",
     "ids": [
       "id-8957783a721534e0f6cc9a1372a62810dcb1d9e516eb42cf2e28dcb4803b283d"
-    ]
-  },
-  {
-    "url": "https://github.com/bazelbuild/rules_kotlin/releases/download/v2.3.20/rules_kotlin-v2.3.20.tar.gz",
-    "sha256": "13d5b767d697473ced9b55547a18a6ab65ab3fae5440555deee8a44c886b50aa",
-    "ids": [
-      "id-ae7ff2ed4ef7485bfb2be5b47ffaf2048e6c690c210a7902f895883d02f3247f"
     ]
   },
   {
@@ -3394,13 +1756,6 @@
     ]
   },
   {
-    "url": "https://github.com/google/boringssl/releases/download/0.20260929.0/boringssl-0.20260929.0.tar.gz",
-    "sha256": "04da9ba0664e0a7f028e961c38d604f2cc6dac852a84ca0e51dc1fa051d4c8fe",
-    "ids": [
-      "id-0877240c2949ece0c1b68f3c4e9d23af7ed29cc69d241a52e81aacc87f3f09f6"
-    ]
-  },
-  {
     "url": "https://github.com/google/brotli/archive/42a2ed4355bc6287da6bb6319f090b499cba4550.tar.gz",
     "sha256": "aae3527bd1eeb596d1dbc994e3eb45b4df6d1c59666438400f09073b761fe913",
     "ids": [
@@ -3433,13 +1788,6 @@
     "sha256": "f548de9756248600e319db2b2f1c59063f471e884079c04d10817c2b8faedd73",
     "ids": [
       "id-5a68d92544e3cc4340eeffd82a2dde78058cfbd486810a1f9a4bf198d2ebad25"
-    ]
-  },
-  {
-    "url": "https://github.com/google/re2/releases/download/2025-11-05/re2-2025-11-05.zip",
-    "sha256": "c7b1a7a7c68d2d7cf8d343dc56655c1b5a8c8aadedc017db453d4c1d8913b844",
-    "ids": [
-      "id-d32724aac0417c1c6128ef3dff354883b262bf41407f6ab88eb98fd88a517db1"
     ]
   },
   {
@@ -3506,13 +1854,6 @@
     ]
   },
   {
-    "url": "https://github.com/jmillikin/rules_m4/releases/download/v0.3.1/rules_m4-v0.3.1.tar.xz",
-    "sha256": "1d9b9977f67c3e33265dce554446c7d3f0f3cc2c10d7ced2e67a6931cf0a6f4e",
-    "ids": [
-      "id-ab8352a35028c58d91a4ed8fe9384c38e4774d0ba24bd56655c784c3d4f8925e"
-    ]
-  },
-  {
     "url": "https://github.com/jvolkman/toml.bzl/releases/download/v0.4.1/toml.bzl-v0.4.1.tar.gz",
     "sha256": "46fab1d526b6da6ecb24b17b958d1f391c569053557daf2697eace3a593dcee9",
     "ids": [
@@ -3562,13 +1903,6 @@
     ]
   },
   {
-    "url": "https://github.com/nlohmann/json/releases/download/v3.12.0/include.zip",
-    "sha256": "b8cb0ef2dd7f57f18933997c9934bb1fa962594f701cd5a8d3c2c80541559372",
-    "ids": [
-      "id-bbb6c2f654c13dce2c24836c78031c4992577c8459c980394e89594aabbff974"
-    ]
-  },
-  {
     "url": "https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.29.0.tar.gz",
     "sha256": "63effc2b0aaef32c9543bd95c8c227f1c80da8248392a6d97e8a2c3ffbcf7ea1",
     "ids": [
@@ -3604,29 +1938,11 @@
     ]
   },
   {
-    "url": "https://github.com/periareon/rules_cc_autoconf/releases/download/0.24.0/rules_cc_autoconf-0.24.0.tar.gz",
-    "sha256": "6db4d1ccb4165151816402c73fdc1b88869cdfec1bfef1557088cf6368b046a4",
-    "ids": [
-      "id-cbf18be415488648fab87a3be43ff401a35c7048715914aa0e30a6522f253964"
-    ]
-  },
-  {
     "url": "https://github.com/prometheus/client_model/archive/v0.6.2.tar.gz",
     "sha256": "47c5ea7949f68e7f7b344350c59b6bd31eeb921f0eec6c3a566e27cf1951470c",
     "ids": [
       "id-1b362f3f04bca6a262c2e9618a0d8ffcd94457580e53a013f67c646f657384ca"
     ]
-  },
-  {
-    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v35.1/protobuf-35.1.tar.gz",
-    "sha256": "f0b6838e7522a8da96126d487068c959bc624926368f3024ac8fd03abd0a1ac4",
-    "ids": [
-      "id-9a6e51faefd6b681f298a3e6a2f76999e5d9ba3d10aa18b9416d7435e021ccd5"
-    ]
-  },
-  {
-    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v35.1/protoc-35.1-linux-x86_64.zip",
-    "sha256": "6930ebf62bd4ea607b98fff052596c6ee564b9835b4ce172c75a3f53ae9d91b7"
   },
   {
     "url": "https://github.com/proxy-wasm/proxy-wasm-cpp-host/archive/f2db56af443571e92a31c0b877106d9ea96e19ef.tar.gz",
@@ -3665,61 +1981,17 @@
   },
   {
     "url": "https://mirror.bazel.build/bazel_java_tools/releases/java/v21.0/java_tools-v21.0.zip",
+    "mirrors": [
+      "https://github.com/bazelbuild/java_tools/releases/download/java_v21.0/java_tools-v21.0.zip"
+    ],
     "sha256": "a0017111e49727f54e7e0d684e69735d3ac79abe933de2aef8577b2808cbbe46",
     "ids": [
       "id-9e8ea440b6cb0eb6273c0fc58c8ecec7ac0c7fc747f49a3200a79acae4a2c5f2"
     ]
   },
   {
-    "url": "https://mirror.bazel.build/bazel_java_tools/releases/java/v21.0/java_tools_linux-v21.0.zip",
-    "sha256": "cf585d7dddf524672815bb09d92bcc8a54f55e5ee7b7e5c862756b6e5ef1be1d",
-    "ids": [
-      "id-a821fbbc204d6d63737afc883b3657e801158c6538f6d362dd401b1d8ca45bd7"
-    ]
-  },
-  {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/bazel_registry.json",
     "sha256": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel",
-    "sha256": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/aws-c-auth-testdata/0.10.4.envoy/source.json",
-    "sha256": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/bazel-compdb/0.0.0-20220906-4086479.envoy/MODULE.bazel",
-    "sha256": "8ea7d294e0ea35bdcfddb8c3597eaa2967a4fa18b0e975ddef9374cd0e926d92"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/bazel-compdb/0.0.0-20220906-4086479.envoy/source.json",
-    "sha256": "586e9896baf303341171326f8721091d0b9748386e2383c9b60b351d30b60550"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/boost.headers/1.89.0.envoy/MODULE.bazel",
-    "sha256": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/boost.headers/1.89.0.envoy/source.json",
-    "sha256": "86bf1391aea9cd0515c98b1881a630fbe63fa171265e40cf5a77be7c0d680abb"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/boringssl-fips/0.20260929.0.envoy/MODULE.bazel",
-    "sha256": "6b164fcd628b5e7f75fcc424d46698a4824cea6af1a11678e623490d13d6097e"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/boringssl-fips/0.20260929.0.envoy/source.json",
-    "sha256": "3af98d27e46461d666e782ef133a2c27233bc388cbcbb17ca231d9aa7af5fb9e"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel",
-    "sha256": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/boringssl-source/0.20260929.0.envoy/source.json",
-    "sha256": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel",
@@ -3742,14 +2014,6 @@
     "sha256": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7"
   },
   {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/colm/0.14.7-211228-2d8ba76.envoy/MODULE.bazel",
-    "sha256": "3e22f81980923a87210857805bce1714af45b29cc610b040d7f05a85cf594106"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/colm/0.14.7-211228-2d8ba76.envoy/source.json",
-    "sha256": "84d1244a0a9c2bd7c6c2dd80cbbe174efdc896b2f1de1f4eca10828df5689346"
-  },
-  {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/cpp2sky/0.6.0.envoy/MODULE.bazel",
     "sha256": "4634ce1499a7cd15ba625196eda5ed058cccc37be62c7ea3bf11b978ac49201b"
   },
@@ -3768,22 +2032,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/dd-trace-cpp/2.1.1.envoy/source.json",
     "sha256": "5542a7bd9a69e1e180fe8655560703f1d287c2a790f97a1bacd56c30f3bc49da"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/dragonbox/0.0.0-241028-6c7c925.envoy/MODULE.bazel",
-    "sha256": "56dd26c839325bc2c40cc1879c00cab3397cd83fe3cf6ab8ccaf7fd6ad1b890d"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/dragonbox/0.0.0-241028-6c7c925.envoy/source.json",
-    "sha256": "642addb5bea17b6570a138ccfb4f50f34c810c9e3416748a09e1ac723b01021f"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/elfutils/0.196.envoy/MODULE.bazel",
-    "sha256": "9625ac2b3d7f9bb696000b284bc7714b5067fa107d74c86d0e6b1414494c6779"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/elfutils/0.196.envoy/source.json",
-    "sha256": "726cd0015c75134acf6bd28e5360b636aeb7e455ae66c4adebf79e4f55ba5fc8"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/emsdk/4.0.23.envoy/MODULE.bazel",
@@ -3812,22 +2060,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/envoy_toolshed_jq/0.5.3.envoy/source.json",
     "sha256": "0cdb4559041770664a6456c1ac67db87cbd916343cdee2fc80906aa49c82752b"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/fp16/0.0.0-260704-3d2de18.envoy/MODULE.bazel",
-    "sha256": "27e5020ea158fdc725eafed3443b6fa9a1555d52505dafcdc3e6ea74d9e112c1"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/fp16/0.0.0-260704-3d2de18.envoy/source.json",
-    "sha256": "ccc308b4d5afbba59ce93809243da68a5402414bb7f707d2b691df68ab896250"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/go-fips/1.27.1.envoy/MODULE.bazel",
-    "sha256": "fefcecbef619a02e09a78fa076a2c6433ac2a51b2dcaa8c66305b2c2382c2c45"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/go-fips/1.27.1.envoy/source.json",
-    "sha256": "fba033c8421e118dade86d72a3b6a082a7834885448a4b2b74aa895911f6d6e3"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/googleurl/0.0.0-221103-dd4080f.envoy/MODULE.bazel",
@@ -3880,46 +2112,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/hessian2-codec/0.0.0-250114-6f5a647.envoy/source.json",
     "sha256": "13edf5f4100d565062fea1478d0a1dc508597cffa949b72bcd9efd2c8cc9f864"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/hyperscan/5.4.2.envoy/MODULE.bazel",
-    "sha256": "ae14ced374f6066ab5b15745e6a84567be0cf023e417097c836a8d987a604e64"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/hyperscan/5.4.2.envoy/source.json",
-    "sha256": "f287716046c83cd09084cab3e4407156da445a57544aad4667e48c89da97de3f"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/icu/78.2.envoy/MODULE.bazel",
-    "sha256": "212dbe6e711c09d51ffc12744373cf7dd3d1cc3f84133bff8a47d83d08f00e71"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/icu/78.2.envoy/source.json",
-    "sha256": "b6233eecf893f48f303597ca4b46959638de5237828df860bf51f58664540567"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ipp-crypto/2.2.0.envoy/MODULE.bazel",
-    "sha256": "4aae1eb5b5e974ddd3e2e86b0259f4e3b4d9e346d8044065a9cd82c4b09e5803"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ipp-crypto/2.2.0.envoy/source.json",
-    "sha256": "a815528d2e6d2eb0a1dbc4cf80f3505ad4bcd717bd69e9fd6bf4d48b8e73af30"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/kafka/3.9.2.envoy/MODULE.bazel",
-    "sha256": "6073e3999d462408a541d0d2a997685f24023a4d574b84fa91c06a1ecf447ccc"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/kafka/3.9.2.envoy/source.json",
-    "sha256": "df37e7c4a0c424b81b1e312590987f8c300487d1b3562d3e4a54b93f927a03b7"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libbpf/1.7.0.envoy/MODULE.bazel",
-    "sha256": "647c18b4c73396cb5e0d2c18d57e1d6f6a70eddee36c0b7cac28aab41890549a"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libbpf/1.7.0.envoy/source.json",
-    "sha256": "8ad9808a975020be4a0a29f565df60ef70ecf2b510b2da727578989da334785d"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libcircllhist/0.3.2.envoy/MODULE.bazel",
@@ -4006,14 +2198,6 @@
     "sha256": "9fb08bed4313e04cdf4ae7fbc410e1e13fd3df9c1c9a563570ecb9df32c43031"
   },
   {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libsxg/0.0.0-210708-beaa393.envoy/MODULE.bazel",
-    "sha256": "d393e5f349421c439a1f028ce9c89b0dfa1f9037aa8a1b40879eb1075e620439"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libsxg/0.0.0-210708-beaa393.envoy/source.json",
-    "sha256": "b9dea2bcae23c5fef915493a6b78aa6a64741ed8cba59054f3f2f3c621f60721"
-  },
-  {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/liburing/2.15.envoy/MODULE.bazel",
     "sha256": "8b912bfd4df468e56e35bb3bfc148fac83e8a5fb22e52328f131731c381a300b"
   },
@@ -4044,14 +2228,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/luajit/0.0.0-260126-871db2c.envoy/source.json",
     "sha256": "98c71438265293c5010b7f68c54d3e2ea8bd9b1dc265ad7f96c4b76679b416d5"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/lz4/1.10.0.bcr.2.envoy/MODULE.bazel",
-    "sha256": "4f4b9441deab58bca7298a594d350404bcd829816f75ce544df25b4e4980a23e"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/lz4/1.10.0.bcr.2.envoy/source.json",
-    "sha256": "086bfe449856214da347cf8498a17a4b880481b3dc06903c04849c460baa36c8"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/MODULE.bazel",
@@ -4112,22 +2288,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ocp-diag-core/0.0.0-230505-e965ac0.envoy/source.json",
     "sha256": "bfec9a281eaea5ccdc59af0d9ac808abb5d567286c55bccf34810d4a8993e2de"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/openssl/3.5.9.envoy/MODULE.bazel",
-    "sha256": "69bf3f2974e38fcd445a6bc216a268c9e6302b0352a3c54f4055c4471a73a251"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/openssl/3.5.9.envoy/source.json",
-    "sha256": "57cbcdb6d32a22a45bb51f0df4484201d18730210a87c92a227b2a69ac51eef9"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/perfetto/57.2.envoy/MODULE.bazel",
-    "sha256": "5df6589649d07db7a587cbe64363825a0fa01f0c83f6282c4142cff7fa8259b2"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/perfetto/57.2.envoy/source.json",
-    "sha256": "f823054d455b84c3c5fd40462b4fdb9c06f15bdc918846ce5ba06b16498e28b3"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel",
@@ -4206,22 +2366,6 @@
     "sha256": "8be438fea43b7b4c99f0784d1f1dbfbf7038d07ba1d29dfca6cfa378d1ecfb3b"
   },
   {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protobuf/35.1.bcr.envoy/MODULE.bazel",
-    "sha256": "97206075bc75d7aa4c3d580f488ad19de0f374f192c9e93da9e071b4780d1f23"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protobuf/35.1.bcr.envoy/patches/envoy.patch",
-    "sha256": "cd35104b06dbc5b14e4a744ba829e88f3e025a713ac2dd054e2105b4973e1169"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protobuf/35.1.bcr.envoy/patches/warnings.patch",
-    "sha256": "83f516c389112f8179a4223ecfc667d28b6afd66ba7022de2d67b44348625c1f"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/protobuf/35.1.bcr.envoy/source.json",
-    "sha256": "1e41359b39620019d80e22316fb8762780330dfbae99ea32e0dd98f3db233e56"
-  },
-  {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-host/0.0.0-260704-f2db56a.envoy/MODULE.bazel",
     "sha256": "5ec13aeb03c5c148f1d340127d5f225c5094bc80a152b4c7c90708c529d57722"
   },
@@ -4248,30 +2392,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-sdk/0.0.0-250925-e5256b0.envoy/source.json",
     "sha256": "59ba8d0658f8da92d73259baf75e419dc23c25fa4909357a3ba784806ebfcf8a"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/qat-zstd/1.0.0.envoy/MODULE.bazel",
-    "sha256": "9c46bd2cd0752e70de76ce0c1c36811b14448a4dbbc3ff8b0f4f95c343bbb6c4"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/qat-zstd/1.0.0.envoy/source.json",
-    "sha256": "7aaf3a82884e4e603f76568ca98009fb4769fdd5f66c430054f47b4d82820c16"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/qatlib/26.02.0.envoy/MODULE.bazel",
-    "sha256": "45e6093e2bd42ef8128bd93a168028a9d2926ce223a43694650359997a046f5f"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/qatlib/26.02.0.envoy/source.json",
-    "sha256": "c80a93b73f5ede0135ee815ef8af2298c6b0c97d6c776ce323f05a627c245a52"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/qatzip/2.0.0.envoy/MODULE.bazel",
-    "sha256": "91a13182a0dcba4e582954ef45f2a3fc8132ef74a760fee29746528465d49680"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/qatzip/2.0.0.envoy/source.json",
-    "sha256": "126a045e6b16e69fa9ba0e6c58a15fd716921b85c36eea30f76149eeed981c82"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/MODULE.bazel",
@@ -4306,14 +2426,6 @@
     "sha256": "ac80d790475f7422eb990efa88b9ab8d7f8f3d3def40d40d112dfa61e05b19c3"
   },
   {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel",
-    "sha256": "7635a32860d8fccdf13449fb1ff52137a96d0c03f73b9030483d2a0ad1b6953b"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ragel/7.0.4-211228-d4577c9.envoy/source.json",
-    "sha256": "489ee8af503223d444a2b324f750f22a445da60c4f24cd445f5f208dc1aaf2ae"
-  },
-  {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/rules_rust/0.74.0.envoy/MODULE.bazel",
     "sha256": "f53417a525a4d4468c791ed782e2134b8e72d1815c51b2d7b847bc265279f57a"
   },
@@ -4326,60 +2438,12 @@
     "sha256": "e0887f4021cd7972dc569db2b07e6b5ee572bee38809283801f769ec07194d04"
   },
   {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/simdutf/8.1.0.envoy/MODULE.bazel",
-    "sha256": "d7288f3bd5168bc92aff3591e5f7a3a58277bddcc7fc70fa125f39ac9445f4b7"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/simdutf/8.1.0.envoy/source.json",
-    "sha256": "81ba7a2c64438dbc4ee978b0fbdffdf2e8e5ff51c1bcbea6b78e1eed466ee3f6"
-  },
-  {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/skywalking-data-collect-protocol/10.4.0.envoy/MODULE.bazel",
     "sha256": "a30a9b06eb67f4b6e48846859c64102740fd76d1fafa2590e9985eeadf0d5bad"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/skywalking-data-collect-protocol/10.4.0.envoy/source.json",
     "sha256": "7e7a4138fd7c763dfd71c890f4505aed8f693ff13fcc082515ebb3f759093b0b"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/sql-parser/0.0.0-260715-52e5ad1.envoy/MODULE.bazel",
-    "sha256": "4eb416b09ac2d3a879e10e1c73fad68c9cc91000386dbe6ec6155fde426cb392"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/sql-parser/0.0.0-260715-52e5ad1.envoy/source.json",
-    "sha256": "21d2ce08202181862bffefb4a2eb3536dd00ef80c60d794e7d3d4f1337486641"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/tcmalloc/0.0.0-250926-12f2552.envoy/MODULE.bazel",
-    "sha256": "33724f956ea9ba4995cc87c535a688863acc7d84c44efdb768c34341f75baf50"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/tcmalloc/0.0.0-250926-12f2552.envoy/source.json",
-    "sha256": "287cfe3beeed272463e8ea4113904d18e3a03b08d1cf3d2348c854fef7164e8d"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/thrift/0.24.0.envoy/MODULE.bazel",
-    "sha256": "1327eb19f1ee2ddf00bf193ca501d0b49728b107cfd2d80b344df3c2987b11c0"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/thrift/0.24.0.envoy/source.json",
-    "sha256": "e6cbe9c327a1ac64be264c13f563557467855170eb1e9efd9db5bcfdccf1d483"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/toolchains_llvm/1.9.1.envoy/MODULE.bazel",
-    "sha256": "a80b6b1ccd6a9e3166723874d6b37a9acc5b84252e332ffb468ade7ff135cd90"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/toolchains_llvm/1.9.1.envoy/source.json",
-    "sha256": "550817e1f0123e06c59a9cd4814809bd57a0bcf1705bd4ac1e56e90d1952c2f4"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/uadk/2.9.envoy/MODULE.bazel",
-    "sha256": "de2055688d0c64d1c467d43895e643fd7875a82a53c8461e76908f57598dc34a"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/uadk/2.9.envoy/source.json",
-    "sha256": "4fbeff6b0573126f5ce1931abd68a8361ce3d86c0b3888d92e2d63d0b0c00f42"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/v8/14.6.202.10.envoy/MODULE.bazel",
@@ -4396,30 +2460,6 @@
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/v8/14.6.202.10.envoy/source.json",
     "sha256": "eb0a534601513683071d65daa8f27fb100832177f88c9e37821a46ed5942aa0d"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/vectorscan/5.4.11.envoy/MODULE.bazel",
-    "sha256": "321bf3eac6795ea32dc1814e7016a72f9c8df01aa50a135a952de24efa39acf2"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/vectorscan/5.4.11.envoy/source.json",
-    "sha256": "cf9fd240073fd187326f57f516a3791b70ee0314cfc4cf17ffa13568a804bdcd"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/vpp-vcl/26.02-260111-85abefb.envoy/MODULE.bazel",
-    "sha256": "9e76627b1f3cdf4da23386693f9333baaa5078e566495b02994ae2620baf8094"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/vpp-vcl/26.02-260111-85abefb.envoy/source.json",
-    "sha256": "a4d00de623af10ab9af46799667aadd8fd07d2a4028a3123ebeb959519e820cf"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/wamr/2.4.5.envoy/MODULE.bazel",
-    "sha256": "1d46e497d61465f6045ce9fa03c67a4e7a53ba9e451bbea4d3d0822f18a17d33"
-  },
-  {
-    "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/wamr/2.4.5.envoy/source.json",
-    "sha256": "dedc6d874500bff067e8a574e806b2a2da575b5d7f03103b3d215854e62057f8"
   },
   {
     "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/wasmtime/45.0.2.envoy/MODULE.bazel",

@@ -43,7 +43,16 @@ buildBazelPackage {
 
   bazelLock = ./.;
 
-  systemModules = [ bazelModules.protoc-gen-validate ];
+  systemModules = map (name: bazelModules.${name}) [
+    "abseil-cpp"
+    "boringssl"
+    "nlohmann_json"
+    "protobuf"
+    "protoc-gen-validate"
+    "re2"
+    "rules_go"
+    "zlib"
+  ];
 
   repositoryOverrides =
     bazelToolchainRepos.jdkOverrides jdk25_headless
@@ -69,6 +78,19 @@ buildBazelPackage {
   recordEnv.CARGO_BAZEL_REPIN = "true";
 
   toolPackages = [ python312 ];
+
+  # The rules of googleapis look at which of these are in the graph.
+  usedModules = [
+    "googleapis-cc"
+    "googleapis-grpc-cc"
+  ];
+
+  # The ANTLR rule of cel-cpp runs "bash" by name, with no PATH to find
+  # it on.
+  fixFetched = ''
+    sed -i "s|\"//conditions:default\": \"bash\"|\"//conditions:default\": \"$bazelShell\"|" \
+      cel-cpp+/bazel/antlr.bzl
+  '';
 
   nativeBuildInputs = [
     python3

@@ -237,4 +237,66 @@ rec {
     )
     EOF
   '';
+
+  # The hub repository that pip.parse of rules_python makes, with the
+  # Python packages of nixpkgs. It goes in the place of the hub, so the
+  # extension has nothing to do. That one reads the index page of every
+  # requirement and keeps the hashes of all their wheels in the lockfile.
+  #
+  #   packages    name -> Python package
+  #   headers     name -> directory of C headers below site-packages,
+  #               offered as <name>_headers
+  pipHub =
+    {
+      python,
+      packages,
+      headers ? { },
+    }:
+    runCommand "bazel-repo-pip-hub" { } (
+      ''
+        mkdir $out
+        touch $out/REPO.bazel
+        echo 'exports_files(["requirements.bzl"])' > $out/BUILD.bazel
+        cat > $out/requirements.bzl <<'EOF'
+        def requirement(name):
+            return str(Label("//" + name.replace("-", "_").replace(".", "_").lower() + ":pkg"))
+
+        all_requirements = [${
+          lib.concatMapStringsSep ", " (name: "str(Label(\"//${name}:pkg\"))") (lib.attrNames packages)
+        }]
+        EOF
+      ''
+      + lib.concatStrings (
+        lib.mapAttrsToList (name: package: ''
+          mkdir $out/${name}
+          ln -s ${package}/${python.sitePackages} $out/${name}/site-packages
+          cat > $out/${name}/BUILD.bazel <<'EOF'
+          load("@rules_cc//cc:cc_library.bzl", "cc_library")
+          load("@rules_python//python:py_library.bzl", "py_library")
+
+          package(default_visibility = ["//visibility:public"])
+
+          py_library(
+              name = "pkg",
+              srcs = glob(["site-packages/**/*.py"], allow_empty = True),
+              data = glob(["site-packages/**"], exclude = ["site-packages/**/*.py"], allow_empty = True),
+              imports = ["site-packages"],
+          )
+
+          alias(
+              name = "${name}",
+              actual = ":pkg",
+          )
+          ${lib.optionalString (headers ? ${name}) ''
+
+            cc_library(
+                name = "${name}_headers",
+                hdrs = glob(["site-packages/${headers.${name}}/**/*.h"]),
+                includes = ["site-packages/${headers.${name}}"],
+            )
+          ''}
+          EOF
+        '') packages
+      )
+    );
 }

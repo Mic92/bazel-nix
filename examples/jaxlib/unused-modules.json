@@ -1,0 +1,23 @@
+[
+  "abseil-py",
+  "aspect_rules_esbuild",
+  "aspect_rules_js",
+  "aspect_rules_ts",
+  "buildozer",
+  "envoy_api",
+  "gawk",
+  "gazelle",
+  "google_benchmark",
+  "googletest",
+  "gutil",
+  "jq.bzl",
+  "nlohmann_json",
+  "or-tools",
+  "pybind11_abseil",
+  "pybind11_protobuf",
+  "rules_nodejs",
+  "stardoc",
+  "swift_argument_parser",
+  "toml.bzl",
+  "yq.bzl"
+]

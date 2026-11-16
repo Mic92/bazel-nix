@@ -1,0 +1,4 @@
+module(
+    name = "rules_go",
+    repo_name = "io_bazel_rules_go",
+)

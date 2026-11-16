@@ -30,14 +30,27 @@
   # bazel_skylib and platforms. All other dependencies of the module are
   # dropped, since it builds nothing.
   ruleSets ? [ ],
+  # Labels of toolchains the module registers, for those that work on
+  # installed programs. All others are dropped with the dependencies.
+  toolchains ? [ ],
   # Whether libraries of the module are the installed ones. Otherwise only
   # the programs named in binaries are, through installed_binary of
   # //bazel_nix:cc.bzl.
   swapLibraries ? true,
   # Shell commands changing the source first.
   prepare ? "",
+  # Path of a header in the source -> installed header, for projects
+  # that include it by its place in the source.
+  sourceHeaders ? { },
+  # Patches to the Bazel files of the module.
+  patches ? [ ],
 }:
 let
+  # Only the tooling, so that other changes here rebuild no stand-in.
+  tooling = lib.fileset.toSource {
+    root = ../.;
+    fileset = ../bazel_nix;
+  };
   flag = option: value: "${option} ${lib.escapeShellArg value}";
 in
 stdenvNoCC.mkDerivation {
@@ -48,12 +61,13 @@ stdenvNoCC.mkDerivation {
     python3
     bazel-buildtools
   ];
+  inherit patches;
   dontConfigure = true;
   dontBuild = true;
   dontFixup = true;
   installPhase = ''
     ${prepare}
-    PYTHONPATH=${../.} python3 -m bazel_nix.standin \
+    PYTHONPATH=${tooling} python3 -m bazel_nix.standin \
       --source . \
       ${lib.optionalString (targets != [ ]) (flag "--name" name)} \
       ${
@@ -65,7 +79,10 @@ stdenvNoCC.mkDerivation {
       ${lib.concatStringsSep " " (
         map (flag "--target") targets
         ++ map (flag "--library") libraries
+        ++ map (flag "--toolchains") toolchains
         ++ map (flag "--keep") (map (dep: dep.moduleName) deps ++ ruleSets)
+        ++ map (dep: flag "--dep" dep.moduleName) deps
+        ++ lib.mapAttrsToList (path: installed: flag "--source-header" "${path}=${installed}") sourceHeaders
         ++ lib.mapAttrsToList (target: path: flag "--binary" "${target}=${path}") binaries
       )}
     cp -r . $out

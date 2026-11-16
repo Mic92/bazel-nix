@@ -1,0 +1,77 @@
+# The libraries gRPC installs, under the labels projects use. The build
+# files of gRPC itself lean on a dozen modules to describe how it is built.
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "grpc",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "grpc_unsecure",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "grpc++",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "grpc++_unsecure",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "grpc++_codegen_proto",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "grpc++_reflection",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "grpc++_alts",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "grpc++_public_hdrs",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)
+
+cc_library(
+    name = "gpr",
+    deps = [
+        "@com_google_absl//absl/base",
+        "@com_google_protobuf//:protobuf",
+    ],
+)

@@ -73,10 +73,29 @@ def main() -> int:
         help="label of a library, when the source has no Bazel files; the source directory then starts empty",
     )
     parser.add_argument(
+        "--toolchains",
+        action="append",
+        default=[],
+        help="label of toolchains the module registers and projects resolve",
+    )
+    parser.add_argument(
         "--keep",
         action="append",
         default=[],
         help="module the stand-in still depends on, besides the basic rule sets",
+    )
+    parser.add_argument(
+        "--source-header",
+        action="append",
+        default=[],
+        metavar="PATH=INSTALLED",
+        help="path of a header in the source that projects include, and the installed one",
+    )
+    parser.add_argument(
+        "--dep",
+        action="append",
+        default=[],
+        help="kept module that is a stand-in as well",
     )
     args = parser.parse_args()
 
@@ -114,6 +133,9 @@ def main() -> int:
     # The stand-in builds nothing, so the toolchains and libraries the
     # real module asks for would only be resolved and fetched for nothing.
     text, repos = reduced_module(source, ALWAYS + args.keep)
+    text += "".join(
+        f"register_toolchains({json.dumps(label)})\n" for label in args.toolchains
+    )
     (source / "MODULE.bazel").write_text(text)
     (source / "MODULE.bazel.lock").unlink(missing_ok=True)
 
@@ -125,6 +147,13 @@ def main() -> int:
         (package / "include").symlink_to(args.include)
     else:
         (package / "include").mkdir()
+    # Projects that include a header by its place in the source get one
+    # there that passes on to the installed header.
+    for item in args.source_header:
+        path, _, installed = item.partition("=")
+        header = package / "source" / path
+        header.parent.mkdir(parents=True, exist_ok=True)
+        header.write_text(f"#include <{installed}>\n")
     (package / "bin").mkdir()
     binaries = {}
     for item in args.binary:
@@ -132,7 +161,7 @@ def main() -> int:
         binaries[target] = target
         (package / "bin" / target).symlink_to(path)
     (package / "installed.bzl").write_text(
-        f"BINARIES = {json.dumps(binaries)}\nREPOS = {json.dumps(repos)}\n"
+        f"BINARIES = {json.dumps(binaries)}\nREPOS = {json.dumps(list(repos.values()))}\n"
     )
 
     names = libraries(args.lib, args.library) if args.lib else []
@@ -144,6 +173,7 @@ def main() -> int:
         "-Wl,--as-needed",
         *(f"-l{name}" for name in names),
     ]
+    needed = [f"@{repos[name]}//bazel_nix:installed" for name in args.dep]
     (package / "BUILD.bazel").write_text(
         "\n".join(
             [
@@ -153,11 +183,18 @@ def main() -> int:
                 "",
                 'exports_files(glob(["bin/*"], allow_empty = True))',
                 "",
+                "filegroup(",
+                '    name = "headers",',
+                '    srcs = glob(["include/**", "source/**"], allow_empty = True),',
+                ")",
+                "",
                 "cc_library(",
                 '    name = "installed",',
-                '    hdrs = glob(["include/**"], allow_empty = True),',
-                '    includes = ["include"],',
+                '    hdrs = [":headers"],',
+                '    includes = ["include", "source"],',
                 f"    linkopts = {json.dumps(options if names else [])},",
+                # The installed headers include the ones of these.
+                f"    deps = {json.dumps(needed)},",
                 ")",
                 "",
             ]

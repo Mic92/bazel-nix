@@ -6,6 +6,7 @@ rules_cc, so every label stays where projects expect it.
 
 load(
     "@rules_cc//cc:defs.bzl",
+    _cc_binary = "cc_binary",
     _cc_library = "cc_library",
     _cc_import = "cc_import",
     _objc_library = "objc_library",
@@ -51,9 +52,20 @@ def _external(labels):
         if label.startswith("@") and label.lstrip("@").split("//")[0] in REPOS and not label.startswith("@rules_cc//")
     ]
 
-def cc_library(name, deps = [], visibility = None, testonly = None, tags = None, **_kwargs):
+def _elsewhere():
+    # Macros of the module that projects call make libraries of the
+    # project's code. Those are built as usual.
+    return native.repo_name() != Label("//bazel_nix:installed").repo_name
+
+def cc_library(name, deps = [], visibility = None, testonly = None, tags = None, **kwargs):
+    if _elsewhere():
+        _cc_library(name = name, deps = deps, visibility = visibility, testonly = testonly, tags = tags, **kwargs)
+        return
     _cc_library(
         name = name,
+        # With the layering check of Clang, a header has to come from a
+        # direct dependency.
+        hdrs = [Label("//bazel_nix:headers")],
         deps = _external(deps) + [Label("//bazel_nix:installed")],
         visibility = visibility,
         testonly = testonly,
@@ -79,8 +91,10 @@ def installed_binary(name, visibility = None):
         visibility = visibility,
     )
 
-def cc_binary(name, visibility = None, **_kwargs):
-    if name in BINARIES:
+def cc_binary(name, visibility = None, **kwargs):
+    if _elsewhere():
+        _cc_binary(name = name, visibility = visibility, **kwargs)
+    elif name in BINARIES:
         installed_binary(name, visibility)
 
 def cc_test(**_kwargs):
