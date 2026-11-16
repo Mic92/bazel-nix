@@ -89,7 +89,7 @@ def main() -> int:
         action="append",
         default=[],
         metavar="PATH=INSTALLED",
-        help="path of a header in the source that projects include, and the installed one",
+        help="path of a header or directory in the source, and the installed one",
     )
     parser.add_argument(
         "--dep",
@@ -147,13 +147,13 @@ def main() -> int:
         (package / "include").symlink_to(args.include)
     else:
         (package / "include").mkdir()
-    # Projects that include a header by its place in the source get one
-    # there that passes on to the installed header.
+    # Projects that include a header by its place in the source find the
+    # installed one there.
     for item in args.source_header:
         path, _, installed = item.partition("=")
-        header = package / "source" / path
-        header.parent.mkdir(parents=True, exist_ok=True)
-        header.write_text(f"#include <{installed}>\n")
+        link = package / "source" / path
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.symlink_to(args.include / installed)
     (package / "bin").mkdir()
     binaries = {}
     for item in args.binary:

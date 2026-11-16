@@ -39,8 +39,8 @@
   swapLibraries ? true,
   # Shell commands changing the source first.
   prepare ? "",
-  # Path of a header in the source -> installed header, for projects
-  # that include it by its place in the source.
+  # Path of a header or a directory of them in the source -> installed
+  # one, for projects that include headers by their place in the source.
   sourceHeaders ? { },
   # Patches to the Bazel files of the module.
   patches ? [ ],
