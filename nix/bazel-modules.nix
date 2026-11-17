@@ -7,7 +7,17 @@
   runCommand,
   abseil-cpp,
   boringssl,
+  brotli,
+  c-ares,
   curl,
+  fmt,
+  libmaxminddb,
+  lz4,
+  msgpack-cxx,
+  nghttp2,
+  spdlog,
+  xxhash,
+  yaml-cpp,
   farmhash,
   grpc,
   jsoncpp,
@@ -43,6 +53,74 @@ lib.fix (self: {
       "crypto"
     ];
     ruleSets = [ "rules_license" ];
+  };
+
+  brotli = make {
+    package = brotli;
+    targets = [
+      "//:brotlicommon"
+      "//:brotlidec"
+      "//:brotlienc"
+    ];
+    libraries = [ "brotli*" ];
+  };
+
+  c-ares = make {
+    package = c-ares;
+    name = "c-ares";
+    targets = [ "//:ares" ];
+    libraries = [ "cares" ];
+  };
+
+  fmt = make {
+    package = fmt;
+    targets = [ "//:fmt" ];
+    libraries = [ "fmt" ];
+  };
+
+  libmaxminddb = make {
+    package = libmaxminddb;
+    targets = [ "//:libmaxminddb" ];
+    libraries = [ "maxminddb" ];
+  };
+
+  lz4 = make {
+    package = lz4;
+    targets = [ "//:lz4" ];
+    libraries = [ "lz4" ];
+  };
+
+  msgpack-c = make {
+    package = msgpack-cxx;
+    name = "msgpack-c";
+    targets = [ "//:msgpack" ];
+    defines = [ "MSGPACK_NO_BOOST" ];
+  };
+
+  nghttp2 = make {
+    package = nghttp2;
+    targets = [ "//:nghttp2" ];
+    libraries = [ "nghttp2" ];
+  };
+
+  spdlog = make {
+    package = spdlog;
+    targets = [ "//:spdlog" ];
+    libraries = [ "spdlog" ];
+    deps = [ self.fmt ];
+  };
+
+  xxhash = make {
+    package = xxhash;
+    name = "xxhash";
+    targets = [ "//:xxhash" ];
+    libraries = [ "xxhash" ];
+  };
+
+  yaml-cpp = make {
+    package = yaml-cpp;
+    targets = [ "//:yaml-cpp" ];
+    libraries = [ "yaml-cpp" ];
   };
 
   curl = make {

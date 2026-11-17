@@ -46,11 +46,20 @@ buildBazelPackage {
   systemModules = map (name: bazelModules.${name}) [
     "abseil-cpp"
     "boringssl"
+    "brotli"
+    "c-ares"
+    "fmt"
+    "libmaxminddb"
+    "lz4"
+    "msgpack-c"
     "nlohmann_json"
     "protobuf"
     "protoc-gen-validate"
     "re2"
     "rules_go"
+    "spdlog"
+    "xxhash"
+    "yaml-cpp"
     "zlib"
   ];
 

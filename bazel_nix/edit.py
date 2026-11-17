@@ -128,6 +128,36 @@ def reduced_module(root: Path, keep: list[str]) -> tuple[str, dict[str, str]]:
     return "\n".join(lines) + "\n", repos
 
 
+OVERRIDES = [
+    "single_version_override",
+    "multiple_version_override",
+    "archive_override",
+    "git_override",
+    "local_path_override",
+]
+
+
+def pin_versions(root: Path, versions: dict[str, str]) -> None:
+    """Name the resolved version of each module in MODULE.bazel.
+
+    Bazel reads the MODULE.bazel of every version that some module asks
+    for before it picks the highest. With the outcome named it reads one.
+    """
+    overridden = {
+        line.strip()
+        for kind in OVERRIDES
+        for line in buildozer(root, ["print module_name"], [f"{MODULE}:%{kind}"])
+    }
+    lines = [
+        f"single_version_override(module_name = {json.dumps(name)}, "
+        f"version = {json.dumps(version)})"
+        for name, version in sorted(versions.items())
+        if name not in overridden
+    ]
+    with (root / "MODULE.bazel").open("a") as file:
+        file.write("\n" + "\n".join(lines) + "\n")
+
+
 def swap_cc_rules(root: Path, path: str) -> None:
     """Make the BUILD and .bzl files load the C++ rules from another file."""
     files = [*root.rglob("BUILD.bazel"), *root.rglob("BUILD"), *root.rglob("*.bzl")]
@@ -162,11 +192,19 @@ def main() -> int:
         metavar="LABEL",
         help="label in a register_toolchains call, which goes",
     )
+    parser.add_argument(
+        "--pin-versions",
+        type=Path,
+        metavar="FILE",
+        help="JSON object of module names and the versions they resolve to",
+    )
     args = parser.parse_args()
     for name in args.drop_extension:
         drop_extension(args.root, name)
     for label in args.drop_toolchains:
         drop_toolchains(args.root, label)
+    if args.pin_versions:
+        pin_versions(args.root, json.loads(args.pin_versions.read_text()))
     return 0
 
 

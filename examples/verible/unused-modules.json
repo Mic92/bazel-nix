@@ -1,0 +1,10 @@
+[
+  "bant",
+  "buildozer",
+  "googletest",
+  "rules_bison",
+  "rules_m4",
+  "rules_pkg",
+  "rules_proto",
+  "stardoc"
+]

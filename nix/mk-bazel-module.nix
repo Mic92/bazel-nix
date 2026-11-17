@@ -39,6 +39,8 @@
   swapLibraries ? true,
   # Shell commands changing the source first.
   prepare ? "",
+  # Macros that users of the installed headers must define.
+  defines ? [ ],
   # Path of a header or a directory of them in the source -> installed
   # one, for projects that include headers by their place in the source.
   sourceHeaders ? { },
@@ -82,6 +84,7 @@ stdenvNoCC.mkDerivation {
         ++ map (flag "--toolchains") toolchains
         ++ map (flag "--keep") (map (dep: dep.moduleName) deps ++ ruleSets)
         ++ map (dep: flag "--dep" dep.moduleName) deps
+        ++ map (flag "--define") defines
         ++ lib.mapAttrsToList (path: installed: flag "--source-header" "${path}=${installed}") sourceHeaders
         ++ lib.mapAttrsToList (target: path: flag "--binary" "${target}=${path}") binaries
       )}

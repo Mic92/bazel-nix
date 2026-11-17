@@ -92,6 +92,12 @@ def main() -> int:
         help="path of a header or directory in the source, and the installed one",
     )
     parser.add_argument(
+        "--define",
+        action="append",
+        default=[],
+        help="macro that users of the installed headers must define",
+    )
+    parser.add_argument(
         "--dep",
         action="append",
         default=[],
@@ -192,6 +198,7 @@ def main() -> int:
                 '    name = "installed",',
                 '    hdrs = [":headers"],',
                 '    includes = ["include", "source"],',
+                f"    defines = {json.dumps(args.define)},",
                 f"    linkopts = {json.dumps(options if names else [])},",
                 # The installed headers include the ones of these.
                 f"    deps = {json.dumps(needed)},",

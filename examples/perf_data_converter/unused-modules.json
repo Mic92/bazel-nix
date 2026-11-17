@@ -1,0 +1,6 @@
+[
+  "buildozer",
+  "googletest",
+  "rules_proto",
+  "stardoc"
+]

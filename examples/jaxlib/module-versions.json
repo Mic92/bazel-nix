@@ -1,0 +1,16 @@
+{
+  "apple_support": "2.8.0",
+  "bazel_features": "1.50.0",
+  "bazel_skylib": "1.9.2",
+  "flatbuffers": "25.9.23",
+  "package_metadata": "0.0.7",
+  "platforms": "1.1.0",
+  "pybind11_bazel": "3.0.0",
+  "rules_cc": "0.2.25",
+  "rules_java": "9.1.0",
+  "rules_license": "1.0.0",
+  "rules_pkg": "1.0.1",
+  "rules_proto": "7.1.0",
+  "rules_python": "2.2.0",
+  "rules_shell": "0.8.0"
+}

@@ -51,7 +51,6 @@
   bazel_8,
   bazelRepositoryCache,
   bazel-buildtools,
-  jq,
   buildEnv,
   which,
   unzip,
@@ -128,6 +127,8 @@ lib.extendMkDerivation {
       # Written by the recording: modules that the analysis never fetched.
       detectedFile = bazelLock + "/unused-modules.json";
       detected = lib.importJSON detectedFile;
+      # Written by the recording: the version each module resolved to.
+      versionsFile = bazelLock + "/module-versions.json";
       overrides =
         map (name: "--override_module=${name}=${emptyModule name}") (
           if builtins.pathExists detectedFile then detected else unusedModules
@@ -201,9 +202,6 @@ lib.extendMkDerivation {
       '';
 
       flags = lib.escapeShellArgs (overrides ++ finalAttrs.bazelFlags ++ finalAttrs.bazelTargets);
-      recordFlags = lib.escapeShellArgs (
-        fixedOverrides ++ finalAttrs.bazelFlags ++ finalAttrs.bazelTargets
-      );
 
       # The compiler wrapper of nixpkgs finds the build inputs through
       # its NIX_ variables, and Bazel hands actions an empty environment
@@ -273,6 +271,10 @@ lib.extendMkDerivation {
           # Bazel adds to its cache, so it gets a writable directory of links.
           cp -rs ${cache} $NIX_BUILD_TOP/repository-cache
           chmod -R u+w $NIX_BUILD_TOP/repository-cache
+          ${lib.optionalString (builtins.pathExists versionsFile) ''
+            PYTHONPATH=${tooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} \
+              ${lib.getExe python3} -m bazel_nix.edit --pin-versions ${versionsFile}
+          ''}
           # Actions that name no shell get the one that knows the tools.
           PATH=${shell}/bin:$PATH
           bazelArgs+=(
@@ -342,63 +344,18 @@ lib.extendMkDerivation {
           ${lib.concatStrings (
             lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}\n") recordEnv
           )}
-          unused() {
-            PYTHONPATH=${tooling} ${lib.getExe python3} -m bazel_nix.unused --list $work/unused-modules.json ${
-              lib.concatMapStringsSep " " (name: "--keep ${lib.escapeShellArg name}") usedModules
-            } ${lib.concatMapStringsSep " " (name: "--add ${lib.escapeShellArg name}") unusedModules} "$@"
-          }
-          # The list of the last recording is the starting point. Delete
-          # it when a module on it came into use.
-          if [ -e "$target/unused-modules.json" ]; then
-            cp "$target/unused-modules.json" $work/unused-modules.json
-            chmod u+w $work/unused-modules.json
-          fi
-          # Emptying the modules that were never fetched changes the
-          # dependency graph, so this repeats until nothing is left to empty.
-          unused > /dev/null
-          rounds=0
-          while true; do
-            rounds=$((rounds + 1))
-            rm -f MODULE.bazel.lock
-            empty=()
-            for name in $(${lib.getExe jq} -r '.[]' $work/unused-modules.json 2>/dev/null); do
-              mkdir -p $work/empty/$name
-              echo "module(name = \"$name\")" > $work/empty/$name/MODULE.bazel
-              touch $work/empty/$name/BUILD.bazel
-              empty+=("--override_module=$name=$work/empty/$name")
-            done
-            if bazel --output_user_root=$work/bazel build \
-              --repository_cache=$work/cache \
-              --lockfile_mode=update \
-              --nobuild \
-              --experimental_workspace_rules_log_file=$work/rules.log \
-              "''${bazelArgs[@]}" "''${empty[@]}" \
-              ${recordFlags} 2>&1 | tee $work/analysis.log; then
-              if [ "$(unused --lockfile MODULE.bazel.lock --external $work/bazel/*/external)" = 0 ]; then
-                if [ $rounds = 1 ]; then
-                  break
-                fi
-                # The cache holds what earlier rounds fetched. The list of
-                # downloads comes from a run that starts without it.
-                bazel --output_user_root=$work/bazel shutdown
-                chmod -R u+w $work/bazel
-                rm -rf $work/bazel $work/cache
-                rounds=0
-              fi
-            elif [ "$(unused --log $work/analysis.log)" = 0 ]; then
-              exit 1
-            fi
-          done
-          cp $work/unused-modules.json "$target/unused-modules.json"
-          bazel --output_user_root=$work/bazel shutdown
-          PYTHONPATH=${tooling} ${lib.getExe python3} -m bazel_nix.record \
-            --lockfile MODULE.bazel.lock --cache $work/cache --rules-log $work/rules.log \
-            --output "$target/downloads.json"
-          cp MODULE.bazel.lock "$target/MODULE.bazel.lock"
-          for file in ${lib.escapeShellArgs recordedFiles}; do
-            mkdir -p "$(dirname "$target/files/$file")"
-            cp "$file" "$target/files/$file"
-          done
+          PYTHONPATH=${tooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} \
+            ${lib.getExe python3} -m bazel_nix.recording \
+            --work "$work" --output "$target" \
+            ${
+              lib.escapeShellArgs (
+                map (name: "--target=${name}") finalAttrs.bazelTargets
+                ++ map (name: "--keep=${name}") usedModules
+                ++ map (name: "--add=${name}") unusedModules
+                ++ map (name: "--file=${name}") recordedFiles
+              )
+            } \
+            -- "''${bazelArgs[@]}" ${lib.escapeShellArgs (fixedOverrides ++ finalAttrs.bazelFlags)}
         '';
       };
     };

@@ -155,35 +155,17 @@ def is_metadata(path: Path) -> bool:
         return False
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--lockfile",
-        type=Path,
-        required=True,
-        help="MODULE.bazel.lock written by the build",
-    )
-    parser.add_argument(
-        "--cache",
-        type=Path,
-        required=True,
-        help="the --repository_cache directory the build filled",
-    )
-    parser.add_argument(
-        "--rules-log",
-        type=Path,
-        help="written by --experimental_workspace_rules_log_file",
-    )
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-
-    store = args.cache / "content_addressable" / "sha256"
+def write_downloads(
+    lockfile: Path, cache: Path, rules_log: Path | None, output: Path
+) -> None:
+    """List the files of a repository cache with where each came from."""
+    store = cache / "content_addressable" / "sha256"
     known = {
         digest: [url]
-        for digest, url in origins(json.loads(args.lockfile.read_text()), store).items()
+        for digest, url in origins(json.loads(lockfile.read_text()), store).items()
     }
-    if args.rules_log:
-        for message in delimited(args.rules_log.read_bytes()):
+    if rules_log:
+        for message in delimited(rules_log.read_bytes()):
             for origin in logged(message).items():
                 known.setdefault(*origin)
     files: list[dict] = []
@@ -208,7 +190,7 @@ def main() -> int:
                 }
             )
     files.sort(key=lambda item: item["url"])
-    args.output.write_text(json.dumps(files, indent=2) + "\n")
+    output.write_text(json.dumps(files, indent=2) + "\n")
     print(f"{len(files)} files", file=sys.stderr)
     if unknown:
         # Such a download has no checksum, so Bazel cannot take it from a
@@ -221,6 +203,31 @@ def main() -> int:
     for digest in unknown:
         size = (store / digest / "file").stat().st_size
         print(f"  {digest} ({size} bytes)", file=sys.stderr)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--lockfile",
+        type=Path,
+        required=True,
+        help="MODULE.bazel.lock written by the build",
+    )
+    parser.add_argument(
+        "--cache",
+        type=Path,
+        required=True,
+        help="the --repository_cache directory the build filled",
+    )
+    parser.add_argument(
+        "--rules-log",
+        type=Path,
+        help="written by --experimental_workspace_rules_log_file",
+    )
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    write_downloads(args.lockfile, args.cache, args.rules_log, args.output)
     return 0
 
 

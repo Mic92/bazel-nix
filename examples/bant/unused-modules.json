@@ -1,0 +1,8 @@
+[
+  "buildozer",
+  "googletest",
+  "rules_pkg",
+  "rules_proto",
+  "stardoc",
+  "zlib"
+]
