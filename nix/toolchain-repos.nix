@@ -3,6 +3,7 @@
 {
   lib,
   runCommand,
+  symlinkJoin,
   stdenv,
   autoPatchelfHook,
   unzip,
@@ -243,7 +244,8 @@ rec {
   # extension has nothing to do. That one reads the index page of every
   # requirement and keeps the hashes of all their wheels in the lockfile.
   #
-  #   packages    name -> Python package
+  #   packages    name -> Python package, offered with the packages it
+  #               depends on
   #   headers     name -> directory of C headers below site-packages,
   #               offered as <name>_headers
   pipHub =
@@ -269,7 +271,12 @@ rec {
       + lib.concatStrings (
         lib.mapAttrsToList (name: package: ''
           mkdir $out/${name}
-          ln -s ${package}/${python.sitePackages} $out/${name}/site-packages
+          ln -s ${
+            symlinkJoin {
+              name = "${package.name}-with-dependencies";
+              paths = python.pkgs.requiredPythonModules [ package ];
+            }
+          }/${python.sitePackages} $out/${name}/site-packages
           cat > $out/${name}/BUILD.bazel <<'EOF'
           load("@rules_cc//cc:cc_library.bzl", "cc_library")
           load("@rules_python//python:py_library.bzl", "py_library")

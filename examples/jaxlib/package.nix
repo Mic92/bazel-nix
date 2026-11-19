@@ -11,6 +11,7 @@
   bazelToolchainRepos,
   llvmPackages_latest,
   python312,
+  unzip,
   fetchFromGitHub,
 }:
 let
@@ -50,7 +51,13 @@ let
   pipHub = bazelToolchainRepos.pipHub {
     python = python312;
     packages = {
-      inherit (python312.pkgs) numpy;
+      # The wheel is made with these.
+      inherit (python312.pkgs)
+        build
+        numpy
+        setuptools
+        wheel
+        ;
       ml_dtypes = python312.pkgs.ml-dtypes;
     };
     headers.numpy = "numpy/_core/include";
@@ -61,10 +68,13 @@ in
   inherit version src;
 
   bazel = bazel_9;
-  nativeBuildInputs = [ python312 ];
+  nativeBuildInputs = [
+    python312
+    unzip
+  ];
 
   bazelLock = ./.;
-  bazelTargets = [ "//jaxlib:jaxlib" ];
+  bazelTargets = [ "//jaxlib/tools:jaxlib_wheel" ];
   bazelFlags = [
     # The compiler of the build environment in place of a downloaded
     # Clang with its sysroot.
@@ -76,7 +86,16 @@ in
     # The installed abseil stands on C++20 types.
     "--cxxopt=-std=c++20"
     "--host_cxxopt=-std=c++20"
+    # The libraries of nixpkgs are built by GCC. Clang since 18 mangles
+    # constrained templates another way, so abseil::Cord would not be
+    # found in them.
+    "--cxxopt=-fclang-abi-compat=17"
+    "--host_cxxopt=-fclang-abi-compat=17"
     "--inject_repository=pypi=${pipHub}"
+    # A version without the suffix of a development build.
+    "--repo_env=ML_WHEEL_TYPE=release"
+    # Names the wheel after the Python that builds it.
+    "--repo_env=HERMETIC_PYTHON_VERSION=${python312.pythonVersion}"
   ];
 
   systemModules = map (name: modules.${name}) [
@@ -111,8 +130,27 @@ in
 
   installPhase = ''
     runHook preInstall
-    mkdir -p $out
+    mkdir -p $out/${python312.sitePackages}
+    unzip -q bazel-bin/jaxlib/tools/dist/jaxlib-*.whl -d $out/${python312.sitePackages}
     runHook postInstall
+  '';
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+    PYTHONPATH=$out/${python312.sitePackages}:${
+      python312.pkgs.makePythonPath [
+        python312.pkgs.numpy
+        python312.pkgs.ml-dtypes
+        python312.pkgs.scipy
+      ]
+    } python3 -c '
+    import jaxlib, jaxlib.version
+    from jaxlib import _jax
+    assert jaxlib.version.__version__ == "${version}", jaxlib.version.__version__
+    print("jaxlib", jaxlib.version.__version__)
+    '
+    runHook postInstallCheck
   '';
 
   meta = {

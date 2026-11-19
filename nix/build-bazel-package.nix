@@ -59,6 +59,7 @@
   python3,
   runCommand,
   writeShellScriptBin,
+  writeText,
 }:
 lib.extendMkDerivation {
   constructDrv = stdenv.mkDerivation;
@@ -180,21 +181,9 @@ lib.extendMkDerivation {
         ++ toolPackages;
         pathsToLink = [ "/bin" ];
       };
-      # Scripts and launcher templates of fetched rule sets start with
-      # #!/usr/bin/env bash or #!/bin/bash, which the sandbox of Nix lacks.
-      # Bazel is patched in nixpkgs for the ones it ships. This does the
-      # same to everything it fetched. Starlark files are left alone:
-      # the lockfile holds hashes of the ones module extensions load.
-      # So are patches, which other repositories are fetched with.
-      fixInterpreters = ''
-        fixes=(-e 's|#!/bin/\(ba\)\?sh\b|#!${tools}/bin/bash|g')
-        for name in bash sh python3 python perl; do
-          if [ -e ${tools}/bin/$name ]; then
-            fixes+=(-e "s|#!/usr/bin/env $name\b|#!${tools}/bin/$name|g")
-          fi
-        done
-        (grep -rlI --null --exclude='*.bzl' --exclude='*.patch' --exclude='*.diff' -e '#!/usr/bin/env ' -e '#!/bin/sh' -e '#!/bin/bash' \
-          "$NIX_BUILD_TOP"/bazel/*/external || true) | xargs -0 -r sed -i "''${fixes[@]}"
+      fixFetchedScript = writeText "fix-fetched" ''
+        bazelShell=${shell}/bin/bash
+        ${fixFetched}
       '';
       emptyRepository = runCommand "bazel-repo-empty" { } ''
         mkdir $out
@@ -284,36 +273,10 @@ lib.extendMkDerivation {
             # replace the ones that were changed there.
             --repo_contents_cache=
           )
-          # Fetching happens during analysis, and what it brought is fixed
-          # before the build runs any of it. A repository rule can run a
-          # script of a repository fetched before it, which fails the
-          # analysis. That script is fixed by then, so the analysis is
-          # repeated as long as it gets further.
-          fetched=-1
-          while true; do
-            if bazel --output_user_root=$NIX_BUILD_TOP/bazel build --nobuild "''${bazelArgs[@]}" ${flags}; then
-              analysed=1
-            else
-              analysed=
-            fi
-            ${fixInterpreters}
-            (
-              cd "$NIX_BUILD_TOP"/bazel/*/external
-              bazelShell=${shell}/bin/bash
-              ${fixFetched}
-            )
-            if [ -n "$analysed" ]; then
-              break
-            fi
-            now=$(ls "$NIX_BUILD_TOP"/bazel/*/external | wc -l)
-            if [ "$now" = "$fetched" ]; then
-              exit 1
-            fi
-            fetched=$now
-            # The server remembers the failure.
-            bazel --output_user_root=$NIX_BUILD_TOP/bazel shutdown
-          done
-          bazel --output_user_root=$NIX_BUILD_TOP/bazel build "''${bazelArgs[@]}" ${flags}
+          PYTHONPATH=${tooling} ${lib.getExe python3} -m bazel_nix.build \
+            --output-user-root "$NIX_BUILD_TOP/bazel" --tools ${tools} \
+            ${lib.optionalString (fixFetched != "") "--fix-fetched ${fixFetchedScript}"} \
+            -- "''${bazelArgs[@]}" ${flags}
           runHook postBuild
         '';
 

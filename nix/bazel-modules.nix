@@ -268,28 +268,31 @@ lib.fix (self: {
     ];
     # nixpkgs installs no protoc-gen-cpp. protoc has the generator built in.
     prepare = ''
-      sed -i /protoc-gen-cpp/d BUILD.bazel
-      # The source calls itself a development version, and the check
-      # of protoc compares it with what the installed one prints.
       # The installed library holds the code of the well-known types.
       # Generated again it would be linked a second time, against
       # symbols the shared library keeps to itself.
-      sed -i 's|^        "//:descriptor_proto",$|&\n${
-        lib.concatMapStrings (name: ''"//src/google/protobuf:${name}_proto",\n'') [
-          "any"
-          "api"
-          "duration"
-          "empty"
-          "field_mask"
-          "source_context"
-          "struct"
-          "timestamp"
-          "type"
-          "wrappers"
-        ]
-      }|' BUILD.bazel
-      grep -q '"//src/google/protobuf:any_proto",' BUILD.bazel
+      buildozer \
+        'remove plugin' 'remove plugin_format_flag' \
+        'add blacklisted_protos ${
+          lib.concatMapStringsSep " " (name: "//src/google/protobuf:${name}_proto") [
+            "any"
+            "api"
+            "duration"
+            "empty"
+            "field_mask"
+            "source_context"
+            "struct"
+            "timestamp"
+            "type"
+            "wrappers"
+          ]
+        }' \
+        //:cc_toolchain
+      # The source calls itself a development version, and the check
+      # of protoc compares it with what the installed one prints.
       sed -i 's|^RELEASE_VERSION = .*|RELEASE_VERSION = "v${protobuf.version}"|' \
+        bazel/private/oss/toolchains/prebuilt/tool_integrity.bzl
+      grep -q '^RELEASE_VERSION = "v${protobuf.version}"' \
         bazel/private/oss/toolchains/prebuilt/tool_integrity.bzl
     '';
   };

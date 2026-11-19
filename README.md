@@ -37,7 +37,7 @@ buildBazelPackage (finalAttrs: {
 `buildBazelPackage` accepts the arguments of `stdenv.mkDerivation`
 including `finalAttrs` and `overrideAttrs`, and additionally:
 
-- `bazelLock`: directory with `downloads.json` and `MODULE.bazel.lock`.
+- `bazelLock`: directory with the files written by the recording.
 - `bazelTargets`: the targets to build.
 - `bazelFlags`: extra flags for `bazel build`.
 - `systemModules`: Bazel modules that are provided by nixpkgs packages.
@@ -53,22 +53,74 @@ including `finalAttrs` and `overrideAttrs`, and additionally:
   The C++ standard has to match the installed headers. abseil from nixpkgs
   needs C++20, also if the project sets C++17.
 - `unusedModules`: modules that are part of the dependency graph, but not
-  loaded by the build. They are replaced by empty modules and not
-  downloaded. An example is rules_kotlin (22 MB), a dependency of protobuf
-  and rules_java, which is otherwise downloaded because it registers a
+  needed by the build. They are replaced by empty modules and not
+  downloaded. The recording detects them, so this is only needed for
+  modules it cannot detect, such as rule sets that only register a
   toolchain.
+- `usedModules`: modules the recording has to leave alone.
+- `dropExtensions`, `dropToolchains`: module extensions and
+  `register_toolchains` calls to remove from `MODULE.bazel`, such as
+  downloaded compilers and SDKs.
+- `repositoryOverrides`: canonical repository name to directory, for
+  repositories created by module extensions. `bazelToolchainRepos` has
+  replacements for the JDK, Python, Rust, sysroots and the pip hub of
+  rules_python (`pipHub`), all taken from nixpkgs.
+- `toolPackages`: packages with programs that actions expect in `/bin` or
+  `/usr/bin`. Interpreter lines of fetched scripts are rewritten to them.
+- `fixFetched`: shell commands to run in the directory of fetched
+  repositories before the build.
+- `recordedFiles`, `recordEnv`: files of the source that the recording
+  rewrites, and environment variables for the recording.
+
+## System modules
+
+`mkBazelModule` takes a nixpkgs `package` and additionally:
+
+- `libraries`: installed libraries to link, as names or patterns like
+  `absl_*`.
+- `binaries`: target name to installed program.
+- `targets`: labels of the libraries, for packages whose source has no
+  usable Bazel files.
+- `deps`: system modules whose headers the installed headers include.
+- `ruleSets`: other modules that the Bazel files of the module load from.
+- `defines`: macros that users of the installed headers have to define.
+- `sourceHeaders`: path in the source tree to installed header or
+  directory, for projects that include headers by their source path.
+- `prepare`: shell commands to run on the source before the conversion.
+
+Projects that patch a dependency apply code patches to the nixpkgs package
+and pass it to `bazelModules.override`. Patches to the Bazel files of the
+dependency go to `modulePatches`:
+
+```nix
+bazelModules.override {
+  abseil-cpp = abseil-cpp.overrideAttrs (old: {
+    patches = old.patches or [ ] ++ [ ./btree.patch ];
+  });
+  modulePatches.grpc = [ ./grpc.patch ];
+}
+```
+
+System modules need sandboxed actions (`--spawn_strategy=sandboxed`).
 
 ## Updating the lock
 
     nix run .#bant.record -- examples/bant
 
 This unpacks and patches the source like the build, runs the analysis phase
-of Bazel with network access and writes the URL and hash of every download
-to `downloads.json`. Each entry is fetched with `fetchurl`, so an update
-only downloads the files that changed.
+of Bazel with network access and writes to the directory:
+
+- `downloads.json`: URL and hash of every download. Each entry is fetched
+  with `fetchurl`, so an update only downloads the files that changed.
+- `MODULE.bazel.lock`: the lock file of Bazel.
+- `unused-modules.json`: modules that are not fetched, or fetched and not
+  part of the targets. The analysis is repeated without them. Modules that
+  the analysis fails without are kept.
+- `module-versions.json`: the version every module resolved to. The build
+  pins them, so Bazel only reads the registry files of one version.
 
 The result depends on the state of the Bazel registry at the time of
-recording.
+recording, and is valid for the platform it was recorded on.
 
 ## Compared to `buildBazelPackage` in nixpkgs
 
@@ -80,19 +132,23 @@ recording.
 | libraries | built from Bazel's sources | from nixpkgs via `systemModules` |
 | attributes | `fetchAttrs` and `buildAttrs` | plain `mkDerivation` |
 
-Build actions and downloads with and without system modules:
+Build actions and downloads:
 
-| | actions | downloads |
-|---|---|---|
-| bant, everything from Bazel's registry | 192 | 200 files, 40 MB |
-| bant, with abseil, re2 and protobuf from nixpkgs | 50 | 107 files, 3.3 MB |
-| perf_to_profile, everything from Bazel's registry | did not finish | 86 MB or more |
-| perf_to_profile, with protobuf, abseil, BoringSSL, gflags and zlib from nixpkgs | 45 | 123 files, 3.7 MB |
-
-Envoy without system modules downloads 1,272 files (1.6 GB). One of them is
-the list of Go releases, which has no fixed hash.
+| | actions | downloads | lock file |
+|---|---|---|---|
+| bant, everything from Bazel's registry | 192 | 200 files, 40 MB | |
+| bant, with abseil, re2 and protobuf from nixpkgs | 50 | 32 files | 25 KB |
+| perf_to_profile, with 5 system modules | 45 | 35 files | 26 KB |
+| Envoy, everything from Bazel's registry | 10,086 | 1,272 files, 1.6 GB | 191 KB |
+| Envoy, with 16 system modules and toolchains from nixpkgs | 7,951 | 494 files | 47 KB |
+| jaxlib, everything from Bazel's registry | 20,122 | 710 files | 1.5 MB |
+| jaxlib, with 10 system modules, LLVM from source | 14,528 | 75 files | 187 KB |
+| jaxlib wheel, same setup | 19,785 | 75 files | 187 KB |
 
 ## Not supported yet
 
 - Libraries built by macros that call `native.cc_library`.
-- Toolchains other than C++ (Java, Python, Go, Rust).
+- Go: `bazelModules.rules_go` only provides the rules as no-ops, for
+  dependencies that describe Go libraries next to the C++ ones.
+- Platforms other than x86_64-linux. Recordings are per platform, and
+  macOS is untested.
