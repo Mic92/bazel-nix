@@ -248,11 +248,14 @@ rec {
   #               depends on
   #   headers     name -> directory of C headers below site-packages,
   #               offered as <name>_headers
+  #   absent      names of packages that are only needed when the result
+  #               runs, offered empty
   pipHub =
     {
       python,
       packages,
       headers ? { },
+      absent ? [ ],
     }:
     runCommand "bazel-repo-pip-hub" { } (
       ''
@@ -305,5 +308,20 @@ rec {
           EOF
         '') packages
       )
+      + lib.concatMapStrings (name: ''
+        mkdir $out/${name}
+        cat > $out/${name}/BUILD.bazel <<'EOF'
+        load("@rules_python//python:py_library.bzl", "py_library")
+
+        package(default_visibility = ["//visibility:public"])
+
+        py_library(name = "pkg")
+
+        alias(
+            name = "${name}",
+            actual = ":pkg",
+        )
+        EOF
+      '') absent
     );
 }

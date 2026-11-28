@@ -22,6 +22,10 @@
 #                  repositories before anything is built, for what the
 #                  rewriting of interpreter lines does not reach.
 #                  $bazelShell is a bash that knows the usual tools.
+#   linkAsNeeded   whether results only depend on the libraries of
+#                  stand-ins that they take symbols from. Off for
+#                  projects whose libraries count on finding symbols in
+#                  what another one of them depends on.
 #   recordEnv      environment variables for the recording only.
 #   dropExtensions names that MODULE.bazel binds use_extension results
 #                  to. Their tags and repositories are removed, so the
@@ -49,6 +53,7 @@
   lib,
   stdenv,
   bazel_8,
+  patchelf,
   bazelRepositoryCache,
   bazel-buildtools,
   buildEnv,
@@ -77,6 +82,7 @@ lib.extendMkDerivation {
     "toolPackages"
     "usedModules"
     "fixFetched"
+    "linkAsNeeded"
   ];
 
   extendDrvArgs =
@@ -86,6 +92,7 @@ lib.extendMkDerivation {
       bazelTargets,
       bazelFlags ? [ ],
       systemModules ? [ ],
+      linkAsNeeded ? true,
       repositoryOverrides ? { },
       unusedRepositories ? [ ],
       dropExtensions ? [ ],
@@ -144,16 +151,18 @@ lib.extendMkDerivation {
         root = ../.;
         fileset = ../bazel_nix;
       };
+      run =
+        module:
+        "PYTHONPATH=${tooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} ${lib.getExe python3} -m bazel_nix.${module}";
       # Programs that scripts of rule sets expect on any system.
-      toolPath = lib.makeBinPath (
-        stdenv.initialPath
-        ++ [
-          which
-          unzip
-          zip
-        ]
-        ++ toolPackages
-      );
+      toolList = [
+        which
+        unzip
+        zip
+      ]
+      ++ stdenv.initialPath
+      ++ toolPackages;
+      toolPath = lib.makeBinPath toolList;
       # The bash of nixpkgs sets PATH to /no-such-path when it is unset,
       # where others fall back to /bin and /usr/bin. Actions without an
       # environment count on that.
@@ -171,14 +180,7 @@ lib.extendMkDerivation {
       tools = buildEnv {
         name = "bazel-tools";
         ignoreCollisions = true;
-        paths = [
-          shell
-          which
-          unzip
-          zip
-        ]
-        ++ stdenv.initialPath
-        ++ toolPackages;
+        paths = [ shell ] ++ toolList;
         pathsToLink = [ "/bin" ];
       };
       fixFetchedScript = writeText "fix-fetched" ''
@@ -190,7 +192,15 @@ lib.extendMkDerivation {
         touch $out/REPO.bazel
       '';
 
-      flags = lib.escapeShellArgs (overrides ++ finalAttrs.bazelFlags ++ finalAttrs.bazelTargets);
+      flags = lib.escapeShellArgs (
+        overrides
+        # Stand-ins offer every library of their package. The toolchain
+        # that Bazel configures turns --as-needed off, and puts these
+        # options behind that.
+        ++ lib.optional (systemModules != [ ] && linkAsNeeded) "--repo_env=BAZEL_LINKOPTS=-Wl,--as-needed"
+        ++ finalAttrs.bazelFlags
+        ++ finalAttrs.bazelTargets
+      );
 
       # The compiler wrapper of nixpkgs finds the build inputs through
       # its NIX_ variables, and Bazel hands actions an empty environment
@@ -221,26 +231,45 @@ lib.extendMkDerivation {
     {
       inherit bazelTargets bazelFlags;
 
-      nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ bazel ];
+      nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [
+        bazel
+      ];
+
+      # A configure script beside Bazel files is not for this build.
+      dontConfigure = args.dontConfigure or true;
+
+      # Rules that link by themselves can lose the options of stand-ins,
+      # the search path of their libraries among them. The fixup phase
+      # removes the directories a file has no use for.
+      preFixup =
+        (args.preFixup or "")
+        + lib.optionalString (modules != [ ]) ''
+          for output in $(getAllOutputNames); do
+            find "''${!output}" -type f -print0 | while IFS= read -r -d "" file; do
+              if isELF "$file" && patchelf --print-needed "$file" > /dev/null 2>&1; then
+                patchelf --add-rpath ${lib.makeLibraryPath (lib.catAttrs "package" modules)} "$file"
+              fi
+            done
+          done
+        '';
 
       # The Bazel of nixpkgs refuses to run for another version.
       postPatch = ''
         rm -f .bazelversion
       ''
       + lib.optionalString (dropExtensions != [ ] || dropToolchains != [ ]) ''
-        PYTHONPATH=${tooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} \
-          ${lib.getExe python3} -m bazel_nix.edit ${
-            lib.escapeShellArgs (
-              lib.concatMap (name: [
-                "--drop-extension"
-                name
-              ]) dropExtensions
-              ++ lib.concatMap (label: [
-                "--drop-toolchains"
-                label
-              ]) dropToolchains
-            )
-          }
+        ${run "edit"} ${
+          lib.escapeShellArgs (
+            lib.concatMap (name: [
+              "--drop-extension"
+              name
+            ]) dropExtensions
+            ++ lib.concatMap (label: [
+              "--drop-toolchains"
+              label
+            ]) dropToolchains
+          )
+        }
       ''
       + (args.postPatch or "")
       + lib.optionalString (builtins.pathExists lockFile) ''
@@ -261,8 +290,7 @@ lib.extendMkDerivation {
           cp -rs ${cache} $NIX_BUILD_TOP/repository-cache
           chmod -R u+w $NIX_BUILD_TOP/repository-cache
           ${lib.optionalString (builtins.pathExists versionsFile) ''
-            PYTHONPATH=${tooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} \
-              ${lib.getExe python3} -m bazel_nix.edit --pin-versions ${versionsFile}
+            ${run "edit"} --pin-versions ${versionsFile}
           ''}
           # Actions that name no shell get the one that knows the tools.
           PATH=${shell}/bin:$PATH
@@ -273,7 +301,7 @@ lib.extendMkDerivation {
             # replace the ones that were changed there.
             --repo_contents_cache=
           )
-          PYTHONPATH=${tooling} ${lib.getExe python3} -m bazel_nix.build \
+          ${run "build"} \
             --output-user-root "$NIX_BUILD_TOP/bazel" --tools ${tools} \
             ${lib.optionalString (fixFetched != "") "--fix-fetched ${fixFetchedScript}"} \
             -- "''${bazelArgs[@]}" ${flags}
@@ -307,8 +335,7 @@ lib.extendMkDerivation {
           ${lib.concatStrings (
             lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}\n") recordEnv
           )}
-          PYTHONPATH=${tooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} \
-            ${lib.getExe python3} -m bazel_nix.recording \
+          ${run "recording"} \
             --work "$work" --output "$target" \
             ${
               lib.escapeShellArgs (

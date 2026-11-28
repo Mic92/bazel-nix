@@ -20,6 +20,9 @@
   # Labels of the libraries, for a source without usable Bazel files. The
   # source is then left out.
   targets ? [ ],
+  # Label -> file, for files that projects take from a source left out,
+  # such as the licence they ship.
+  files ? { },
   # Installed libraries to link, as names or patterns like "absl_*".
   libraries ? [ ],
   # cc_binary name -> installed program.
@@ -86,6 +89,7 @@ stdenvNoCC.mkDerivation {
         ++ map (dep: flag "--dep" dep.moduleName) deps
         ++ map (flag "--define") defines
         ++ lib.mapAttrsToList (path: installed: flag "--source-header" "${path}=${installed}") sourceHeaders
+        ++ lib.mapAttrsToList (label: path: flag "--file" "${label}=${path}") files
         ++ lib.mapAttrsToList (target: path: flag "--binary" "${target}=${path}") binaries
       )}
     cp -r . $out

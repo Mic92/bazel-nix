@@ -34,8 +34,20 @@
   # the build files of a dependency. Patches to the code of a library go
   # on the package, which is an argument here as well.
   modulePatches ? { },
+  # The Python packages of the project, for libraries that Bazel would
+  # build a Python module of as well.
+  bazelPythonPackages ? null,
 }:
 let
+  # The libraries built on abseil follow the one given here, so a project
+  # with a patched abseil overrides one package.
+  protobuf' = protobuf.override { inherit abseil-cpp; };
+  re2' = re2.override { inherit abseil-cpp; };
+  grpc' = grpc.override {
+    inherit abseil-cpp;
+    protobuf = protobuf';
+    re2 = re2';
+  };
   make =
     args:
     mkBazelModule (args // { patches = modulePatches.${args.name or args.package.pname} or [ ]; });
@@ -126,6 +138,9 @@ lib.fix (self: {
   curl = make {
     package = curl;
     targets = [ "//:curl" ];
+    files."//:COPYING" = runCommand "curl-COPYING" { } ''
+      tar -xf ${curl.src} --wildcards 'curl-*/COPYING' -O > $out
+    '';
     libraries = [ "curl" ];
   };
 
@@ -140,18 +155,26 @@ lib.fix (self: {
   # built. These are replaced by ones that name the installed libraries.
   # The .bzl files projects load for generated code stay.
   grpc = make {
-    package = grpc;
+    package = grpc';
     # Third-party sources are of no use here.
-    src = grpc.src.override { fetchSubmodules = false; };
+    src = grpc'.src.override { fetchSubmodules = false; };
+    # The unsecure variants and the authorization provider hold the core
+    # a second time. Loaded beside libgrpc it registers everything twice
+    # and aborts.
     libraries = [
-      "grpc*"
+      "grpc"
+      "grpc++"
+      "grpc++_alts"
+      "grpc++_error_details"
+      "grpc++_reflection"
+      "grpcpp_channelz"
       "gpr"
       "address_sorting"
       "upb*"
     ];
     binaries = {
-      grpc_cpp_plugin = lib.getExe' grpc "grpc_cpp_plugin";
-      grpc_python_plugin = lib.getExe' grpc "grpc_python_plugin";
+      grpc_cpp_plugin = lib.getExe' grpc' "grpc_cpp_plugin";
+      grpc_python_plugin = lib.getExe' grpc' "grpc_python_plugin";
     };
     deps = [
       self.abseil-cpp
@@ -167,6 +190,20 @@ lib.fix (self: {
       install -m644 ${./grpc/BUILD.bazel} BUILD.bazel
       install -m644 ${./grpc/compiler.BUILD.bazel} src/compiler/BUILD.bazel
       echo 'exports_files(glob(["*"]))' > bazel/BUILD.bazel
+    ''
+    + lib.optionalString (bazelPythonPackages != null) ''
+      ln -s ${bazelPythonPackages.grpcio}/${bazelPythonPackages.python.sitePackages} src/python/grpcio/grpc/site-packages
+      cat > src/python/grpcio/grpc/BUILD.bazel <<'EOF'
+      load("@rules_python//python:py_library.bzl", "py_library")
+
+      py_library(
+          name = "grpcio",
+          srcs = glob(["site-packages/**/*.py"]),
+          data = glob(["site-packages/**"], exclude = ["site-packages/**/*.py"]),
+          imports = ["site-packages"],
+          visibility = ["//visibility:public"],
+      )
+      EOF
     '';
   };
 
@@ -186,6 +223,7 @@ lib.fix (self: {
   snappy = make {
     package = snappy;
     targets = [ "//:snappy" ];
+    files."//:COPYING" = "${snappy.src}/COPYING";
     libraries = [ "snappy" ];
   };
 
@@ -221,7 +259,7 @@ lib.fix (self: {
   };
 
   protobuf = make {
-    package = protobuf;
+    package = protobuf';
     libraries = [
       "protobuf"
       "protoc"
@@ -229,8 +267,8 @@ lib.fix (self: {
       "utf8_*"
     ];
     binaries = {
-      protoc = lib.getExe' protobuf "protoc";
-      protoc_minimal = lib.getExe' protobuf "protoc";
+      protoc = lib.getExe' protobuf' "protoc";
+      protoc_minimal = lib.getExe' protobuf' "protoc";
     }
     # The generators of upb are built in stages, each one generating the
     # code of the next. The installed ones are the last stage.
@@ -238,7 +276,7 @@ lib.fix (self: {
       lib.concatMap
         (
           name:
-          map (stage: lib.nameValuePair "${name}${stage}" (lib.getExe' protobuf name)) [
+          map (stage: lib.nameValuePair "${name}${stage}" (lib.getExe' protobuf' name)) [
             ""
             "_stage0"
             "_stage1"
@@ -294,6 +332,53 @@ lib.fix (self: {
         bazel/private/oss/toolchains/prebuilt/tool_integrity.bzl
       grep -q '^RELEASE_VERSION = "v${protobuf.version}"' \
         bazel/private/oss/toolchains/prebuilt/tool_integrity.bzl
+    ''
+    + lib.optionalString (bazelPythonPackages != null) ''
+      ln -s ${bazelPythonPackages.protobuf}/${bazelPythonPackages.python.sitePackages} python/site-packages
+      cat > python/BUILD.bazel <<'EOF'
+      load("@rules_python//python:py_library.bzl", "py_library")
+      load("//bazel_nix:cc.bzl", "source_cc_library")
+      load("//bazel/toolchains:proto_lang_toolchain.bzl", "proto_lang_toolchain")
+
+      package(default_visibility = ["//visibility:public"])
+
+      proto_lang_toolchain(
+          name = "python_toolchain",
+          command_line = "--python_out=%s",
+          progress_message = "Generating Python proto_library %{label}",
+          runtime = ":protobuf_python",
+      )
+
+      py_library(
+          name = "protobuf_python",
+          srcs = glob(["site-packages/**/*.py"]),
+          data = glob(["site-packages/**"], exclude = ["site-packages/**/*.py"]),
+          imports = ["site-packages"],
+      )
+
+      # No package installs this. It reaches into the Python module from
+      # C++, for bindings that pass messages across.
+      source_cc_library(
+          name = "proto_api",
+          srcs = ["google/protobuf/proto_api.cc"],
+          hdrs = ["google/protobuf/proto_api.h"],
+          # Found by either path, in a sandbox as well.
+          includes = ["."],
+          deps = [
+              "//src/google/protobuf",
+              "//src/google/protobuf/io",
+              "@abseil-cpp//absl/log:absl_check",
+              "@abseil-cpp//absl/status",
+              "@abseil-cpp//absl/status:statusor",
+              "@rules_python//python/cc:current_py_cc_headers",
+          ],
+      )
+
+      [alias(
+          name = name,
+          actual = ":protobuf_python",
+      ) for name in ["python_srcs", "well_known_types_py_pb2"]]
+      EOF
     '';
   };
 
@@ -380,7 +465,7 @@ lib.fix (self: {
   };
 
   re2 = make {
-    package = re2;
+    package = re2';
     libraries = [ "re2" ];
     deps = [ self.abseil-cpp ];
   };

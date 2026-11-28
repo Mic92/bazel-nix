@@ -52,6 +52,9 @@ def _external(labels):
         if label.startswith("@") and label.lstrip("@").split("//")[0] in REPOS and not label.startswith("@rules_cc//")
     ]
 
+# For the few libraries of a stand-in that no package installs.
+source_cc_library = _cc_library
+
 def _elsewhere():
     # Macros of the module that projects call make libraries of the
     # project's code. Those are built as usual.

@@ -5,9 +5,6 @@
   bazel_9,
   bazelModules,
   abseil-cpp,
-  protobuf,
-  re2,
-  grpc,
   bazelToolchainRepos,
   llvmPackages_latest,
   python312,
@@ -31,17 +28,8 @@ let
       "${src}/third_party/absl/btree.patch"
     ];
   });
-  protobuf' = protobuf.override { abseil-cpp = abseil; };
-  re2' = re2.override { abseil-cpp = abseil; };
   modules = bazelModules.override {
     abseil-cpp = abseil;
-    protobuf = protobuf';
-    re2 = re2';
-    grpc = grpc.override {
-      abseil-cpp = abseil;
-      protobuf = protobuf';
-      re2 = re2';
-    };
     # Changes to their Bazel files go on the stand-ins.
     modulePatches = {
       protobuf = [ "${src}/third_party/protobuf/protobuf_arena.patch" ];
