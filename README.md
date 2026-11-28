@@ -32,25 +32,9 @@ Then record what Bazel downloads, and build:
     nix run .#bant.record -- examples/bant
     nix build .#bant
 
-`buildBazelPackage` extends `stdenv.mkDerivation` with these arguments:
-
-| argument | meaning |
-|---|---|
-| `bazelLock` | Directory with the two files of the recording. |
-| `bazelTargets` | Labels to build. |
-| `bazelFlags` | Further options of `bazel build`. |
-| `bazel` | The Bazel to use. Bazel 8 by default. |
-| `systemModules` | Bazel modules provided by nixpkgs packages. See below. |
-| `linkAsNeeded` | Link only the libraries of system modules that a result takes symbols from. On by default. Turn it off for projects whose libraries find symbols through the dependencies of another one of them. |
-| `extraUnusedModules` | Modules to leave empty besides the ones the recording finds. For modules that are fetched, give the build nothing and escape detection, such as rule sets that only register a toolchain. |
-| `usedModules` | Modules the recording must leave alone. |
-| `dropExtensions` | Names that `MODULE.bazel` binds `use_extension` results to. Their tags and repositories are removed, so the extension fetches nothing. |
-| `dropToolchains` | Labels whose `register_toolchains` calls are removed, such as downloaded compilers. |
-| `repositoryOverrides` | Canonical repository name to directory, for repositories that module extensions create. |
-| `toolPackages` | Packages with programs that build actions expect in `/bin` or `/usr/bin`. Interpreter lines of fetched scripts are rewritten to point at them. |
-| `fixFetched` | Shell commands to run in the directory of fetched repositories before the build. |
-| `recordedFiles` | Files of the source that the recording rewrites. They are kept beside the lock and restored in the build. |
-| `recordEnv` | Environment variables for the recording. |
+`buildBazelPackage` extends `stdenv.mkDerivation`. `bazelLock` is the
+directory with the two files of the recording, and `bazel` selects another
+Bazel than the default Bazel 8.
 
 ## System modules
 
@@ -59,96 +43,193 @@ replaced. A library target offers the installed headers and libraries of
 the nixpkgs package, and a binary target is the installed program. Labels,
 `.bzl` files and `.proto` files stay where projects expect them.
 
-`bazelModules` has ready-made ones in [nix/modules](nix/modules), and adds
-the system modules that others depend on automatically.
-
-`mkBazelModule` makes one from any package, for `systemModules` beside the
-ready-made ones:
-
 ```nix
 systemModules = [
-  bazelModules.abseil-cpp
+  # Ready-made, from nix/modules. gRPC brings abseil-cpp and protobuf along.
+  bazelModules.grpc
+
+  # Made by the project.
   (mkBazelModule {
     package = libuv;
+    # The source of libuv has no Bazel files, so the labels are listed.
     targets = [ "//:libuv" ];
     libraries = [ "uv" ];
   })
 ];
 ```
 
-The usual arguments are `libraries` (installed libraries to link, as names
-or patterns like `absl_*`), `binaries` (target name to installed program),
-`targets` (labels of the libraries, for a source without usable Bazel
-files) and `deps` (system modules whose headers the installed ones
-include). The rest is described in
-[nix/mk-bazel-module.nix](nix/mk-bazel-module.nix).
+[nix/modules](nix/modules) has more examples, and
+[nix/mk-bazel-module.nix](nix/mk-bazel-module.nix) describes all arguments.
 
-Things to know when using them:
+Depending on the project, system modules need flags:
 
-- Actions have to run sandboxed (`--spawn_strategy=sandboxed`). Without a
-  sandbox the compiler finds the module's own sources before the installed
-  headers.
-- The C++ standard has to match the installed headers. abseil from nixpkgs
-  needs C++20, even when the project asks for C++17.
-- Bazel 8 loads its proto rules from the protobuf module in every build,
-  so `protobuf` belongs in `systemModules` even for projects without
-  `.proto` files.
-- A project built with Clang against the GCC-built libraries of nixpkgs
-  needs `-fclang-abi-compat=17`, because newer Clang versions mangle
-  constrained templates differently.
+```nix
+bazelFlags = [
+  # For projects that turn the sandbox off. Without it the compiler finds
+  # the sources of the module before the installed headers.
+  "--spawn_strategy=sandboxed"
+  # For projects on an older standard. The installed headers set it, and
+  # abseil from nixpkgs needs C++20.
+  "--cxxopt=-std=c++20"
+  "--host_cxxopt=-std=c++20"
+  # For projects built with Clang. The libraries of nixpkgs are built
+  # with GCC, and Clang since 18 mangles constrained templates another way.
+  "--cxxopt=-fclang-abi-compat=17"
+  "--host_cxxopt=-fclang-abi-compat=17"
+];
+```
+
+Bazel 8 loads its proto rules from the protobuf module in every build, so
+`protobuf` belongs in `systemModules` even for projects without `.proto`
+files.
+
+Results link only the libraries of system modules they take symbols from.
+`linkAsNeeded = false` turns that off, for projects whose libraries find
+symbols through the dependencies of another one of them.
 
 ### Patched dependencies
 
-Some projects patch their dependencies. Patches to the code of a library go
-on the nixpkgs package, which is passed to `bazelModules.override`.
-protobuf, re2 and gRPC are rebuilt against the abseil given there. Patches
-to the Bazel files of a dependency go to `modulePatches`:
+```nix
+systemModules = lib.attrVals [ "abseil-cpp" "protobuf" "grpc" ] (
+  bazelModules.override {
+    # A patch to the code goes on the package. protobuf, re2 and gRPC
+    # are rebuilt against this abseil.
+    abseil-cpp = abseil-cpp.overrideAttrs (old: {
+      patches = old.patches or [ ] ++ [ "${src}/third_party/absl/btree.patch" ];
+    });
+    # A patch to the Bazel files goes on the system module.
+    modulePatches.grpc = [ "${src}/third_party/grpc/grpc.patch" ];
+  }
+);
+```
+
+## Fewer downloads
+
+Bazel fetches every module in the dependency graph and every toolchain
+that is registered, whether the targets need them or not. The recording
+finds the modules that are never used and leaves them empty. The rest is
+up to the package:
 
 ```nix
-bazelModules.override {
-  abseil-cpp = abseil-cpp.overrideAttrs (old: {
-    patches = old.patches or [ ] ++ [ ./btree.patch ];
-  });
-  modulePatches.grpc = [ ./grpc.patch ];
+# A module the recording cannot see through: fetched, used by nothing,
+# and only registering a toolchain.
+extraUnusedModules = [ "rules_kotlin" ];
+
+# The opposite: never fetched, and still needed in the graph.
+usedModules = [ "googleapis-cc" ];
+
+# Module extensions that download SDKs, by the name MODULE.bazel binds
+# them to, and register_toolchains calls by their label.
+dropExtensions = [ "llvm" "go_sdk" ];
+dropToolchains = [ "@llvm_toolchain//:all" ];
+```
+
+## Toolchains from nixpkgs
+
+Repositories that module extensions create are replaced by canonical name.
+`bazelToolchainRepos` has replacements for common ones:
+
+```nix
+repositoryOverrides =
+  bazelToolchainRepos.jdkOverrides jdk25_headless
+  // bazelToolchainRepos.pythonOverrides python312
+  // bazelToolchainRepos.rustOverrides rustPackages
+  // {
+    "envoy_toolshed++sysroot_extension+sysroot_linux_amd64" = bazelToolchainRepos.sysroot;
+  };
+```
+
+Fetched scripts start with `#!/usr/bin/env bash` or `#!/usr/bin/env
+python3`. The build rewrites these lines to the tools of stdenv and to:
+
+```nix
+toolPackages = [ python312 ];
+```
+
+What the rewriting does not reach is fixed by hand, in the directory of
+fetched repositories:
+
+```nix
+# A rule that runs "bash" by name, with no PATH to find it on.
+# $bazelShell is a bash that knows the tools.
+fixFetched = ''
+  sed -i "s|\"//conditions:default\": \"bash\"|\"//conditions:default\": \"$bazelShell\"|" \
+    cel-cpp+/bazel/antlr.bzl
+'';
+```
+
+### Python packages
+
+`pipHub` stands in for the repository that `pip.parse` of rules_python
+creates, with Python packages of nixpkgs:
+
+```nix
+let
+  pipHub = bazelToolchainRepos.pipHub {
+    python = python312;
+    packages = { inherit (python312.pkgs) numpy setuptools wheel; };
+    # C headers, offered as //numpy:numpy_headers.
+    headers.numpy = "numpy/_core/include";
+    # Only needed when the result runs, so offered empty.
+    absent = [ "scipy" ];
+  };
+in
+buildBazelPackage {
+  dropExtensions = [ "pip" ];
+  # The canonical name of the hub that MODULE.bazel calls "pypi".
+  repositoryOverrides."rules_python++pip+pypi" = pipHub;
+  # ...
 }
 ```
 
-## Toolchains and Python packages
+Projects that build the Python modules of protobuf or gRPC get the ones of
+nixpkgs with `bazelModules.override { bazelPythonPackages = python312.pkgs; }`.
 
-`bazelToolchainRepos` has replacements for repositories that rule sets
-download, for use in `repositoryOverrides`: the JDK, the Python interpreter
-and the Rust toolchain of nixpkgs, a sysroot, and `pipHub`, which stands in
-for the repository that `pip.parse` of rules_python creates and holds
-Python packages of nixpkgs.
-
-Projects that build Python modules of protobuf or gRPC pass
-`bazelPythonPackages` to `bazelModules.override`. The system modules then
-offer the Python packages of nixpkgs under the labels Bazel would build.
-
-[examples/jaxlib](examples/jaxlib/package.nix) and
-[examples/envoy](examples/envoy/package.nix) show all of this together.
+[examples/envoy](examples/envoy/package.nix) and
+[examples/jaxlib](examples/jaxlib/package.nix) use all of the above.
 
 ## Recording
 
     nix run .#bant.record -- examples/bant
 
-The recording unpacks and patches the source like the build does, runs the
-analysis phase of Bazel with network access, and writes two files to the
-given directory. Both are generated. Your own choices live in the package.
+This unpacks and patches the source like the build does, runs the analysis
+phase of Bazel with network access, and writes `MODULE.bazel.lock` and
+`bazel-nix.lock.json` to the directory. Both are generated:
 
-- `MODULE.bazel.lock`
-- `bazel-nix.lock.json`:
-  - `downloads`: URL and hash of every download. Each one becomes a
-    `fetchurl`, so an update only fetches the files that changed.
-  - `unusedModules`: modules that are never fetched, or fetched and outside
-    the targets. Modules that the analysis fails without are kept.
-  - `moduleVersions`: the version every module resolved to. The build pins
-    them, so Bazel reads the registry files of one version only.
+```json
+{
+  "unusedModules": ["googletest", "rules_pkg", "stardoc"],
+  "moduleVersions": {
+    "bazel_skylib": "1.9.2"
+  },
+  "downloads": [
+    {
+      "url": "https://bcr.bazel.build/bazel_registry.json",
+      "sha256": "8a28e4aff06ee60aed2a8c281907fb8bcbf3b753c91fb5a5c57da3215d5b3497"
+    }
+  ]
+}
+```
+
+- Every entry of `downloads` becomes a `fetchurl`, so an update only
+  fetches the files that changed.
+- `unusedModules` are left empty in the build.
+- `moduleVersions` are pinned in the build, so Bazel reads the registry
+  files of one version only.
 
 A recording starts from the unused modules of the previous one. When one of
-them comes into use, pass `--fresh`:
+them comes into use, find them anew:
 
     nix run .#bant.record -- --fresh examples/bant
+
+Some projects have files that depend on the toolchain, like the lock file
+of crate_universe with another Rust version. The recording rewrites them
+and keeps them beside the lock:
+
+```nix
+recordedFiles = [ "Cargo.Bazel.envoy.lock" ];
+recordEnv.CARGO_BAZEL_REPIN = "true";
+```
 
 ## Compared to `buildBazelPackage` in nixpkgs
 
