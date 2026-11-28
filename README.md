@@ -254,14 +254,15 @@ Measured on the examples:
 | | build actions | downloads | `MODULE.bazel.lock` |
 |---|---|---|---|
 | bant, everything from the Bazel registry | 192 | 200 files, 40 MB | |
-| bant, 3 system modules | 50 | 32 files | 25 KB |
-| perf_to_profile, 5 system modules | 45 | 35 files | 26 KB |
+| bant, 3 system modules | 145 | 32 files | 25 KB |
+| perf_to_profile, 5 system modules | 146 | 35 files | 26 KB |
 | Envoy, everything from the Bazel registry | 10,086 | 1,272 files, 1.6 GB | 191 KB |
 | Envoy, 16 system modules, toolchains from nixpkgs | 8,159 | 494 files | 47 KB |
 | jaxlib, everything from the Bazel registry | 20,122 | 710 files | 1.5 MB |
 | jaxlib wheel, 10 system modules, LLVM built from source | 20,023 | 75 files | 187 KB |
 
-The jaxlib rows are different targets: the first builds the library only,
+Actions include the links Bazel makes for each installed library, about
+100 for abseil. The jaxlib rows are different targets: the first builds the library only,
 the second the whole wheel.
 
 ## Limitations
