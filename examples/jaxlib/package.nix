@@ -86,18 +86,20 @@ in
     "--repo_env=HERMETIC_PYTHON_VERSION=${python312.pythonVersion}"
   ];
 
-  systemModules = lib.attrVals [
-    "abseil-cpp"
-    "boringssl"
-    "curl"
-    "grpc"
-    "highway"
-    "jsoncpp"
-    "protobuf"
-    "re2"
-    "snappy"
-    "zlib"
-  ] modules;
+  systemModules = {
+    inherit (modules)
+      abseil-cpp
+      boringssl
+      curl
+      grpc
+      highway
+      jsoncpp
+      protobuf
+      re2
+      snappy
+      zlib
+      ;
+  };
 
   # Rule sets that only register toolchains here.
   extraUnusedModules = [

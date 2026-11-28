@@ -21,7 +21,9 @@ buildBazelPackage (finalAttrs: {
   bazelTargets = [ "//bant:bant" ];
   bazelFlags = [ "--compilation_mode=opt" ];
 
-  systemModules = with bazelModules; [ abseil-cpp re2 protobuf ];
+  systemModules = {
+    inherit (bazelModules) abseil-cpp re2 protobuf;
+  };
 
   installPhase = "install -Dm755 bazel-bin/bant/bant $out/bin/bant";
 })
@@ -44,18 +46,19 @@ the nixpkgs package, and a binary target is the installed program. Labels,
 `.bzl` files and `.proto` files stay where projects expect them.
 
 ```nix
-systemModules = [
+# Name of the Bazel module -> what stands in for it.
+systemModules = {
   # Ready-made, from nix/modules. gRPC brings abseil-cpp and protobuf along.
-  bazelModules.grpc
+  inherit (bazelModules) grpc re2;
 
   # Your own, for a library that nix/modules lacks.
-  (mkBazelModule {
+  libuv = mkBazelModule {
     package = libuv;
     # The source of libuv has no Bazel files, so the labels are listed.
     targets = [ "//:libuv" ];
     libraries = [ "uv" ];
-  })
-];
+  };
+};
 ```
 
 [nix/modules](nix/modules) has more examples, and
@@ -90,8 +93,8 @@ symbols through the dependencies of another one of them.
 ### Patched dependencies
 
 ```nix
-systemModules = lib.attrVals [ "abseil-cpp" "protobuf" "grpc" ] (
-  bazelModules.override {
+let
+  modules = bazelModules.override {
     # A patch to the code goes on the package. protobuf, re2 and gRPC
     # are rebuilt against this abseil.
     abseil-cpp = abseil-cpp.overrideAttrs (old: {
@@ -99,8 +102,14 @@ systemModules = lib.attrVals [ "abseil-cpp" "protobuf" "grpc" ] (
     });
     # A patch to the Bazel files goes on the system module.
     modulePatches.grpc = [ "${src}/third_party/grpc/grpc.patch" ];
-  }
-);
+  };
+in
+buildBazelPackage {
+  systemModules = {
+    inherit (modules) abseil-cpp protobuf grpc;
+  };
+  # ...
+}
 ```
 
 ## Fewer downloads

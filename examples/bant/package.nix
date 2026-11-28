@@ -19,12 +19,14 @@ buildBazelPackage (finalAttrs: {
   bazelTargets = [ "//bant:bant" ];
   bazelFlags = [ "--compilation_mode=opt" ];
 
-  systemModules = with bazelModules; [
-    abseil-cpp
-    re2
-    # bant has no .proto files. Bazel loads its proto rules from here.
-    protobuf
-  ];
+  systemModules = {
+    inherit (bazelModules)
+      abseil-cpp
+      re2
+      # bant has no .proto files. Bazel loads its proto rules from here.
+      protobuf
+      ;
+  };
   extraUnusedModules = [ "rules_kotlin" ];
 
   installPhase = ''

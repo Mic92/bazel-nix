@@ -32,13 +32,15 @@ buildBazelPackage {
     "--//bazel:use_local_flex_bison"
   ];
 
-  systemModules = with bazelModules; [
-    abseil-cpp
-    nlohmann_json
-    protobuf
-    re2
-    zlib
-  ];
+  systemModules = {
+    inherit (bazelModules)
+      abseil-cpp
+      nlohmann_json
+      protobuf
+      re2
+      zlib
+      ;
+  };
   extraUnusedModules = [ "rules_kotlin" ];
 
   installPhase = ''

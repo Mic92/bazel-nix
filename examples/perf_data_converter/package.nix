@@ -29,13 +29,15 @@ buildBazelPackage {
     "--host_cxxopt=-std=c++20"
   ];
 
-  systemModules = with bazelModules; [
-    abseil-cpp
-    boringssl
-    gflags
-    protobuf
-    zlib
-  ];
+  systemModules = {
+    inherit (bazelModules)
+      abseil-cpp
+      boringssl
+      gflags
+      protobuf
+      zlib
+      ;
+  };
   extraUnusedModules = [ "rules_kotlin" ];
 
   installPhase = ''

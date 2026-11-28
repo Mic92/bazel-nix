@@ -6,8 +6,8 @@
 #   bazelFlags     further options of `bazel build`
 #   bazelLock      directory holding bazel-nix.lock.json and MODULE.bazel.lock.
 #                  `nix run .#<package>.record -- <directory>` writes both.
-#   systemModules  stand-ins from bazelModules or mkBazelModule. Bazel
-#                  uses them in place of the modules of the same name.
+#   systemModules  name of a Bazel module -> stand-in from bazelModules or
+#                  mkBazelModule, which Bazel uses in its place.
 #   repositoryOverrides
 #                  canonical repository name -> directory, for the
 #                  repositories that module extensions make, such as
@@ -91,7 +91,7 @@ lib.extendMkDerivation {
       bazelLock,
       bazelTargets,
       bazelFlags ? [ ],
-      systemModules ? [ ],
+      systemModules ? { },
       linkAsNeeded ? true,
       repositoryOverrides ? { },
       unusedRepositories ? [ ],
@@ -123,17 +123,15 @@ lib.extendMkDerivation {
       cache = bazelRepositoryCache recorded.downloads;
 
       # Stand-ins bring the stand-ins their headers need. One that the
-      # project lists stands for its module everywhere, also where
+      # project names stands for its module everywhere, also where
       # another stand-in asks for the ready-made one.
       modules =
-        let
-          names = map (module: module.moduleName) systemModules;
-        in
-        assert lib.assertMsg (lib.allUnique names)
-          "systemModules has two stand-ins for one module: ${toString names}";
+        assert lib.assertMsg (lib.all (name: systemModules.${name}.moduleName == name) (
+          lib.attrNames systemModules
+        )) "systemModules: every name has to be the one of the Bazel module its stand-in replaces";
         map (item: item.module) (
           builtins.genericClosure {
-            startSet = map toItem systemModules;
+            startSet = map toItem (lib.attrValues systemModules);
             operator = item: map toItem item.module.moduleDeps;
           }
         );
@@ -200,7 +198,7 @@ lib.extendMkDerivation {
         # Stand-ins offer every library of their package. The toolchain
         # that Bazel configures turns --as-needed off, and puts these
         # options behind that.
-        ++ lib.optional (systemModules != [ ] && linkAsNeeded) "--repo_env=BAZEL_LINKOPTS=-Wl,--as-needed"
+        ++ lib.optional (systemModules != { } && linkAsNeeded) "--repo_env=BAZEL_LINKOPTS=-Wl,--as-needed"
         ++ finalAttrs.bazelFlags
         ++ finalAttrs.bazelTargets
       );

@@ -43,25 +43,27 @@ buildBazelPackage {
 
   bazelLock = ./.;
 
-  systemModules = lib.attrVals [
-    "abseil-cpp"
-    "boringssl"
-    "brotli"
-    "c-ares"
-    "fmt"
-    "libmaxminddb"
-    "lz4"
-    "msgpack-c"
-    "nlohmann_json"
-    "protobuf"
-    "protoc-gen-validate"
-    "re2"
-    "rules_go"
-    "spdlog"
-    "xxhash"
-    "yaml-cpp"
-    "zlib"
-  ] bazelModules;
+  systemModules = {
+    inherit (bazelModules)
+      abseil-cpp
+      boringssl
+      brotli
+      c-ares
+      fmt
+      libmaxminddb
+      lz4
+      msgpack-c
+      nlohmann_json
+      protobuf
+      protoc-gen-validate
+      re2
+      rules_go
+      spdlog
+      xxhash
+      yaml-cpp
+      zlib
+      ;
+  };
 
   repositoryOverrides =
     bazelToolchainRepos.jdkOverrides jdk25_headless

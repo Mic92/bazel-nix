@@ -25,10 +25,9 @@ buildBazelPackage (finalAttrs: {
     "--host_cxxopt=-std=c++20"
   ];
 
-  systemModules = [
-    bazelModules.abseil-cpp
-    bazelModules.protobuf
-  ];
+  systemModules = {
+    inherit (bazelModules) abseil-cpp protobuf;
+  };
 
   installPhase = ''
     runHook preInstall
