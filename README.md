@@ -5,13 +5,8 @@ toolchains come from nixpkgs wherever a compatible version is packaged.
 Everything else Bazel wants to download is listed in a lock file and
 fetched one file at a time.
 
-Bazel projects usually bring their own copy of every dependency. A
-distribution then cannot fix a security issue in one library for all
-packages that use it, and packaging such a project in nixpkgs so far means
-one large fixed-output derivation holding all downloads.
-
 **Status: work in progress.** The packages in [examples/](examples) serve
-as tests, for example `nix build .#bant`. Only x86_64-linux is tested.
+as tests, for example `nix build .#bant`.
 
 ## Usage
 
@@ -37,8 +32,7 @@ Then record what Bazel downloads, and build:
     nix run .#bant.record -- examples/bant
     nix build .#bant
 
-`buildBazelPackage` takes the arguments of `stdenv.mkDerivation`, with
-`finalAttrs` and `overrideAttrs` working as usual. Its own arguments:
+`buildBazelPackage` extends `stdenv.mkDerivation` with these arguments:
 
 | argument | meaning |
 |---|---|
@@ -69,22 +63,11 @@ the nixpkgs package, and a binary target is the installed program. Labels,
 [nix/modules](nix/modules). System modules that others depend on are added
 automatically.
 
-`mkBazelModule` makes a new one from a `package`:
-
-| argument | meaning |
-|---|---|
-| `name` | Name of the Bazel module, when it differs from the package name. |
-| `libraries` | Installed libraries to link, as names or patterns like `absl_*`. |
-| `binaries` | Target name to installed program. |
-| `targets` | Labels of the libraries, for a source without usable Bazel files. |
-| `files` | Label to file, for single files that projects take from such a source, like a licence. |
-| `deps` | System modules whose headers the installed headers include. |
-| `ruleSets` | Other modules that the Bazel files of the module load from. |
-| `toolchains` | Labels of toolchains the module registers and that work with installed programs. |
-| `defines` | Macros that users of the installed headers have to define. |
-| `sourceHeaders` | Path in the source to installed header or directory, for projects that include headers by their place in the source. |
-| `prepare` | Shell commands to run on the source first. |
-| `patches` | Patches to the Bazel files of the module. |
+`mkBazelModule` makes a new one from a `package`. The usual arguments are
+`libraries` (installed libraries to link, as names or patterns like
+`absl_*`), `binaries` (target name to installed program) and `deps` (system
+modules whose headers the installed ones include). The rest is described
+in [nix/mk-bazel-module.nix](nix/mk-bazel-module.nix).
 
 Things to know when using them:
 
@@ -119,16 +102,10 @@ bazelModules.override {
 ## Toolchains and Python packages
 
 `bazelToolchainRepos` has replacements for repositories that rule sets
-download, for use in `repositoryOverrides`:
-
-- `jdkOverrides`, `pythonOverrides`, `rustOverrides`: the JDK, the Python
-  interpreter and the Rust toolchain of nixpkgs.
-- `sysroot`: a directory laid out like a Debian sysroot, with the C library
-  of nixpkgs.
-- `prebuilt`: an archive of prebuilt programs, patched to run on NixOS.
-- `pipHub`: the repository that `pip.parse` of rules_python creates, filled
-  with Python packages of nixpkgs. `headers` names packages with C headers,
-  and `absent` names packages that are only needed when the result runs.
+download, for use in `repositoryOverrides`: the JDK, the Python interpreter
+and the Rust toolchain of nixpkgs, a sysroot, and `pipHub`, which stands in
+for the repository that `pip.parse` of rules_python creates and holds
+Python packages of nixpkgs.
 
 Projects that build Python modules of protobuf or gRPC pass
 `bazelPythonPackages` to `bazelModules.override`. The system modules then
@@ -145,7 +122,7 @@ The recording unpacks and patches the source like the build does, runs the
 analysis phase of Bazel with network access, and writes two files to the
 given directory. Both are generated. Your own choices live in the package.
 
-- `MODULE.bazel.lock`: the lock file of Bazel.
+- `MODULE.bazel.lock`
 - `bazel-nix.lock.json`:
   - `downloads`: URL and hash of every download. Each one becomes a
     `fetchurl`, so an update only fetches the files that changed.
@@ -159,9 +136,6 @@ them comes into use, pass `--fresh`:
 
     nix run .#bant.record -- --fresh examples/bant
 
-The result depends on the state of the Bazel registry at the time of
-recording, and is valid for the platform it was recorded on.
-
 ## Compared to `buildBazelPackage` in nixpkgs
 
 | | nixpkgs | bazel-nix |
@@ -170,7 +144,6 @@ recording, and is valid for the platform it was recorded on.
 | hash | maintained by hand, changes with Bazel and nixpkgs updates | listed in the lock |
 | update | fetch everything again | record again, fetch what changed |
 | libraries | built from the sources Bazel downloads | nixpkgs packages through `systemModules` |
-| attributes | `fetchAttrs` and `buildAttrs` | those of `mkDerivation` |
 
 Measured on the examples:
 
