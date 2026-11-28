@@ -30,5 +30,8 @@ python3Packages.buildPythonApplication {
 
   pythonImportsCheck = [ "bazel_nix" ];
 
-  meta.mainProgram = "bazel-nix";
+  meta = {
+    license = lib.licenses.mit;
+    mainProgram = "bazel-nix";
+  };
 }
