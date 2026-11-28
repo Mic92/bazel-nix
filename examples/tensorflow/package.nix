@@ -12,6 +12,10 @@
   runCommand,
   patchutils,
   fetchFromGitHub,
+  # Other targets of this source need a recording of their own, and may
+  # run other programs.
+  bazelLock ? ./.,
+  toolPackages ? [ ],
 }:
 let
   # The first revisions that build with bzlmod are after 2.21.
@@ -43,7 +47,7 @@ let
     abseil-cpp = abseil;
     protobuf = protobuf';
     bazelPythonPackages = python.pkgs;
-    # Changes to their Bazel files go on the stand-ins.
+    # Changes to their Bazel files go on the system modules.
     modulePatches = {
       protobuf = [ "${src}/third_party/protobuf/protobuf_arena.patch" ];
       # The rest of it changes how gRPC itself is built.
@@ -105,14 +109,14 @@ in
   # These are the changes pybind11_protobuf made for it since.
   modulePatches.pybind11_protobuf = [ ./pybind11_protobuf.patch ];
 
-  bazelLock = ./.;
+  inherit bazelLock toolPackages;
   bazelTargets = [ "//tensorflow/tools/pip_package:wheel" ];
   bazelFlags = [
     # The compiler of the build environment in place of a downloaded
     # Clang with its sysroot.
     "--config=clang_local"
     # TensorFlow runs actions outside of a sandbox, where the compiler
-    # finds the sources that stand-ins are made of before the installed
+    # finds the sources that system modules are made of before the installed
     # headers.
     "--spawn_strategy=sandboxed"
     # The libraries of nixpkgs are built by GCC. Clang since 18 mangles

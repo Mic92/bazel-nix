@@ -1,0 +1,444 @@
+{
+  "unusedModules": [
+    "abseil-py",
+    "aspect_bazel_lib",
+    "aspect_rules_esbuild",
+    "bazel_worker_api",
+    "bazel_worker_java",
+    "brotli",
+    "buildozer",
+    "crc32c",
+    "flatbuffers",
+    "fuzztest",
+    "gazelle",
+    "gflags",
+    "google_benchmark",
+    "google_cloud_cpp",
+    "googletest",
+    "libpng",
+    "libprotobuf-mutator",
+    "nlohmann_json",
+    "or-tools",
+    "pybind11_abseil",
+    "pybind11_bazel",
+    "pybind11_protobuf",
+    "rules_android_ndk",
+    "rules_closure",
+    "rules_foreign_cc",
+    "rules_go",
+    "rules_jvm_external",
+    "rules_robolectric",
+    "rules_webtesting",
+    "swift_argument_parser",
+    "zstd"
+  ],
+  "moduleVersions": {
+    "apple_support": "2.8.0",
+    "bazel_features": "1.50.0",
+    "bazel_skylib": "1.9.2",
+    "package_metadata": "0.0.7",
+    "platforms": "1.1.0",
+    "rules_android": "0.6.6",
+    "rules_apple": "4.3.3",
+    "rules_cc": "0.2.25",
+    "rules_java": "8.16.1",
+    "rules_license": "1.0.0",
+    "rules_pkg": "1.0.1",
+    "rules_proto": "7.1.0",
+    "rules_python": "2.4.5",
+    "rules_shell": "0.8.0",
+    "rules_swift": "2.9.0",
+    "toml.bzl": "0.4.1"
+  },
+  "downloads": [
+    {
+      "url": "https://bcr.bazel.build/bazel_registry.json",
+      "sha256": "8a28e4aff06ee60aed2a8c281907fb8bcbf3b753c91fb5a5c57da3215d5b3497"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.0/MODULE.bazel",
+      "sha256": "c45f5176057092afba0be6c48a9ea02101666802f8be536947e099e94757f8ed"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.0/patches/module_dot_bazel_version.patch",
+      "sha256": "c59c75581f510e529f119dc4af657c7171ee4d3edad9da5792eac720b3dfdb7e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.0/source.json",
+      "sha256": "b7f6d87669c206adaa7d82cc44733349c63e341b80a0e049496ebd91d78c3472"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.50.0/MODULE.bazel",
+      "sha256": "2083ef9c7a469f520890483ccf8e0189d6e71e2117e7752e15e6554433d5ae3e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.50.0/patches/module_dot_bazel_version.patch",
+      "sha256": "a9339c4684b9691dba04ac4ab4334ae55f4eb7dfd305dbb054d9c850f03f8d1c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.50.0/source.json",
+      "sha256": "e0ee3debde2789ff56e4452e612d126925ba9ab64d4bde79c67f099d2902df9b"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_skylib/1.9.2/MODULE.bazel",
+      "sha256": "8c51259b0f4481475586dbfede7591e57b75702e637f840f6138eec80c34b270"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_skylib/1.9.2/source.json",
+      "sha256": "41cbde7546542dee2f26e3f10bf1c4ac57909943194b7ac48cc5238a01893aa8"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/MODULE.bazel",
+      "sha256": "7adb03933fc8401f495800cf4eafcff0edc6da0ff55c7db223ef69d19f689486"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/source.json",
+      "sha256": "50639625e937b56115012674c797cca7a05a96b4878c87d803c13dc2b31de8a0"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/platforms/1.1.0/MODULE.bazel",
+      "sha256": "1c0c09f5bdcf4b3f924720d2478a3711cb39f4977019ca5988685e5b7e18b3d2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/platforms/1.1.0/source.json",
+      "sha256": "fcf351c47596c939140ab0d333dfdd08ed1ea6ce33c2fe70c12493a301cf1344"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_android/0.6.6/MODULE.bazel",
+      "sha256": "b0fb569752aab65ab1a9db0a8f6cfaf5aa1754965e17e95dcf0e4d88e192a68d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_android/0.6.6/source.json",
+      "sha256": "a9d8dc2d5a102dc03269a94acc886a4cab82cdcb9ccbc77b0f665d6d17a6ae09"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_apple/4.3.3/MODULE.bazel",
+      "sha256": "c5c2c4adeeac5f3f2f9b7f16abfa8be7ffefa596171d0d92bed4cae9ade0a498"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_apple/4.3.3/patches/module_dot_bazel_version.patch",
+      "sha256": "6f9ea5e7ed340629a583dae7fc9b5331e2872e6453ac15813d5b59259567c5b7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_apple/4.3.3/source.json",
+      "sha256": "3cb1d69c8243ffcc42ecbf84ae8b9cccd7b1e2f091b0aee5a3e9c9a45267f312"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/MODULE.bazel",
+      "sha256": "4a3d4f3606d3b3190be495dbc497acca552807d1d5540661ef0d1658472882e3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/patches/module_dot_bazel_version.patch",
+      "sha256": "e0db991df11860808e9691857a12ef8150689257cf541859f55f59b643996ed7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/source.json",
+      "sha256": "8df28a9a97b878fe45f0a4f4adf019869dda51a60ee2f6e15a0c79656a25058d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_java/8.16.1/MODULE.bazel",
+      "sha256": "0f20b1cecaa8e52f60a8f071e59a20b4e3b9a67f6c56c802ea256f6face692d3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_java/8.16.1/source.json",
+      "sha256": "072f8d11264edc499621be2dc9ea01d6395db5aa6f8799c034ae01a3e857f2e4"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/MODULE.bazel",
+      "sha256": "a7fda60eefdf3d8c827262ba499957e4df06f659330bbe6cdbdb975b768bb65c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/source.json",
+      "sha256": "a52c89e54cc311196e478f8382df91c15f7a2bfdf4c6cd0e2675cc2ff0b56efb"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_pkg/1.0.1/MODULE.bazel",
+      "sha256": "5b1df97dbc29623bccdf2b0dcd0f5cb08e2f2c9050aab1092fd39a41e82686ff"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_pkg/1.0.1/source.json",
+      "sha256": "bd82e5d7b9ce2d31e380dd9f50c111d678c3bdaca190cb76b0e1c71b05e1ba8a"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/MODULE.bazel",
+      "sha256": "002d62d9108f75bb807cd56245d45648f38275cb3a99dcd45dfb864c5d74cb96"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/patches/MODULE.bazel.patch",
+      "sha256": "402e618f1fd065367775e8a5d71f6a4f4362e86d7e66215a43ec461ed5d1d071"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/patches/module_dot_bazel_version.patch",
+      "sha256": "185b5f3678d79528449a9de8d07893abc0167f46293712e498654cb7df1071f2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/source.json",
+      "sha256": "39f89066c12c24097854e8f57ab8558929f9c8d474d34b2c00ac04630ad8940e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.4.5/MODULE.bazel",
+      "sha256": "5a070795714c70d9841c2c19897ebd1177d46d74961193425521da006942d321"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.4.5/patches/module_dot_bazel_version.patch",
+      "sha256": "417f91d32f3f3608fc67e4e01f9573fc6a106829d543db7a3aef7f9f3f91df23"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.4.5/source.json",
+      "sha256": "04cc90b07e4f0abba225743fa138e12a3dee6f04a92ec3741112e83fbf100dc1"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/MODULE.bazel",
+      "sha256": "f6a89f1d6a669a26f28fe814503857055d76306b79cfc11d12399af08d0b80ae"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/patches/module_dot_bazel_version.patch",
+      "sha256": "2c4ace6f2dd390bdc5a4da7b36a4b726f82e7f34e675ffb30df9ca48f6bf88db"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/source.json",
+      "sha256": "eb53cc815bc503c6683c5fe12d943f98883f81fc22f51403ec8a95610cba4195"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_swift/2.9.0/MODULE.bazel",
+      "sha256": "7f006254505b26275f871fc10b944973e453955b042248f379d9b9f63117c64e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_swift/2.9.0/patches/module_dot_bazel_version.patch",
+      "sha256": "80fe4f352f4877f0c7a52dfed1a70d0649dcb26f28a8707c27fb9a071bfe3527"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_swift/2.9.0/source.json",
+      "sha256": "90c065e1e085e6d509dc083e001ffc88da1c85ca93f986d9167f401a57fd125c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/MODULE.bazel",
+      "sha256": "6bc0b938f03ade8d58c2fca0ad5c3fa12b4764e1e1927ad50b0c860286db2167"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/patches/module_dot_bazel_version.patch",
+      "sha256": "057403303b6d4908bdec8b8002870cec2d4a6f43555e379c1706976147b74b37"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/source.json",
+      "sha256": "86a90afd8b43c9b69ad31f5c03998c3adcf4b08175e621addb93e3a38eec538b"
+    },
+    {
+      "url": "https://github.com/bazel-contrib/bazel_features/releases/download/v1.50.0/bazel_features-v1.50.0.tar.gz",
+      "sha256": "094367e732ece23f334eaf84089a720b861d053beeba6a6a68356d3aee1dc32b",
+      "ids": [
+        "id-7122d2e195730113598dd215a94d713d6c734757a45bbf09200c064c8bdb9bc2"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_python/releases/download/2.4.5/rules_python-2.4.5.tar.gz",
+      "sha256": "05088402fa356af097064dbccd7082a061171ef39fbd748fab946e9775f46a16",
+      "ids": [
+        "id-adcf98ed096bf828b98d003017af9d23a330061cd69fe131cbcc70f79968ecb7"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_shell/releases/download/v0.8.0/rules_shell-v0.8.0.tar.gz",
+      "sha256": "20721f63908879c083f94869e618ea8d4ff5edb91ff9a72a2ebee357fdbc352d",
+      "ids": [
+        "id-bb6b33f9bf603a19b6e7c28b810c6a559eda26b0f19d2f967c0c160e976d62a3"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/supply-chain/releases/download/v0.0.7/supply-chain-v0.0.7.tar.gz",
+      "sha256": "8f27dc7393e3f3bdc793bdc4ba36d67a63c22cc9d38cc65d3204654974ea4563",
+      "ids": [
+        "id-ab39364f9dea5f3d952a297e05c9b59f953668a6a31be656725cb80ea5345e59"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/apple_support/releases/download/2.8.0/apple_support.2.8.0.tar.gz",
+      "sha256": "7830e480103a26c9627ae95933adfb17f1f0522a9482fcc38ea0e52093db9b19",
+      "ids": [
+        "id-cd19cd18d21a92972a0270d835228eee7b5e4e29f5cbc06dac74963903ec2d72"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/bazel-skylib/releases/download/1.9.2/bazel-skylib-1.9.2.tar.gz",
+      "sha256": "37cdfbc6faefea94f7b37760a305c98c08981116c2bc9e821e3b423221fad8c8",
+      "ids": [
+        "id-7af5b443eeee659337872ef553493bbbbe749c5739342d53aa7afca93c6a2348"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/platforms/releases/download/1.1.0/platforms-1.1.0.tar.gz",
+      "sha256": "dbad4a23abcca6171e47b79edc53bd6a41067a3b75f9e8b104656b459ff25046",
+      "ids": [
+        "id-493164b67a27a9b5bf718efaba0575d023411405b0ba19048128ebfd8be18045"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_android/releases/download/v0.6.6/rules_android-v0.6.6.tar.gz",
+      "sha256": "f8f8bca6df61ea6070a0a8abc4054940b19c9fdb4fabb864e40d29d124f517f9",
+      "ids": [
+        "id-14c96be25757bdc98ebcc3bb3065e647ab11c5fccdf786469a29e3acda722d39"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_apple/releases/download/4.3.3/rules_apple.4.3.3.tar.gz",
+      "sha256": "fad623b4d0dbe7883fffc95a3275eaabfd13bd9336fca6788cb40bee96e5f131",
+      "ids": [
+        "id-a7686f4b300d84c4bb1bcd2675de24a3535adaccab323c940ef38ee5f04911da"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_cc/releases/download/0.2.25/rules_cc-0.2.25.tar.gz",
+      "sha256": "bd7124a844d0403b4b353bcea34d6c8b2ba88dc26881c26c9ee668da89b71846",
+      "ids": [
+        "id-2381fc056f5529bf7810ab2086e07350461d35175c0f9c0fa4af9fb45b1e63e7"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_java/releases/download/8.16.1/rules_java-8.16.1.tar.gz",
+      "sha256": "1b30698d89dccd9dc01b1a4ad7e9e5c6e669cdf1918dbb050334e365b40a1b5e",
+      "ids": [
+        "id-acb653bf3d7510d0fbacc7389d8e95603b5da59b36a2cff614322aa085ccc49d"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_license/releases/download/1.0.0/rules_license-1.0.0.tar.gz",
+      "sha256": "26d4021f6898e23b82ef953078389dd49ac2b5618ac564ade4ef87cced147b38",
+      "ids": [
+        "id-6c4d1bc143996634cd77343420dfa2435acc7ec5d5d62f97d8da70d68c5d4aa1"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_pkg/releases/download/1.0.1/rules_pkg-1.0.1.tar.gz",
+      "sha256": "d20c951960ed77cb7b341c2a59488534e494d5ad1d30c4818c736d57772a9fef",
+      "ids": [
+        "id-747c9c7809c62b704a40402019c1655e577a3799346862d09db16fbd49c8500e"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_proto/releases/download/7.1.0/rules_proto-7.1.0.tar.gz",
+      "sha256": "14a225870ab4e91869652cfd69ef2028277fc1dc4910d65d353b62d6e0ae21f4",
+      "ids": [
+        "id-17bf69504830b36d22cea09a8783083b32e3e9a4126bf1a3386e26df9cf7b34f"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_swift/releases/download/2.9.0/rules_swift.2.9.0.tar.gz",
+      "sha256": "f7a67197cd8a79debfe70b8cef4dc19d03039af02cc561e31e0718e98cad83ac",
+      "ids": [
+        "id-762ae06041db356fb74b21cd7a68cbf4c9fe4034110f0d5b7e2872d99cc5c455"
+      ]
+    },
+    {
+      "url": "https://github.com/google-ml-infra/rules_ml_toolchain/archive/9114bb1c3abf4f1a5889ef8fd7ae5a72b1351db3.tar.gz",
+      "sha256": "edea971abaf9f4ccdfba1533030ce76c6fcd0dee75a3234c4a5c5141981243ae",
+      "ids": [
+        "id-70eb90353468f7397890c4f9b9358f45acc6597a282b2882d153d39894b51ea0"
+      ]
+    },
+    {
+      "url": "https://github.com/jvolkman/toml.bzl/releases/download/v0.4.1/toml.bzl-v0.4.1.tar.gz",
+      "sha256": "46fab1d526b6da6ecb24b17b958d1f391c569053557daf2697eace3a593dcee9",
+      "ids": [
+        "id-0914eee7fa704b7b288ef5ae744408350f0f370de77ed884a1e668b8ed825a7c"
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/Maratyszcza/FP16/archive/4dfe081cf6bcd15db339cf2680b9281b8451eeb3.zip",
+      "mirrors": [
+        "https://github.com/Maratyszcza/FP16/archive/4dfe081cf6bcd15db339cf2680b9281b8451eeb3.zip"
+      ],
+      "sha256": "d973501a40c55126b31accc2d9f08d931ec3cc190c0430309a5e341d3c0ce32a"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/Maratyszcza/FXdiv/archive/63058eff77e11aa15bf531df5dd34395ec3017c8.zip",
+      "mirrors": [
+        "https://github.com/Maratyszcza/FXdiv/archive/63058eff77e11aa15bf531df5dd34395ec3017c8.zip"
+      ],
+      "sha256": "3d7b0e9c4c658a84376a1086126be02f9b7f753caa95e009d9ac38d11da444db"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dsharlet/slinky/archive/713283a0e7c9968e15b33df80feba7337cb19de1.zip",
+      "mirrors": [
+        "https://github.com/dsharlet/slinky/archive/713283a0e7c9968e15b33df80feba7337cb19de1.zip"
+      ],
+      "sha256": "066d6f62a2a6d8eeff6ea75c88aa1d3dc63b754342083e139534133416e9a979"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/XNNPACK/archive/7baca675bedab9b8a835deb0a3148f9a3364788c.zip",
+      "mirrors": [
+        "https://github.com/google/XNNPACK/archive/7baca675bedab9b8a835deb0a3148f9a3364788c.zip"
+      ],
+      "sha256": "62bdcc276bc2233c34771e29d8dbf5811efc09520067d0b5a364b88bd7269233"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz",
+      "mirrors": [
+        "https://github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz"
+      ],
+      "sha256": "18392cf0736e1d62ecbb8d695c31496b6507859e8c75541d7ad0ba092dc52115"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/flatbuffers/archive/v25.9.23.tar.gz",
+      "mirrors": [
+        "https://github.com/google/flatbuffers/archive/v25.9.23.tar.gz"
+      ],
+      "sha256": "9102253214dea6ae10c2ac966ea1ed2155d22202390b532d1dea64935c518ada"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/gemmlowp/archive/16e8662c34917be0065110bfcd9cc27d30f52fdf.zip",
+      "mirrors": [
+        "https://github.com/google/gemmlowp/archive/16e8662c34917be0065110bfcd9cc27d30f52fdf.zip"
+      ],
+      "sha256": "7dc418717c8456473fac4ff2288b71057e3dcb72894524c734a4362cdb51fa8b"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/pthreadpool/archive/15a6644ba1c45f1acc16ac1e883efc3e56c6bed2.zip",
+      "mirrors": [
+        "https://github.com/google/pthreadpool/archive/15a6644ba1c45f1acc16ac1e883efc3e56c6bed2.zip"
+      ],
+      "sha256": "9b9fb1179b71021c0c048504eab636424c58e9c8374404754ece6d7cd90f26d4"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/ruy/archive/2af88863614a8298689cc52b1a47b3fcad7be835.zip",
+      "mirrors": [
+        "https://github.com/google/ruy/archive/2af88863614a8298689cc52b1a47b3fcad7be835.zip"
+      ],
+      "sha256": "64a001a81c05743736ed8695edd521c6093519ef2edb6635ffa142e827cfb86b"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/intel/ARM_NEON_2_x86_SSE/archive/a15b489e1222b2087007546b4912e21293ea86ff.tar.gz",
+      "mirrors": [
+        "https://github.com/intel/ARM_NEON_2_x86_SSE/archive/a15b489e1222b2087007546b4912e21293ea86ff.tar.gz"
+      ],
+      "sha256": "019fbc7ec25860070a1d90e12686fc160cfb33e22aa063c80f52b363f1361e9d"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/llvm/llvm-project/archive/663f3fbeea7297f24f48d99f67855a00210fb1cc.tar.gz",
+      "mirrors": [
+        "https://github.com/llvm/llvm-project/archive/663f3fbeea7297f24f48d99f67855a00210fb1cc.tar.gz"
+      ],
+      "sha256": "48de69546046744b4bcdad35719154d3b81d2f949f8e84259d00a1ed93b2ec48"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/petewarden/OouraFFT/archive/v1.0.tar.gz",
+      "mirrors": [
+        "https://github.com/petewarden/OouraFFT/archive/v1.0.tar.gz"
+      ],
+      "sha256": "5f4dabc2ae21e1f537425d58a49cdca1c49ea11db0d6271e2a4b27e9697548eb"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/pytorch/cpuinfo/archive/731932997e55e84900e6f95aefb6edd167b0edcc.zip",
+      "mirrors": [
+        "https://github.com/pytorch/cpuinfo/archive/731932997e55e84900e6f95aefb6edd167b0edcc.zip"
+      ],
+      "sha256": "1cffb88e4b6cbb59eb67253cc0b1365e8d907afabd90b012299df780961d3b11"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/48f0b66cb2c41a392f88be7485205f71b97b1a16/eigen-48f0b66cb2c41a392f88be7485205f71b97b1a16.tar.gz",
+      "mirrors": [
+        "https://gitlab.com/libeigen/eigen/-/archive/48f0b66cb2c41a392f88be7485205f71b97b1a16/eigen-48f0b66cb2c41a392f88be7485205f71b97b1a16.tar.gz"
+      ],
+      "sha256": "08d6c23c6c935cf4828500df08b2c09316f9a3848a5592f37ba8cf3a96c74641"
+    }
+  ]
+}

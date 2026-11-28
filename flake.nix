@@ -26,6 +26,7 @@
           "envoy"
           "jaxlib"
           "tensorflow"
+          "tensorflow-lite"
           "perf_data_converter"
           "protoc-gen-js"
           "verible"
