@@ -62,11 +62,26 @@ the nixpkgs package, and a binary target is the installed program. Labels,
 `bazelModules` has ready-made ones in [nix/modules](nix/modules), and adds
 the system modules that others depend on automatically.
 
-`mkBazelModule` makes a new one from a `package`. The usual arguments are
-`libraries` (installed libraries to link, as names or patterns like
-`absl_*`), `binaries` (target name to installed program) and `deps` (system
-modules whose headers the installed ones include). The rest is described
-in [nix/mk-bazel-module.nix](nix/mk-bazel-module.nix).
+`mkBazelModule` makes one from any package, for `systemModules` beside the
+ready-made ones:
+
+```nix
+systemModules = [
+  bazelModules.abseil-cpp
+  (mkBazelModule {
+    package = libuv;
+    targets = [ "//:libuv" ];
+    libraries = [ "uv" ];
+  })
+];
+```
+
+The usual arguments are `libraries` (installed libraries to link, as names
+or patterns like `absl_*`), `binaries` (target name to installed program),
+`targets` (labels of the libraries, for a source without usable Bazel
+files) and `deps` (system modules whose headers the installed ones
+include). The rest is described in
+[nix/mk-bazel-module.nix](nix/mk-bazel-module.nix).
 
 Things to know when using them:
 
