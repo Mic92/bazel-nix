@@ -5,8 +5,8 @@ toolchains come from nixpkgs wherever a compatible version is packaged.
 Everything else Bazel wants to download is listed in a lock file and
 fetched one file at a time.
 
-**Status: work in progress.** The packages in [examples/](examples) serve
-as tests, for example `nix build .#bant`.
+This is work in progress. The packages in [examples/](examples) are the
+tests, for example `nix build .#bant`.
 
 ## Usage
 
@@ -29,24 +29,23 @@ buildBazelPackage (finalAttrs: {
 })
 ```
 
-Then record what Bazel downloads, and build:
+Record what Bazel downloads into the `bazelLock` directory, then build:
 
     nix run .#bant.record -- examples/bant
     nix build .#bant
 
-`buildBazelPackage` extends `stdenv.mkDerivation`. `bazelLock` is the
-directory with the two files of the recording, and `bazel` selects another
-Bazel than the default Bazel 8.
+`buildBazelPackage` extends `stdenv.mkDerivation`. It uses Bazel 8 unless
+`bazel` is set.
 
 ## System modules
 
-A system module is the source of a Bazel module with its C++ rules
-replaced. A library target offers the installed headers and libraries of
-the nixpkgs package, and a binary target is the installed program. Labels,
-`.bzl` files and `.proto` files stay where projects expect them.
+A system module is a Bazel module's source with its C++ rules replaced.
+Its library targets provide the headers and libraries that the nixpkgs
+package installs, and its binary targets are the installed programs.
+Labels, `.bzl` files and `.proto` files stay where projects expect them.
 
 ```nix
-# Name of the Bazel module -> what stands in for it.
+# Name of the Bazel module -> system module that replaces it.
 systemModules = {
   # Ready-made, from nix/modules. gRPC brings abseil-cpp and protobuf along.
   inherit (bazelModules) grpc re2;
@@ -76,7 +75,7 @@ bazelFlags = [
   "--cxxopt=-std=c++20"
   "--host_cxxopt=-std=c++20"
   # For projects built with Clang. The libraries of nixpkgs are built
-  # with GCC, and Clang since 18 mangles constrained templates another way.
+  # with GCC, and Clang 18 changed how constrained templates are mangled.
   "--cxxopt=-fclang-abi-compat=17"
   "--host_cxxopt=-fclang-abi-compat=17"
 ];
@@ -86,9 +85,10 @@ Bazel 8 loads its proto rules from the protobuf module in every build, so
 `protobuf` belongs in `systemModules` even for projects without `.proto`
 files.
 
-Results link only the libraries of system modules they take symbols from.
-`linkAsNeeded = false` turns that off, for projects whose libraries find
-symbols through the dependencies of another one of them.
+Binaries and shared libraries are linked with `--as-needed`, so they only
+depend on the nixpkgs libraries they use. Set `linkAsNeeded = false` for
+projects with a library that relies on symbols another library links in.
+TensorFlow is one.
 
 ### Patched dependencies
 
@@ -120,22 +120,25 @@ finds the modules that are never used and leaves them empty. The rest is
 up to the package:
 
 ```nix
-# A module the recording cannot see through: fetched, used by nothing,
-# and only registering a toolchain.
+# The recording misses modules that are fetched and only register a
+# toolchain.
 extraUnusedModules = [ "rules_kotlin" ];
 
-# The opposite: never fetched, and still needed in the graph.
+# It also empties modules that are never fetched. This keeps one that
+# the dependency graph needs anyway.
 usedModules = [ "googleapis-cc" ];
 
-# Module extensions that download SDKs, by the name MODULE.bazel binds
-# them to, and register_toolchains calls by their label.
+# Extensions that download SDKs, named like the variable that
+# use_extension is assigned to in MODULE.bazel.
 dropExtensions = [ "llvm" "go_sdk" ];
+# register_toolchains calls for downloaded compilers.
 dropToolchains = [ "@llvm_toolchain//:all" ];
 ```
 
 ## Toolchains from nixpkgs
 
-Repositories that module extensions create are replaced by canonical name.
+Repositories that module extensions create are replaced by their canonical
+name, which `bazel mod dump_repo_mapping ""` prints.
 `bazelToolchainRepos` has replacements for common ones:
 
 ```nix
@@ -149,18 +152,19 @@ repositoryOverrides =
 ```
 
 Fetched scripts start with `#!/usr/bin/env bash` or `#!/usr/bin/env
-python3`. The build rewrites these lines to the tools of stdenv and to:
+python3`, which the Nix sandbox lacks. The build rewrites these lines to
+stdenv's tools and to the packages in:
 
 ```nix
 toolPackages = [ python312 ];
 ```
 
-What the rewriting does not reach is fixed by hand, in the directory of
-fetched repositories:
+`fixFetched` runs in the directory of fetched repositories and patches
+what the rewriting misses:
 
 ```nix
-# A rule that runs "bash" by name, with no PATH to find it on.
-# $bazelShell is a bash that knows the tools.
+# This rule runs "bash" by name with an empty PATH. $bazelShell is a
+# bash with the tools on its PATH.
 fixFetched = ''
   sed -i "s|\"//conditions:default\": \"bash\"|\"//conditions:default\": \"$bazelShell\"|" \
     cel-cpp+/bazel/antlr.bzl
@@ -169,8 +173,8 @@ fixFetched = ''
 
 ### Python packages
 
-`pipHub` stands in for the repository that `pip.parse` of rules_python
-creates, with Python packages of nixpkgs:
+`pipHub` replaces the repository that rules_python's `pip.parse` creates
+with Python packages from nixpkgs:
 
 ```nix
 let
@@ -191,18 +195,18 @@ buildBazelPackage {
 }
 ```
 
-Projects that build the Python modules of protobuf or gRPC get the ones of
+Projects that build protobuf's or gRPC's Python modules get them from
 nixpkgs with `bazelModules.override { bazelPythonPackages = python312.pkgs; }`.
 
 [examples/envoy](examples/envoy/package.nix) and
-[examples/jaxlib](examples/jaxlib/package.nix) use all of the above.
+[examples/jaxlib](examples/jaxlib/package.nix) are complete packages.
 
 ## Recording
 
     nix run .#bant.record -- examples/bant
 
-This unpacks and patches the source like the build does, runs the analysis
-phase of Bazel with network access, and writes `MODULE.bazel.lock` and
+This unpacks and patches the source like the build does, runs Bazel's
+analysis phase with network access, and writes `MODULE.bazel.lock` and
 `bazel-nix.lock.json` to the directory. Both are generated:
 
 ```json
@@ -223,17 +227,17 @@ phase of Bazel with network access, and writes `MODULE.bazel.lock` and
 - Every entry of `downloads` becomes a `fetchurl`, so an update only
   fetches the files that changed.
 - `unusedModules` are left empty in the build.
-- `moduleVersions` are pinned in the build, so Bazel reads the registry
-  files of one version only.
+- `moduleVersions` are pinned in the build, so Bazel reads one version's
+  registry files per module.
 
-A recording starts from the unused modules of the previous one. When one of
-them comes into use, find them anew:
+A recording starts from the previous `unusedModules`. After an update that
+needs one of them, start from scratch:
 
     nix run .#bant.record -- --fresh examples/bant
 
-Some projects have files that depend on the toolchain, like the lock file
-of crate_universe with another Rust version. The recording rewrites them
-and keeps them beside the lock:
+Some source files depend on the toolchain. crate_universe's lock file, for
+example, changes with the Rust version. The recording regenerates such
+files and keeps them beside the lock:
 
 ```nix
 recordedFiles = [ "Cargo.Bazel.envoy.lock" ];
@@ -261,15 +265,18 @@ Measured on the examples:
 | jaxlib, everything from the Bazel registry | 20,122 | 710 files | 1.5 MB |
 | jaxlib wheel, 10 system modules, LLVM built from source | 20,023 | 75 files | 187 KB |
 
-Actions include the links Bazel makes for each installed library, about
-100 for abseil. The jaxlib rows are different targets: the first builds the library only,
-the second the whole wheel.
+Bazel counts one action for every installed library file it symlinks, so
+the rows with system modules look worse than they are. Of bant's 145
+actions, 46 run a command. The two jaxlib rows build different
+targets, the library and the whole wheel, and only their downloads
+compare.
 
 ## Limitations
 
-- System modules whose libraries are created by macros calling
-  `native.cc_library`. Those calls are left as they are.
-- Go is unsupported. `bazelModules.rules_go` provides the Go rules as
-  no-ops, for dependencies that describe Go libraries beside their C++ ones.
-- Recordings are per platform. Only x86_64-linux is tested, and the
-  rewriting of interpreter lines is untested on macOS.
+- A system module still builds libraries from source when a macro creates
+  them through `native.cc_library`.
+- Go is unsupported. `bazelModules.rules_go` turns the Go rules into
+  no-ops, which is enough for dependencies that ship Go libraries beside
+  the C++ ones a project uses.
+- A recording is valid for the platform it ran on. Only x86_64-linux is
+  tested.
