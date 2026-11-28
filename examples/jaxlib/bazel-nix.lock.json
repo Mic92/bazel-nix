@@ -1,38 +1,43 @@
 {
-  "unusedModules": [
-    "abseil-py",
-    "aspect_bazel_lib",
-    "aspect_rules_esbuild",
-    "aspect_rules_js",
-    "aspect_rules_ts",
-    "buildozer",
-    "envoy_api",
-    "google_benchmark",
-    "googletest",
-    "gutil",
-    "or-tools",
-    "pybind11_abseil",
-    "pybind11_protobuf",
-    "rules_go",
-    "rules_nodejs",
-    "rules_swift",
-    "toml.bzl"
-  ],
-  "moduleVersions": {
-    "apple_support": "2.8.0",
-    "bazel_features": "1.50.0",
-    "bazel_skylib": "1.9.2",
-    "flatbuffers": "25.9.23",
-    "package_metadata": "0.0.7",
-    "platforms": "1.1.0",
-    "pybind11_bazel": "3.0.0",
-    "rules_cc": "0.2.25",
-    "rules_java": "9.1.0",
-    "rules_license": "1.0.0",
-    "rules_pkg": "1.0.1",
-    "rules_proto": "7.1.0",
-    "rules_python": "2.2.0",
-    "rules_shell": "0.8.0"
+  "moduleLockOf": "x86_64-linux",
+  "systems": {
+    "x86_64-linux": {
+      "unusedModules": [
+        "abseil-py",
+        "aspect_bazel_lib",
+        "aspect_rules_esbuild",
+        "aspect_rules_js",
+        "aspect_rules_ts",
+        "buildozer",
+        "envoy_api",
+        "google_benchmark",
+        "googletest",
+        "gutil",
+        "or-tools",
+        "pybind11_abseil",
+        "pybind11_protobuf",
+        "rules_go",
+        "rules_nodejs",
+        "rules_swift",
+        "toml.bzl"
+      ],
+      "moduleVersions": {
+        "apple_support": "2.8.0",
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "flatbuffers": "25.9.23",
+        "package_metadata": "0.0.7",
+        "platforms": "1.1.0",
+        "pybind11_bazel": "3.0.0",
+        "rules_cc": "0.2.25",
+        "rules_java": "9.1.0",
+        "rules_license": "1.0.0",
+        "rules_pkg": "1.0.1",
+        "rules_proto": "7.1.0",
+        "rules_python": "2.2.0",
+        "rules_shell": "0.8.0"
+      }
+    }
   },
   "downloads": [
     {
@@ -299,20 +304,6 @@
       ]
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/download.open-mpi.org/release/hwloc/v2.7/hwloc-2.7.1.tar.gz",
-      "mirrors": [
-        "https://download.open-mpi.org/release/hwloc/v2.7/hwloc-2.7.1.tar.gz"
-      ],
-      "sha256": "4cb0a781ed980b03ad8c48beb57407aa67c4b908e45722954b9730379bc7f6d5"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz",
-      "mirrors": [
-        "https://github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz"
-      ],
-      "sha256": "a8424ad3b0affd4c57ed26f0f3d8a29604f0e1f2ef2089f497f614b1c94c7236"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz",
       "mirrors": [
         "https://github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz"
@@ -346,13 +337,6 @@
         "https://github.com/google/XNNPACK/archive/0a66ebb5817fce48df605451444dcfc27a5e4ee4.zip"
       ],
       "sha256": "cb485a0fe76dec243568ec6ce6c0b75e18909ed7df5459921b46eaada332fe8f"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/brotli/archive/refs/tags/v1.1.0.tar.gz",
-      "mirrors": [
-        "https://github.com/google/brotli/archive/refs/tags/v1.1.0.tar.gz"
-      ],
-      "sha256": "e720a6ca29428b803f4ad165371771f5398faba397edf6778837a18599ea13ff"
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/highwayhash/archive/c13d28517a4db259d738ea4886b1f00352a3cc33.tar.gz",
@@ -418,13 +402,6 @@
       "sha256": "8af8fff829127873870396b6fc0a6e402b1fb5ca96692126c9138ba2710b0346"
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz",
-      "mirrors": [
-        "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
-      ],
-      "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/wjakob/nanobind/archive/da42c8a5890eff09e672e7cfd953627655aa3e28.tar.gz",
       "mirrors": [
         "https://github.com/wjakob/nanobind/archive/da42c8a5890eff09e672e7cfd953627655aa3e28.tar.gz"
@@ -444,13 +421,6 @@
         "https://gitlab.mpcdf.mpg.de/mtr/ducc/-/archive/aa46a4c21e440b3d416c16eca3c96df19c74f316/ducc-aa46a4c21e440b3d416c16eca3c96df19c74f316.tar.gz"
       ],
       "sha256": "077cf4bd0bd7eddaa6649a024285fff96e2662c5e6f2fb6ed5c5771f9de093f3"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/sqlite.org/2026/sqlite-amalgamation-3530200.zip",
-      "mirrors": [
-        "https://sqlite.org/2026/sqlite-amalgamation-3530200.zip"
-      ],
-      "sha256": "8a310d0a16c7a90cacd4c884e70faa51c902afed2a89f63aaa0126ab83558a32"
     }
   ]
 }

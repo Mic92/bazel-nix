@@ -1,6 +1,7 @@
 # jaxlib with XLA, for the CPU.
 {
   lib,
+  stdenv,
   buildBazelPackage,
   bazel_9,
   bazelModules,
@@ -114,8 +115,15 @@ in
   dropExtensions = [ "pip" ];
   repositoryOverrides = bazelToolchainRepos.pythonOverrides python312 // {
     "rules_python++pip+xla_pypi" = pipHub;
-    "xla++third_party_ext+farmhash_archive" = modules.farmhash;
+    # nixpkgs has farmhash for Linux only.
+    ${if stdenv.hostPlatform.isLinux then "xla++third_party_ext+farmhash_archive" else null} =
+      modules.farmhash;
+    "xla++third_party_ext+hwloc" = modules.hwloc;
+    "xla++third_party_ext+robin_map" = modules.robin_map;
     "xla++third_party_ext+net_zstd" = modules.zstd;
+    "xla++third_party_ext+org_brotli" = modules.brotli;
+    "xla++third_party_ext+org_sqlite" = modules.sqlite;
+    "xla++llvm_extension+llvm_xz" = modules.xz;
   };
 
   installPhase = ''
