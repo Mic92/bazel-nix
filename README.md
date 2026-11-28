@@ -48,7 +48,7 @@ Then record what Bazel downloads, and build:
 | `bazel` | The Bazel to use. Bazel 8 by default. |
 | `systemModules` | Bazel modules provided by nixpkgs packages. See below. |
 | `linkAsNeeded` | Link only the libraries of system modules that a result takes symbols from. On by default. Turn it off for projects whose libraries find symbols through the dependencies of another one of them. |
-| `unusedModules` | Modules in the dependency graph that the build never loads from. They are replaced by empty modules and never downloaded. The recording finds most of them by itself. |
+| `extraUnusedModules` | Modules to leave empty besides the ones the recording finds. For modules that are fetched, give the build nothing and escape detection, such as rule sets that only register a toolchain. |
 | `usedModules` | Modules the recording must leave alone. |
 | `dropExtensions` | Names that `MODULE.bazel` binds `use_extension` results to. Their tags and repositories are removed, so the extension fetches nothing. |
 | `dropToolchains` | Labels whose `register_toolchains` calls are removed, such as downloaded compilers. |

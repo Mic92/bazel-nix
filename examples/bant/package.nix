@@ -25,7 +25,7 @@ buildBazelPackage (finalAttrs: {
     # bant has no .proto files. Bazel loads its proto rules from here.
     protobuf
   ];
-  unusedModules = [ "rules_kotlin" ];
+  extraUnusedModules = [ "rules_kotlin" ];
 
   installPhase = ''
     runHook preInstall

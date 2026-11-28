@@ -36,13 +36,14 @@
 #   unusedRepositories
 #                  canonical names of repositories that are fetched and
 #                  never read, to leave empty.
-#   unusedModules  names of modules in the dependency graph that the build
-#                  never loads from, such as rule sets for other
-#                  languages. They become empty, which saves fetching them
-#                  and the toolchains they register.
-#                  The recording finds the ones that are never fetched
-#                  by itself and lists them in bazel-nix.lock.json,
-#                  with the ones named here that are in the graph.
+#   extraUnusedModules
+#                  names of modules to leave empty besides the ones the
+#                  recording finds: those that are fetched, give the
+#                  build nothing and escape detection, such as rule sets
+#                  that only register a toolchain. An empty module saves
+#                  fetching it and what it registers. The recording
+#                  lists all of them as unusedModules in
+#                  bazel-nix.lock.json.
 #   usedModules    names of modules the recording must leave alone:
 #                  ones that are never fetched and still matter, since
 #                  an extension looks for them in the graph.
@@ -71,7 +72,7 @@ lib.extendMkDerivation {
   excludeDrvArgNames = [
     "bazelLock"
     "systemModules"
-    "unusedModules"
+    "extraUnusedModules"
     "repositoryOverrides"
     "unusedRepositories"
     "dropExtensions"
@@ -101,7 +102,7 @@ lib.extendMkDerivation {
       toolPackages ? [ ],
       usedModules ? [ ],
       fixFetched ? "",
-      unusedModules ? [ ],
+      extraUnusedModules ? [ ],
       bazel ? bazel_8,
       ...
     }@args:
@@ -117,7 +118,7 @@ lib.extendMkDerivation {
           {
             downloads = [ ];
             moduleVersions = { };
-            inherit unusedModules;
+            unusedModules = extraUnusedModules;
           };
       cache = bazelRepositoryCache recorded.downloads;
 
@@ -341,7 +342,7 @@ lib.extendMkDerivation {
               lib.escapeShellArgs (
                 map (name: "--target=${name}") finalAttrs.bazelTargets
                 ++ map (name: "--keep=${name}") usedModules
-                ++ map (name: "--add=${name}") unusedModules
+                ++ map (name: "--add=${name}") extraUnusedModules
                 ++ map (name: "--file=${name}") recordedFiles
               )
             } \

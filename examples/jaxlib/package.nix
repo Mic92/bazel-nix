@@ -100,7 +100,7 @@ in
   ] modules;
 
   # Rule sets that only register toolchains here.
-  unusedModules = [
+  extraUnusedModules = [
     "aspect_rules_esbuild"
     "rules_android"
     "rules_nodejs"

@@ -36,7 +36,7 @@ buildBazelPackage {
     protobuf
     zlib
   ];
-  unusedModules = [ "rules_kotlin" ];
+  extraUnusedModules = [ "rules_kotlin" ];
 
   installPhase = ''
     runHook preInstall
