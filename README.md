@@ -59,9 +59,8 @@ replaced. A library target offers the installed headers and libraries of
 the nixpkgs package, and a binary target is the installed program. Labels,
 `.bzl` files and `.proto` files stay where projects expect them.
 
-`bazelModules` has ready-made ones, each a `package.nix` in a directory of
-[nix/modules](nix/modules). System modules that others depend on are added
-automatically.
+`bazelModules` has ready-made ones in [nix/modules](nix/modules), and adds
+the system modules that others depend on automatically.
 
 `mkBazelModule` makes a new one from a `package`. The usual arguments are
 `libraries` (installed libraries to link, as names or patterns like
