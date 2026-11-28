@@ -1,4 +1,5 @@
-# A Bazel module standing in for a nixpkgs package.
+# A system module: a Bazel module that offers what a nixpkgs package
+# installs.
 #
 # The result is the source of the module with its C++ rules swapped: a
 # library offers the installed headers and libraries, a binary is the
@@ -27,7 +28,7 @@
   libraries ? [ ],
   # cc_binary name -> installed program.
   binaries ? { },
-  # Stand-ins of libraries whose headers the installed ones include.
+  # System modules of libraries whose headers the installed ones include.
   deps ? [ ],
   # Names of rule sets the BUILD files load, besides rules_cc,
   # bazel_skylib and platforms. All other dependencies of the module are
@@ -67,7 +68,7 @@ stdenvNoCC.mkDerivation {
   dontFixup = true;
   installPhase = ''
     ${prepare}
-    bazel-nix standin \
+    bazel-nix system-module \
       --source . \
       ${lib.optionalString (targets != [ ]) (flag "--name" name)} \
       ${

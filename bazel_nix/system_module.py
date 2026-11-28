@@ -1,4 +1,4 @@
-"""Turn the source of a Bazel module into a stand-in for its installed package.
+"""Turn the source of a Bazel module into a system module for its installed package.
 
 The BUILD files stay, so every label of the module exists, along with its
 .bzl files and data. Only the C++ rules change: libraries offer the
@@ -62,7 +62,7 @@ def arguments(parser: argparse.ArgumentParser) -> None:
         action="append",
         default=[],
         metavar="TARGET=PATH",
-        help="installed program standing in for a cc_binary of that name",
+        help="installed program replacing a cc_binary of that name",
     )
     parser.add_argument("--name", help="name of the module, with --target")
     parser.add_argument(
@@ -76,7 +76,7 @@ def arguments(parser: argparse.ArgumentParser) -> None:
         action="append",
         default=[],
         metavar="LABEL=PATH",
-        help="file the stand-in offers under that label, with --target",
+        help="file the system module offers under that label, with --target",
     )
     parser.add_argument(
         "--toolchains",
@@ -88,7 +88,7 @@ def arguments(parser: argparse.ArgumentParser) -> None:
         "--keep",
         action="append",
         default=[],
-        help="module the stand-in still depends on, besides the basic rule sets",
+        help="module the system module still depends on, besides the basic rule sets",
     )
     parser.add_argument(
         "--source-header",
@@ -107,7 +107,7 @@ def arguments(parser: argparse.ArgumentParser) -> None:
         "--dep",
         action="append",
         default=[],
-        help="kept module that is a stand-in as well",
+        help="kept module that is a system module as well",
     )
 
 
@@ -138,7 +138,7 @@ def run(args: argparse.Namespace) -> int:
                 constants(LIBRARIES=names, FILES=list(offered))
             )
         # Module resolution takes the highest version asked for, and gives
-        # stand-ins whatever version they are.
+        # system modules whatever version they are.
         (source / "MODULE.bazel").write_text(
             call("module", name=args.name)
             + call("bazel_dep", name="rules_cc", version="0.1.1")
@@ -147,7 +147,7 @@ def run(args: argparse.Namespace) -> int:
     if not args.keep_rules:
         swap_cc_rules(source, "//bazel_nix:cc.bzl")
 
-    # The stand-in builds nothing, so the toolchains and libraries the
+    # The system module builds nothing, so the toolchains and libraries the
     # real module asks for would only be resolved and fetched for nothing.
     text, repos = reduced_module(source, ALWAYS + args.keep)
     text += "".join(

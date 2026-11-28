@@ -30,7 +30,7 @@ let
   });
   modules = bazelModules.override {
     abseil-cpp = abseil;
-    # Changes to their Bazel files go on the stand-ins.
+    # Changes to their Bazel files go on the system modules.
     modulePatches = {
       protobuf = [ "${src}/third_party/protobuf/protobuf_arena.patch" ];
       grpc = [ "${src}/third_party/grpc/grpc.patch" ];
@@ -68,7 +68,7 @@ in
     # Clang with its sysroot.
     "--config=clang_local"
     # JAX runs actions outside of a sandbox, where the compiler finds
-    # the sources that stand-ins are made of before the installed
+    # the sources that system modules are made of before the installed
     # headers.
     "--spawn_strategy=sandboxed"
     # The installed abseil stands on C++20 types.

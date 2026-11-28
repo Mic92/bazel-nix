@@ -1,6 +1,6 @@
-# Stand-ins for Bazel modules, made from the nixpkgs package of the same
+# System modules, made from the nixpkgs package of the same
 # library, one directory each. A project lists the ones it wants in
-# systemModules. Stand-ins they depend on follow by themselves.
+# systemModules. System modules they depend on follow by themselves.
 #
 # Every package a file takes can be replaced with override on this set.
 {

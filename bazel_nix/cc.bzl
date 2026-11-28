@@ -42,7 +42,7 @@ DebugPackageInfo = _DebugPackageInfo
 CcToolchainConfigInfo = _CcToolchainConfigInfo
 
 def _external(labels):
-    # Stand-ins of other modules pass on their headers the way the real
+    # Other system modules pass on their headers the way the real
     # targets do. Targets of this module all lead to the same package.
     if type(labels) != "list":
         return []
@@ -52,7 +52,7 @@ def _external(labels):
         if label.startswith("@") and label.lstrip("@").split("//")[0] in REPOS and not label.startswith("@rules_cc//")
     ]
 
-# For the few libraries of a stand-in that no package installs.
+# For the few libraries of a system module that no package installs.
 source_cc_library = _cc_library
 
 def _elsewhere():

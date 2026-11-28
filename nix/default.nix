@@ -7,13 +7,13 @@ lib.makeScope newScope (self: {
   # Builds Bazel targets in the sandbox. See build-bazel-package.nix.
   buildBazelPackage = self.callPackage ./build-bazel-package.nix { };
 
-  # Turns a nixpkgs package into a Bazel module standing in for it.
+  # Turns a nixpkgs package into a system module.
   mkBazelModule = self.callPackage ./mk-bazel-module.nix { };
 
-  # Stand-ins ready to be listed in systemModules.
+  # System modules ready to be used in systemModules.
   bazelModules = lib.recurseIntoAttrs (self.callPackage ./modules { });
 
-  # Stand-ins for downloaded SDKs, for repositoryOverrides.
+  # Replacements for downloaded SDKs, for repositoryOverrides.
   bazelToolchainRepos = self.callPackage ./toolchain-repos.nix { };
 
   # A --repository_cache directory from the downloads of a recording.

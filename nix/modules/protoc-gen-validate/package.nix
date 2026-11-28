@@ -9,7 +9,7 @@ mkBazelModule {
   package = protoc-gen-validate;
   binaries.protoc-gen-validate = lib.getExe' protoc-gen-validate "protoc-gen-validate";
   swapLibraries = false;
-  # Works with the protobuf of the project as well as with a stand-in.
+  # Works with the protobuf of the project as well as with a system module.
   ruleSets = [
     "protobuf"
     "re2"

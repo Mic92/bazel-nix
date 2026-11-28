@@ -43,7 +43,7 @@ class Recording:
             "bazel",
             f"--output_user_root={self.work}/bazel",
         ]
-        # Stand-ins and other overrides of the project are settled.
+        # System modules and other overrides of the project are settled.
         self.keep |= {
             flag.split("=")[1]
             for flag in flags

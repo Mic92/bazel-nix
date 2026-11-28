@@ -1,4 +1,4 @@
-# The programs that record, build and make stand-ins.
+# The programs that record, build and make system modules.
 {
   lib,
   python3Packages,

@@ -1,4 +1,4 @@
-# Repositories standing in for the SDKs that rule sets download. Each one
+# Repositories replacing the SDKs that rule sets download. Each one
 # has the targets of the downloaded repository and leads to nixpkgs.
 {
   lib,
