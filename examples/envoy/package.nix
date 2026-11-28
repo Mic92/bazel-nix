@@ -1,6 +1,7 @@
 # Envoy. So far only what Bazel downloads is recorded.
 {
   lib,
+  stdenv,
   buildBazelPackage,
   bazelModules,
   bazelToolchainRepos,
@@ -10,6 +11,7 @@
   jdk25_headless,
   python312,
   rustPackages,
+  rustPlatform,
   llvmPackages,
   symlinkJoin,
 }:
@@ -30,7 +32,7 @@ let
     ];
   };
 in
-buildBazelPackage {
+buildBazelPackage (finalAttrs: {
   pname = "envoy";
   inherit version;
 
@@ -43,12 +45,21 @@ buildBazelPackage {
 
   bazelLock = ./.;
 
+  # crate_universe downloads the crates of Cargo.lock one by one.
+  cargoDeps = [
+    (rustPlatform.fetchCargoVendor {
+      inherit (finalAttrs) pname version src;
+      hash = "sha256-Pl5FkT/g1GSnNOZqrUYvXPowD86KpDPVUapQvjblVfk=";
+    })
+  ];
+
   systemModules = {
     inherit (bazelModules)
       abseil-cpp
       boringssl
       brotli
       c-ares
+      flatbuffers
       fmt
       libmaxminddb
       lz4
@@ -59,11 +70,14 @@ buildBazelPackage {
       re2
       rules_go
       spdlog
+      tclap
       xxhash
       yaml-cpp
       zlib
+      zstd
       ;
-  };
+  }
+  // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit (bazelModules) liburing; };
 
   repositoryOverrides =
     bazelToolchainRepos.jdkOverrides jdk25_headless
@@ -127,6 +141,8 @@ buildBazelPackage {
   bazelTargets = [ "//source/exe:envoy-static" ];
   bazelFlags = [
     "--compilation_mode=opt"
+    # Envoy uses zlib-ng through the interface of zlib.
+    "--//bazel:zlib=@@zlib+//:zlib"
     # What --config=gcc sets, without its platform for remote execution.
     "--copt=-fno-debug-types-section"
     "--cxxopt=-Wno-missing-requires"
@@ -157,4 +173,4 @@ buildBazelPackage {
     license = lib.licenses.asl20;
     mainProgram = "envoy";
   };
-}
+})
