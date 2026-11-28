@@ -1,54 +1,220 @@
 {
-  "unusedModules": [
-    "abseil-py",
-    "aspect_bazel_lib",
-    "aspect_rules_esbuild",
-    "bazel_worker_api",
-    "bazel_worker_java",
-    "brotli",
-    "buildozer",
-    "crc32c",
-    "flatbuffers",
-    "fuzztest",
-    "gazelle",
-    "gflags",
-    "google_benchmark",
-    "google_cloud_cpp",
-    "googletest",
-    "libpng",
-    "libprotobuf-mutator",
-    "nlohmann_json",
-    "or-tools",
-    "pybind11_abseil",
-    "pybind11_bazel",
-    "pybind11_protobuf",
-    "rules_android_ndk",
-    "rules_closure",
-    "rules_foreign_cc",
-    "rules_go",
-    "rules_jvm_external",
-    "rules_robolectric",
-    "rules_webtesting",
-    "swift_argument_parser",
-    "zstd"
-  ],
-  "moduleVersions": {
-    "apple_support": "2.8.0",
-    "bazel_features": "1.50.0",
-    "bazel_skylib": "1.9.2",
-    "package_metadata": "0.0.7",
-    "platforms": "1.1.0",
-    "rules_android": "0.6.6",
-    "rules_apple": "4.3.3",
-    "rules_cc": "0.2.25",
-    "rules_java": "8.16.1",
-    "rules_license": "1.0.0",
-    "rules_pkg": "1.0.1",
-    "rules_proto": "7.1.0",
-    "rules_python": "2.4.5",
-    "rules_shell": "0.8.0",
-    "rules_swift": "2.9.0",
-    "toml.bzl": "0.4.1"
+  "moduleLockOf": "x86_64-linux",
+  "systems": {
+    "aarch64-darwin": {
+      "unusedModules": [
+        "abseil-py",
+        "aspect_bazel_lib",
+        "aspect_rules_esbuild",
+        "buildozer",
+        "crc32c",
+        "flatbuffers",
+        "fuzztest",
+        "gflags",
+        "google_benchmark",
+        "googletest",
+        "libprotobuf-mutator",
+        "nlohmann_json",
+        "or-tools",
+        "pybind11_abseil",
+        "pybind11_bazel",
+        "pybind11_protobuf",
+        "rules_android_ndk",
+        "rules_apple",
+        "rules_closure",
+        "rules_foreign_cc",
+        "rules_jvm_external",
+        "rules_pkg",
+        "rules_swift",
+        "rules_webtesting"
+      ],
+      "moduleVersions": {
+        "apple_support": "2.8.0",
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "package_metadata": "0.0.7",
+        "platforms": "1.1.0",
+        "rules_cc": "0.2.25",
+        "rules_java": "8.16.1",
+        "rules_license": "1.0.0",
+        "rules_proto": "7.1.0",
+        "rules_python": "2.4.5",
+        "rules_shell": "0.8.0",
+        "toml.bzl": "0.4.1"
+      },
+      "moduleLock": {
+        "moduleExtensions": {
+          "@@rules_ml_toolchain+//extensions:cuda_configure.bzl%cuda_configure_ext": {
+            "general": {
+              "bzlTransitiveDigest": "c+t2K5FN/93NmvF6NCvDgEVFchbEE9TbY0KOPJQXeNY=",
+              "usagesDigest": "wXwgG73xJGGfJbHirTf31GLbU0YP8AelNIRUM8I55Vw=",
+              "recordedFileInputs": {},
+              "recordedDirentsInputs": {},
+              "envVariables": {},
+              "generatedRepoSpecs": {
+                "local_config_cuda": {
+                  "repoRuleId": "@@rules_ml_toolchain+//gpu/cuda:cuda_configure.bzl%cuda_configure",
+                  "attributes": {}
+                }
+              },
+              "recordedRepoMappingEntries": [
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cccl",
+                  "xla++cccl_extension+cuda_cccl"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_crt",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_crt"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cublas",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cublas"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cudart",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cudart"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cudnn",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cudnn"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cufft",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cufft"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cupti",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cupti"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_curand",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_curand"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cusolver",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cusolver"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cusparse",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cusparse"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvcc",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvcc"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvdisasm",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvdisasm"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvjitlink",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvjitlink"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvml",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvml"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvptxcompiler",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvptxcompiler"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvtx",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvtx"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvvm",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvvm"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_profiler_api",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_profiler_api"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "llvm_linux_aarch64",
+                  "rules_ml_toolchain++toolchain_ext+llvm_linux_aarch64"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "llvm_linux_x86_64",
+                  "rules_ml_toolchain++toolchain_ext+llvm_linux_x86_64"
+                ]
+              ]
+            }
+          }
+        },
+        "registryFileHashes": {
+          "https://bcr.bazel.build/modules/rules_apple/4.3.3/MODULE.bazel": null,
+          "https://bcr.bazel.build/modules/rules_apple/4.3.3/source.json": null,
+          "https://bcr.bazel.build/modules/rules_pkg/1.0.1/MODULE.bazel": null,
+          "https://bcr.bazel.build/modules/rules_pkg/1.0.1/source.json": null,
+          "https://bcr.bazel.build/modules/rules_swift/2.9.0/MODULE.bazel": null,
+          "https://bcr.bazel.build/modules/rules_swift/2.9.0/source.json": null
+        }
+      }
+    },
+    "x86_64-linux": {
+      "unusedModules": [
+        "abseil-py",
+        "aspect_bazel_lib",
+        "aspect_rules_esbuild",
+        "buildozer",
+        "crc32c",
+        "flatbuffers",
+        "fuzztest",
+        "gflags",
+        "google_benchmark",
+        "googletest",
+        "libprotobuf-mutator",
+        "nlohmann_json",
+        "or-tools",
+        "pybind11_abseil",
+        "pybind11_bazel",
+        "pybind11_protobuf",
+        "rules_android_ndk",
+        "rules_closure",
+        "rules_foreign_cc",
+        "rules_jvm_external",
+        "rules_webtesting",
+        "swift_argument_parser"
+      ],
+      "moduleVersions": {
+        "apple_support": "2.8.0",
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "package_metadata": "0.0.7",
+        "platforms": "1.1.0",
+        "rules_apple": "4.3.3",
+        "rules_cc": "0.2.25",
+        "rules_java": "8.16.1",
+        "rules_license": "1.0.0",
+        "rules_pkg": "1.0.1",
+        "rules_proto": "7.1.0",
+        "rules_python": "2.4.5",
+        "rules_shell": "0.8.0",
+        "rules_swift": "2.9.0",
+        "toml.bzl": "0.4.1"
+      }
+    }
   },
   "downloads": [
     {
@@ -104,24 +270,25 @@
       "sha256": "fcf351c47596c939140ab0d333dfdd08ed1ea6ce33c2fe70c12493a301cf1344"
     },
     {
-      "url": "https://bcr.bazel.build/modules/rules_android/0.6.6/MODULE.bazel",
-      "sha256": "b0fb569752aab65ab1a9db0a8f6cfaf5aa1754965e17e95dcf0e4d88e192a68d"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/rules_android/0.6.6/source.json",
-      "sha256": "a9d8dc2d5a102dc03269a94acc886a4cab82cdcb9ccbc77b0f665d6d17a6ae09"
-    },
-    {
       "url": "https://bcr.bazel.build/modules/rules_apple/4.3.3/MODULE.bazel",
-      "sha256": "c5c2c4adeeac5f3f2f9b7f16abfa8be7ffefa596171d0d92bed4cae9ade0a498"
+      "sha256": "c5c2c4adeeac5f3f2f9b7f16abfa8be7ffefa596171d0d92bed4cae9ade0a498",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_apple/4.3.3/patches/module_dot_bazel_version.patch",
-      "sha256": "6f9ea5e7ed340629a583dae7fc9b5331e2872e6453ac15813d5b59259567c5b7"
+      "sha256": "6f9ea5e7ed340629a583dae7fc9b5331e2872e6453ac15813d5b59259567c5b7",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_apple/4.3.3/source.json",
-      "sha256": "3cb1d69c8243ffcc42ecbf84ae8b9cccd7b1e2f091b0aee5a3e9c9a45267f312"
+      "sha256": "3cb1d69c8243ffcc42ecbf84ae8b9cccd7b1e2f091b0aee5a3e9c9a45267f312",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/MODULE.bazel",
@@ -153,11 +320,17 @@
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_pkg/1.0.1/MODULE.bazel",
-      "sha256": "5b1df97dbc29623bccdf2b0dcd0f5cb08e2f2c9050aab1092fd39a41e82686ff"
+      "sha256": "5b1df97dbc29623bccdf2b0dcd0f5cb08e2f2c9050aab1092fd39a41e82686ff",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_pkg/1.0.1/source.json",
-      "sha256": "bd82e5d7b9ce2d31e380dd9f50c111d678c3bdaca190cb76b0e1c71b05e1ba8a"
+      "sha256": "bd82e5d7b9ce2d31e380dd9f50c111d678c3bdaca190cb76b0e1c71b05e1ba8a",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/MODULE.bazel",
@@ -201,15 +374,24 @@
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_swift/2.9.0/MODULE.bazel",
-      "sha256": "7f006254505b26275f871fc10b944973e453955b042248f379d9b9f63117c64e"
+      "sha256": "7f006254505b26275f871fc10b944973e453955b042248f379d9b9f63117c64e",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_swift/2.9.0/patches/module_dot_bazel_version.patch",
-      "sha256": "80fe4f352f4877f0c7a52dfed1a70d0649dcb26f28a8707c27fb9a071bfe3527"
+      "sha256": "80fe4f352f4877f0c7a52dfed1a70d0649dcb26f28a8707c27fb9a071bfe3527",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_swift/2.9.0/source.json",
-      "sha256": "90c065e1e085e6d509dc083e001ffc88da1c85ca93f986d9167f401a57fd125c"
+      "sha256": "90c065e1e085e6d509dc083e001ffc88da1c85ca93f986d9167f401a57fd125c",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/MODULE.bazel",
@@ -273,17 +455,13 @@
       ]
     },
     {
-      "url": "https://github.com/bazelbuild/rules_android/releases/download/v0.6.6/rules_android-v0.6.6.tar.gz",
-      "sha256": "f8f8bca6df61ea6070a0a8abc4054940b19c9fdb4fabb864e40d29d124f517f9",
-      "ids": [
-        "id-14c96be25757bdc98ebcc3bb3065e647ab11c5fccdf786469a29e3acda722d39"
-      ]
-    },
-    {
       "url": "https://github.com/bazelbuild/rules_apple/releases/download/4.3.3/rules_apple.4.3.3.tar.gz",
       "sha256": "fad623b4d0dbe7883fffc95a3275eaabfd13bd9336fca6788cb40bee96e5f131",
       "ids": [
         "id-a7686f4b300d84c4bb1bcd2675de24a3535adaccab323c940ef38ee5f04911da"
+      ],
+      "systems": [
+        "x86_64-linux"
       ]
     },
     {
@@ -312,6 +490,9 @@
       "sha256": "d20c951960ed77cb7b341c2a59488534e494d5ad1d30c4818c736d57772a9fef",
       "ids": [
         "id-747c9c7809c62b704a40402019c1655e577a3799346862d09db16fbd49c8500e"
+      ],
+      "systems": [
+        "x86_64-linux"
       ]
     },
     {
@@ -326,6 +507,9 @@
       "sha256": "f7a67197cd8a79debfe70b8cef4dc19d03039af02cc561e31e0718e98cad83ac",
       "ids": [
         "id-762ae06041db356fb74b21cd7a68cbf4c9fe4034110f0d5b7e2872d99cc5c455"
+      ],
+      "systems": [
+        "x86_64-linux"
       ]
     },
     {
@@ -361,7 +545,10 @@
       "mirrors": [
         "https://github.com/dsharlet/slinky/archive/713283a0e7c9968e15b33df80feba7337cb19de1.zip"
       ],
-      "sha256": "066d6f62a2a6d8eeff6ea75c88aa1d3dc63b754342083e139534133416e9a979"
+      "sha256": "066d6f62a2a6d8eeff6ea75c88aa1d3dc63b754342083e139534133416e9a979",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/XNNPACK/archive/7baca675bedab9b8a835deb0a3148f9a3364788c.zip",
@@ -375,7 +562,10 @@
       "mirrors": [
         "https://github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz"
       ],
-      "sha256": "18392cf0736e1d62ecbb8d695c31496b6507859e8c75541d7ad0ba092dc52115"
+      "sha256": "18392cf0736e1d62ecbb8d695c31496b6507859e8c75541d7ad0ba092dc52115",
+      "systems": [
+        "aarch64-darwin"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/flatbuffers/archive/v25.9.23.tar.gz",
@@ -410,7 +600,10 @@
       "mirrors": [
         "https://github.com/intel/ARM_NEON_2_x86_SSE/archive/a15b489e1222b2087007546b4912e21293ea86ff.tar.gz"
       ],
-      "sha256": "019fbc7ec25860070a1d90e12686fc160cfb33e22aa063c80f52b363f1361e9d"
+      "sha256": "019fbc7ec25860070a1d90e12686fc160cfb33e22aa063c80f52b363f1361e9d",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/llvm/llvm-project/archive/663f3fbeea7297f24f48d99f67855a00210fb1cc.tar.gz",
@@ -432,6 +625,16 @@
         "https://github.com/pytorch/cpuinfo/archive/731932997e55e84900e6f95aefb6edd167b0edcc.zip"
       ],
       "sha256": "1cffb88e4b6cbb59eb67253cc0b1365e8d907afabd90b012299df780961d3b11"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.arm.com/kleidi/kleidiai/-/archive/0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f/kleidiai-0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f.zip",
+      "mirrors": [
+        "https://gitlab.arm.com/kleidi/kleidiai/-/archive/0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f/kleidiai-0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f.zip"
+      ],
+      "sha256": "0119fa3e386c27a10c8b4bb5673eec1c4e32a1c09943e8d84cdda2c6660fb79c",
+      "systems": [
+        "aarch64-darwin"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/48f0b66cb2c41a392f88be7485205f71b97b1a16/eigen-48f0b66cb2c41a392f88be7485205f71b97b1a16.tar.gz",
