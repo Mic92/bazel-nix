@@ -147,8 +147,35 @@ def is_metadata(path: Path) -> bool:
         return False
 
 
+def sources(
+    lockfile: Path, cache: Path, rules_logs: list[Path]
+) -> dict[str, list[str]]:
+    """Hash -> URLs, from the lockfile, the registry and the logs."""
+    store = cache / "content_addressable" / "sha256"
+    known = {
+        digest: [url]
+        for digest, url in origins(json.loads(lockfile.read_text()), store).items()
+    }
+    for rules_log in rules_logs:
+        for message in delimited(rules_log.read_bytes()):
+            for origin in logged(message).items():
+                known.setdefault(*origin)
+    return known
+
+
+def unexplained(lockfile: Path, cache: Path, rules_logs: list[Path]) -> list[str]:
+    """Files of the cache that nothing names a URL for."""
+    store = cache / "content_addressable" / "sha256"
+    known = sources(lockfile, cache, rules_logs)
+    return [
+        entry.name
+        for entry in sorted(store.iterdir())
+        if entry.name not in known and not is_metadata(entry / "file")
+    ]
+
+
 def downloads(
-    lockfile: Path, cache: Path, rules_log: Path | None, provided: list[Path]
+    lockfile: Path, cache: Path, rules_logs: list[Path], provided: list[Path]
 ) -> list[dict]:
     """The files of a repository cache with where each came from.
 
@@ -160,14 +187,7 @@ def downloads(
         for other in provided
         for entry in (other / "content_addressable" / "sha256").iterdir()
     }
-    known = {
-        digest: [url]
-        for digest, url in origins(json.loads(lockfile.read_text()), store).items()
-    }
-    if rules_log:
-        for message in delimited(rules_log.read_bytes()):
-            for origin in logged(message).items():
-                known.setdefault(*origin)
+    known = sources(lockfile, cache, rules_logs)
     files: list[dict] = []
     unknown: list[str] = []
     for entry in sorted(store.iterdir()):

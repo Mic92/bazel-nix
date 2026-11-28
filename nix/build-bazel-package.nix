@@ -242,38 +242,40 @@ lib.extendMkDerivation {
         (lib.optionalAttrs stdenv.hostPlatform.isDarwin { rules_cc = [ ./rules_cc-darwin.patch ]; })
         modulePatches
       ];
-      patchOverrides = lib.concatStrings (
-        lib.mapAttrsToList (
-          name: patches:
-          assert lib.assertMsg (
-            !systemModules ? ${name}
-          ) "modulePatches.${name}: patches for a system module go to bazelModules.override";
-          ''
-            single_version_override(
-                module_name = ${builtins.toJSON name},
-                patch_strip = 1,
-                patches = ${
-                  builtins.toJSON (lib.imap0 (index: _: "//${patchPackage}:${name}-${toString index}.patch") patches)
-                },
-            )
-          ''
-        ) fetchedPatches
-      );
+      patchLabels = lib.mapAttrs (
+        name: patches:
+        assert lib.assertMsg (
+          !systemModules ? ${name}
+        ) "modulePatches.${name}: patches for a system module go to bazelModules.override";
+        lib.imap0 (index: _: "//${patchPackage}:${name}-${toString index}.patch") patches
+      ) fetchedPatches;
 
-      flags = lib.escapeShellArgs (
-        overrides
+      # What the recording analyses with as well.
+      toolchainFlags =
         # System modules offer every library of their package. The toolchain
         # that Bazel configures turns --as-needed off, and puts these
         # options behind that.
-        ++
-          lib.optional (systemModules != { } && linkAsNeeded)
-            "--repo_env=BAZEL_LINKOPTS=-Wl,${
-              if stdenv.hostPlatform.isDarwin then "-dead_strip_dylibs" else "--as-needed"
-            }"
+        lib.optional (systemModules != { } && linkAsNeeded)
+          "--repo_env=BAZEL_LINKOPTS=-Wl,${
+            if stdenv.hostPlatform.isDarwin then "-dead_strip_dylibs" else "--as-needed"
+          }"
         # Bazel would target macOS 11, older than the libraries of nixpkgs.
-        ++ lib.optional stdenv.hostPlatform.isDarwin "--macos_minimum_os=${stdenv.hostPlatform.darwinMinVersion}"
-        ++ finalAttrs.bazelFlags
-        ++ finalAttrs.bazelTargets
+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
+          "--macos_minimum_os=${stdenv.hostPlatform.darwinMinVersion}"
+          "--host_macos_minimum_os=${stdenv.hostPlatform.darwinMinVersion}"
+          # The toolchain for the compiler of nixpkgs is the one rules_cc
+          # configures. With Bazel 9 it only does so on request, and
+          # apple_support would add one for Xcode that Bazel prefers.
+          "--repo_env=BAZEL_USE_LEGACY_MACOS_TOOLCHAIN=1"
+          "--repo_env=BAZEL_USE_CPP_ONLY_TOOLCHAIN=1"
+          # That toolchain's list of system headers misses some on macOS,
+          # so the check for undeclared dependencies cannot pass.
+          "--features=-layering_check"
+          "--host_features=-layering_check"
+        ];
+
+      flags = lib.escapeShellArgs (
+        overrides ++ toolchainFlags ++ finalAttrs.bazelFlags ++ finalAttrs.bazelTargets
       );
 
       # The compiler wrapper of nixpkgs finds the build inputs through
@@ -283,8 +285,7 @@ lib.extendMkDerivation {
         export HOME=$NIX_BUILD_TOP/home USER=nix
         mkdir -p $HOME
         bazelArgs=(--curses=no "--jobs=$NIX_BUILD_CORES")
-        # On macOS it compiles against the SDK that these two name.
-        for name in ''${!NIX_@} ''${SDKROOT:+SDKROOT} ''${DEVELOPER_DIR:+DEVELOPER_DIR}; do
+        for name in ''${!NIX_@}; do
           bazelArgs+=("--action_env=$name" "--host_action_env=$name")
         done
       '';
@@ -362,7 +363,7 @@ lib.extendMkDerivation {
             '') patches
           ) fetchedPatches
         )}
-        cat ${writeText "module-patches.bazel" patchOverrides} >> MODULE.bazel
+        ${run "edit"} --module-patches ${writeText "module-patches.json" (builtins.toJSON patchLabels)}
       ''
       + lib.optionalString (builtins.pathExists lockFile) ''
         cp ${lockFile} MODULE.bazel.lock
@@ -451,7 +452,9 @@ lib.extendMkDerivation {
                 ++ lib.optional (cargoDeps != [ ]) "--provided=${crates}"
               )
             } \
-            -- "''${bazelArgs[@]}" ${lib.escapeShellArgs (fixedOverrides ++ finalAttrs.bazelFlags)}
+            -- "''${bazelArgs[@]}" ${
+              lib.escapeShellArgs (fixedOverrides ++ toolchainFlags ++ finalAttrs.bazelFlags)
+            }
         '';
       };
     };

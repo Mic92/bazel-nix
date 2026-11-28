@@ -150,15 +150,64 @@ def pin_versions(root: Path, versions: dict[str, str]) -> None:
     ]
     with (root / "MODULE.bazel").open("a") as file:
         file.write("\n" + "".join(lines))
-    # An override that only patches leaves the version open.
-    for row in buildozer(
-        root,
-        ["print startline module_name version"],
-        [f"{MODULE}:%single_version_override"],
-    ):
-        line, name, version = row.split()
-        if version == "(missing)" and name in versions:
-            buildozer(root, [f"set version {versions[name]}"], [f"{MODULE}:%{line}"])
+    # An override that only patches leaves the version open. buildozer
+    # formats the file with every change, so the lines are read again.
+    while True:
+        rows = [
+            row.split()
+            for row in buildozer(
+                root,
+                ["print startline module_name version"],
+                [f"{MODULE}:%single_version_override"],
+            )
+        ]
+        open_ones = [
+            (line, name)
+            for line, name, version in rows
+            if version == "(missing)" and name in versions
+        ]
+        if not open_ones:
+            break
+        line, name = open_ones[0]
+        buildozer(root, [f"set version {versions[name]}"], [f"{MODULE}:%{line}"])
+
+
+def patch_modules(root: Path, patches: dict[str, list[str]]) -> None:
+    """Have Bazel apply patches, given as labels, to the source of modules."""
+    kinds_ = ["single_version_override", "archive_override", "git_override"]
+    for name, labels in sorted(patches.items()):
+        found = [
+            (kind, *row.split())
+            for kind in kinds_
+            for row in buildozer(
+                root,
+                ["print startline module_name patch_strip"],
+                [f"{MODULE}:%{kind}"],
+            )
+        ]
+        overrides = [row for row in found if row[2] == name]
+        if not overrides:
+            with (root / "MODULE.bazel").open("a") as file:
+                file.write(
+                    "\n"
+                    + call(
+                        "single_version_override",
+                        module_name=name,
+                        patch_strip=1,
+                        patches=labels,
+                    )
+                )
+            continue
+        # The project overrides the module already, and Bazel takes one
+        # override per module.
+        _, line, _, strip = overrides[0]
+        if strip not in ("1", "(missing)"):
+            sys.exit(f"{name}: the override strips {strip} path components, not 1")
+        buildozer(
+            root,
+            ["add patches " + " ".join(labels), "set patch_strip 1"],
+            [f"{MODULE}:%{line}"],
+        )
 
 
 def swap_cc_rules(root: Path, path: str) -> None:
@@ -195,6 +244,12 @@ def arguments(parser: argparse.ArgumentParser) -> None:
         help="label in a register_toolchains call, which goes",
     )
     parser.add_argument(
+        "--module-patches",
+        type=Path,
+        metavar="FILE",
+        help="JSON object of module names and labels of patches for them",
+    )
+    parser.add_argument(
         "--pin-versions",
         type=Path,
         metavar="FILE",
@@ -207,6 +262,8 @@ def run(args: argparse.Namespace) -> int:
         drop_extension(args.root, name)
     for label in args.drop_toolchains:
         drop_toolchains(args.root, label)
+    if args.module_patches:
+        patch_modules(args.root, json.loads(args.module_patches.read_text()))
     if args.pin_versions:
         pin_versions(args.root, json.loads(args.pin_versions.read_text()))
     return 0

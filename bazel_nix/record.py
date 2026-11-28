@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from bazel_nix.downloads import downloads
+from bazel_nix.downloads import downloads, unexplained
 from bazel_nix.edit import pin_versions
 from bazel_nix.lock import record
 from bazel_nix.starlark import call
@@ -96,6 +96,30 @@ class Recording:
             *self.targets,
         )
         return result.returncode == 0, result.stderr
+
+    def fetch_again(self, log: Path) -> None:
+        """Fetch the repositories that the log of the analysis is silent on.
+
+        Bazel fetches a repository that a flag is defined in before it
+        starts the log, so its downloads have no URL there.
+        """
+        seen = (self.work / "rules.log").read_bytes()
+        silent = [
+            entry.name
+            for entry in sorted(self.external().iterdir())
+            if entry.is_dir()
+            and entry.name != "_main"
+            and f"@@{entry.name}".encode() not in seen
+        ]
+        result = self.bazel(
+            "fetch",
+            "--force",
+            "--lockfile_mode=error",
+            f"--experimental_workspace_rules_log_file={log}",
+            *[f"--repo=@@{name}" for name in silent],
+        )
+        if result.returncode != 0:
+            print(result.stderr, file=sys.stderr)
 
     def external(self) -> Path:
         (directory,) = (self.work / "bazel").glob("*/external")
@@ -263,6 +287,15 @@ def run(args: argparse.Namespace) -> None:
     ok, log = recording.analyse()
     if not ok:
         sys.exit(log)
+    logs = [args.work / "rules.log"]
+    cache = args.work / "cache"
+    if set(unexplained(Path("MODULE.bazel.lock"), cache, logs)) - {
+        entry.name
+        for other in args.provided
+        for entry in (other / "content_addressable" / "sha256").iterdir()
+    }:
+        logs.append(args.work / "fetch.log")
+        recording.fetch_again(logs[-1])
     subprocess.run([*recording.root, "shutdown"], check=False)
 
     found = {
@@ -270,8 +303,8 @@ def run(args: argparse.Namespace) -> None:
         "moduleVersions": dict(sorted(recording.pins.items())),
         "downloads": downloads(
             Path("MODULE.bazel.lock"),
-            args.work / "cache",
-            args.work / "rules.log",
+            cache,
+            logs,
             args.provided,
         ),
     }

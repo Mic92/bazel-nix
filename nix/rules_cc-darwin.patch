@@ -1,8 +1,50 @@
+diff --git a/cc/private/toolchain/osx_cc_wrapper.sh.tpl b/cc/private/toolchain/osx_cc_wrapper.sh.tpl
+index 62f5ff6..5b3022b 100644
+--- a/cc/private/toolchain/osx_cc_wrapper.sh.tpl
++++ b/cc/private/toolchain/osx_cc_wrapper.sh.tpl
+@@ -130,7 +130,7 @@ get_otool_path() {
+ }
+ 
+ call_install_name() {
+-    $XCRUN install_name_tool -change "$(get_otool_path "$1")" \
++    %{install_name_tool} -change "$(get_otool_path "$1")" \
+         "@loader_path/$2/$3" "$OUTPUT"
+ }
+ 
 diff --git a/cc/private/toolchain/unix_cc_configure.bzl b/cc/private/toolchain/unix_cc_configure.bzl
-index 65ac6ce..438b802 100644
+index 65ac6ce..752f404 100644
 --- a/cc/private/toolchain/unix_cc_configure.bzl
 +++ b/cc/private/toolchain/unix_cc_configure.bzl
-@@ -656,6 +656,13 @@ def configure_unix_toolchain(repository_ctx, cpu_value, overridden_tools):
+@@ -296,6 +296,16 @@ def get_env(repository_ctx):
+       empty string or a list of exports in case we're running with homebrew. Don't ask me why.
+     """
+     env = repository_ctx.os.environ
++
++    # Bazel names the SDK of the host for the actions it takes to be
++    # Apple's. The compiler of nixpkgs goes by these two.
++    nixpkgs_sdk = [
++        "export %s='%s'" % (k, repository_ctx.getenv(k).replace("'", "'\\''"))
++        for k in ["SDKROOT", "DEVELOPER_DIR"]
++        if repository_ctx.getenv(k)
++    ]
++    if nixpkgs_sdk:
++        return "\n".join(nixpkgs_sdk)
+     if "HOMEBREW_RUBY_PATH" in env:
+         return "\n".join([
+             "export %s='%s'" % (k, env[k].replace("'", "'\\''"))
+@@ -506,6 +516,11 @@ def configure_unix_toolchain(repository_ctx, cpu_value, overridden_tools):
+         {
+             "%{cc}": escape_string(str(cc)),
+             "%{env}": escape_string(get_env(repository_ctx)),
++            # xcrun looks for it in Xcode, which the SDK of nixpkgs
++            # is not.
++            "%{install_name_tool}": escape_string(str(
++                repository_ctx.which("install_name_tool") or "$XCRUN install_name_tool",
++            )),
+         },
+     )
+     deps_scanner_wrapper_src = (
+@@ -656,6 +671,13 @@ def configure_unix_toolchain(repository_ctx, cpu_value, overridden_tools):
          (["/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"] if darwin else []),
      )
  
