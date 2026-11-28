@@ -1,5 +1,5 @@
 # Stand-ins for Bazel modules, made from the nixpkgs package of the same
-# library, one file each. A project lists the ones it wants in
+# library, one directory each. A project lists the ones it wants in
 # systemModules. Stand-ins they depend on follow by themselves.
 #
 # Every package a file takes can be replaced with override on this set.
@@ -47,33 +47,9 @@ let
         }
       )
     );
-  self = lib.mapAttrs call {
-    abseil-cpp = ./abseil-cpp.nix;
-    boringssl = ./boringssl.nix;
-    brotli = ./brotli.nix;
-    c-ares = ./c-ares.nix;
-    curl = ./curl.nix;
-    farmhash = ./farmhash.nix;
-    fmt = ./fmt.nix;
-    gflags = ./gflags.nix;
-    grpc = ./grpc.nix;
-    highway = ./highway.nix;
-    jsoncpp = ./jsoncpp.nix;
-    libmaxminddb = ./libmaxminddb.nix;
-    lz4 = ./lz4.nix;
-    msgpack-c = ./msgpack-c.nix;
-    nghttp2 = ./nghttp2.nix;
-    nlohmann_json = ./nlohmann_json.nix;
-    protobuf = ./protobuf.nix;
-    protoc-gen-validate = ./protoc-gen-validate.nix;
-    re2 = ./re2.nix;
-    rules_go = ./rules_go.nix;
-    snappy = ./snappy.nix;
-    spdlog = ./spdlog.nix;
-    xxhash = ./xxhash.nix;
-    yaml-cpp = ./yaml-cpp.nix;
-    zlib = ./zlib.nix;
-    zstd = ./zstd.nix;
-  };
+  # One directory for each, with package.nix in it.
+  self = lib.mapAttrs (name: _: call name (./. + "/${name}/package.nix")) (
+    lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./.)
+  );
 in
 self

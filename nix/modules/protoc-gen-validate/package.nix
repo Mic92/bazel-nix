@@ -18,9 +18,9 @@ mkBazelModule {
   # Projects pass their own re2 and protobuf, as the registry of Envoy
   # has it.
   prepare = ''
-    install -m644 ${./protoc-gen-validate/MODULE.bazel} MODULE.bazel
-    install -m644 ${./protoc-gen-validate/BUILD.bazel} BUILD.bazel
-    install -m644 ${./protoc-gen-validate/validate.BUILD.bazel} validate/BUILD
+    install -m644 ${./MODULE.bazel} MODULE.bazel
+    install -m644 ${./BUILD.bazel} BUILD.bazel
+    install -m644 ${./validate.BUILD.bazel} validate/BUILD
     sed -i \
       -e '/^load("@io_bazel_rules_go/d' \
       -e 's|^        \*\*kargs):|        re2 = None,\n        protobuf = None,\n        **kargs):|' \

@@ -40,13 +40,13 @@ mkBazelModule {
   ];
   prepare = ''
     find . \( -name BUILD -o -name BUILD.bazel \) -delete
-    install -m644 ${./grpc/MODULE.bazel} MODULE.bazel
-    install -m644 ${./grpc/BUILD.bazel} BUILD.bazel
-    install -m644 ${./grpc/compiler.BUILD.bazel} src/compiler/BUILD.bazel
+    install -m644 ${./MODULE.bazel} MODULE.bazel
+    install -m644 ${./BUILD.bazel} BUILD.bazel
+    install -m644 ${./compiler.BUILD.bazel} src/compiler/BUILD.bazel
     echo 'exports_files(glob(["*"]))' > bazel/BUILD.bazel
   ''
   + lib.optionalString (bazelPythonPackages != null) ''
     ln -s ${bazelPythonPackages.grpcio}/${bazelPythonPackages.python.sitePackages} src/python/grpcio/grpc/site-packages
-    install -m644 ${./grpc/python.BUILD.bazel} src/python/grpcio/grpc/BUILD.bazel
+    install -m644 ${./python.BUILD.bazel} src/python/grpcio/grpc/BUILD.bazel
   '';
 }

@@ -82,6 +82,6 @@ mkBazelModule {
   ''
   + lib.optionalString (bazelPythonPackages != null) ''
     ln -s ${bazelPythonPackages.protobuf}/${bazelPythonPackages.python.sitePackages} python/site-packages
-    install -m644 ${./protobuf/python.BUILD.bazel} python/BUILD.bazel
+    install -m644 ${./python.BUILD.bazel} python/BUILD.bazel
   '';
 }

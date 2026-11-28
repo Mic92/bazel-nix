@@ -5,9 +5,16 @@
 {
   runCommand,
 }:
-runCommand "bazel-module-rules_go-none" {
-  passthru = {
-    moduleName = "rules_go";
-    moduleDeps = [ ];
-  };
-} "cp -r ${./rules_go} $out"
+runCommand "bazel-module-rules_go-none"
+  {
+    passthru = {
+      moduleName = "rules_go";
+      moduleDeps = [ ];
+    };
+  }
+  "cp -r ${
+    builtins.path {
+      path = ./module;
+      name = "rules_go";
+    }
+  } $out"
