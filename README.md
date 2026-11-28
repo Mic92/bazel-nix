@@ -210,6 +210,25 @@ buildBazelPackage {
 }
 ```
 
+### CUDA
+
+The projects that use `rules_ml_toolchain` download the CUDA libraries
+unless they are told where each group is installed:
+
+```nix
+bazelFlags = [
+  "--config=cuda"
+  "--repo_env=HERMETIC_CUDA_VERSION=${cudaPackages.cudaMajorMinorVersion}"
+  "--repo_env=LOCAL_CUDA_PATH=${symlinkJoin { name = "cuda"; paths = [ /* cudaPackages.* */ ]; }}"
+  "--repo_env=LOCAL_CUDNN_PATH=${cudaPackages.cudnn}"
+];
+```
+
+[examples/jaxlib](examples/jaxlib/package.nix) builds the CUDA plugin of
+JAX this way when `cudaSupport` is set, with Clang compiling the CUDA
+sources. A build with other targets fetches other files, so it has a
+recording of its own in `examples/jaxlib/cuda`.
+
 Projects that build protobuf's or gRPC's Python modules get them from
 nixpkgs with `bazelModules.override { bazelPythonPackages = python312.pkgs; }`.
 

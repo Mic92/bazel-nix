@@ -1,6 +1,43 @@
 {
   "moduleLockOf": "x86_64-linux",
   "systems": {
+    "aarch64-darwin": {
+      "unusedModules": [
+        "abseil-py",
+        "aspect_bazel_lib",
+        "aspect_rules_esbuild",
+        "aspect_rules_js",
+        "aspect_rules_ts",
+        "buildozer",
+        "envoy_api",
+        "google_benchmark",
+        "googletest",
+        "gutil",
+        "or-tools",
+        "pybind11_abseil",
+        "pybind11_protobuf",
+        "rules_go",
+        "rules_nodejs",
+        "rules_swift",
+        "toml.bzl"
+      ],
+      "moduleVersions": {
+        "apple_support": "2.8.0",
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "flatbuffers": "25.9.23",
+        "package_metadata": "0.0.7",
+        "platforms": "1.1.0",
+        "pybind11_bazel": "3.0.0",
+        "rules_cc": "0.2.25",
+        "rules_java": "9.1.0",
+        "rules_license": "1.0.0",
+        "rules_pkg": "1.0.1",
+        "rules_proto": "7.1.0",
+        "rules_python": "2.2.0",
+        "rules_shell": "0.8.0"
+      }
+    },
     "x86_64-linux": {
       "unusedModules": [
         "abseil-py",
@@ -304,6 +341,16 @@
       ]
     },
     {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/dist.libuv.org/dist/v1.38.0/libuv-v1.38.0.tar.gz",
+      "mirrors": [
+        "https://dist.libuv.org/dist/v1.38.0/libuv-v1.38.0.tar.gz"
+      ],
+      "sha256": "71344f62c5020ed3643ad0bcba98ae4d7d6037285923c5416844d7c141a3ff93",
+      "systems": [
+        "aarch64-darwin"
+      ]
+    },
+    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz",
       "mirrors": [
         "https://github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz"
@@ -339,6 +386,16 @@
       "sha256": "cb485a0fe76dec243568ec6ce6c0b75e18909ed7df5459921b46eaada332fe8f"
     },
     {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz",
+      "mirrors": [
+        "https://github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz"
+      ],
+      "sha256": "18392cf0736e1d62ecbb8d695c31496b6507859e8c75541d7ad0ba092dc52115",
+      "systems": [
+        "aarch64-darwin"
+      ]
+    },
+    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/highwayhash/archive/c13d28517a4db259d738ea4886b1f00352a3cc33.tar.gz",
       "mirrors": [
         "https://github.com/google/highwayhash/archive/c13d28517a4db259d738ea4886b1f00352a3cc33.tar.gz"
@@ -371,7 +428,10 @@
       "mirrors": [
         "https://github.com/oneapi-src/oneDNN/archive/refs/tags/v3.12.3.tar.gz"
       ],
-      "sha256": "12d8551668515c64adae2b26e5ebeeefa48b1ad1035717fe8718fd702c5e066b"
+      "sha256": "12d8551668515c64adae2b26e5ebeeefa48b1ad1035717fe8718fd702c5e066b",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/openxla/shardy/archive/38ab99f4d252c59d491899a694fe8cbadfeccec3.zip",

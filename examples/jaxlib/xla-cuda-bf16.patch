@@ -1,0 +1,11 @@
+--- a/xla/stream_executor/cuda/buffer_debug_float_check_kernel_cuda.cu.cc
++++ b/xla/stream_executor/cuda/buffer_debug_float_check_kernel_cuda.cu.cc
+@@ -19,7 +19,8 @@
+ #include "Eigen/Core"
+ #include "absl/base/casts.h"
+ #include "third_party/gpus/cuda/include/cuda/atomic"
++#include "third_party/gpus/cuda/include/cuda_bf16.h"
+ #include "third_party/gpus/cuda/include/cuda_fp16.h"
+ #include "xla/stream_executor/cuda/cuda_platform_id.h"
+ #include "xla/stream_executor/gpu/buffer_debug_float_check_kernel.h"
+ #include "xla/stream_executor/gpu/gpu_kernel_registry.h"

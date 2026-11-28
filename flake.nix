@@ -32,6 +32,16 @@
           "protoc-gen-js"
           "verible"
         ] (name: bazelNix.callPackage ./examples/${name}/package.nix { })
+        // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+          jaxlib-cuda =
+            let
+              unfree = import nixpkgs {
+                inherit (pkgs.stdenv.hostPlatform) system;
+                config.allowUnfree = true;
+              };
+            in
+            (unfree.callPackage ./nix { }).callPackage ./examples/jaxlib/package.nix { cudaSupport = true; };
+        }
       );
 
       formatter = forAllSystems (

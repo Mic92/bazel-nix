@@ -1,0 +1,53 @@
+diff --git a/gpu/cuda/cuda_configure.bzl b/gpu/cuda/cuda_configure.bzl
+index 7a90f47..b2fabfd 100644
+--- a/gpu/cuda/cuda_configure.bzl
++++ b/gpu/cuda/cuda_configure.bzl
+@@ -270,27 +270,13 @@ def _get_cuda_ptx_version(cuda_version, clang_version):
+     cuda_version = ".".join(cuda_version.split(".")[:2])
+     clang_dict = PTX_VERSION_DICT["clang"]
+     cuda_dict = PTX_VERSION_DICT["cuda"]
+-    if clang_version not in clang_dict:
+-        _auto_configure_fail(
+-            ("The supported Clang versions are {supported_versions}. Please" +
+-             " add max PTX version supported by Clang major version={version}.")
+-                .format(
+-                supported_versions = clang_dict.keys(),
+-                version = clang_version,
+-            ),
+-        )
+-    if cuda_version not in cuda_dict:
+-        _auto_configure_fail(
+-            ("The supported CUDA versions are {supported_versions}. Please" +
+-             " add max PTX version supported by CUDA version={version}.")
+-                .format(
+-                supported_versions = cuda_dict.keys(),
+-                version = cuda_version,
+-            ),
+-        )
++    # nixpkgs can be ahead of these tables, which end with the newest
++    # version they know.
++    clang_ptx = clang_dict.get(clang_version) or clang_dict.values()[-1]
++    cuda_ptx = cuda_dict.get(cuda_version) or cuda_dict.values()[-1]
+     ptx_version = min(
+-        _ptx_version_to_int(clang_dict[clang_version]),
+-        _ptx_version_to_int(cuda_dict[cuda_version]),
++        _ptx_version_to_int(clang_ptx),
++        _ptx_version_to_int(cuda_ptx),
+     )
+ 
+     return ptx_version
+@@ -640,7 +626,13 @@ def _create_local_cuda_repository(repository_ctx):
+             "%{cuda_is_configured}": "True",
+             "%{cuda_extra_copts}": str(
+                 _create_cuda_ptx_copts_list(repository_ctx, cuda_config.cuda_version) +
+-                _create_cuda_copts_list(cuda_config.compute_capabilities),
++                _create_cuda_copts_list(cuda_config.compute_capabilities) +
++                # Where the compiler of nixpkgs finds CUDA.
++                [
++                    opt
++                    for opt in (get_host_environ(repository_ctx, "CLANG_CUDA_COPTS") or "").split(" ")
++                    if opt
++                ],
+             ),
+             "%{cuda_gpu_architectures}": str(cuda_config.compute_capabilities),
+             "%{cuda_version}": cuda_config.cuda_version,
