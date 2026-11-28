@@ -122,13 +122,21 @@ lib.extendMkDerivation {
           };
       cache = bazelRepositoryCache recorded.downloads;
 
-      # Stand-ins bring the stand-ins their headers need.
-      modules = map (item: item.module) (
-        builtins.genericClosure {
-          startSet = map toItem systemModules;
-          operator = item: map toItem item.module.moduleDeps;
-        }
-      );
+      # Stand-ins bring the stand-ins their headers need. One that the
+      # project lists stands for its module everywhere, also where
+      # another stand-in asks for the ready-made one.
+      modules =
+        let
+          names = map (module: module.moduleName) systemModules;
+        in
+        assert lib.assertMsg (lib.allUnique names)
+          "systemModules has two stand-ins for one module: ${toString names}";
+        map (item: item.module) (
+          builtins.genericClosure {
+            startSet = map toItem systemModules;
+            operator = item: map toItem item.module.moduleDeps;
+          }
+        );
       toItem = module: {
         key = module.moduleName;
         inherit module;
