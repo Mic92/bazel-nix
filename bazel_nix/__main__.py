@@ -3,11 +3,12 @@
 import argparse
 import sys
 
-from bazel_nix import build, edit, record, system_module
+from bazel_nix import build, edit, lock, record, system_module
 
 COMMANDS = {
     "build": build,
     "edit": edit,
+    "lock": lock,
     "record": record,
     "system-module": system_module,
 }

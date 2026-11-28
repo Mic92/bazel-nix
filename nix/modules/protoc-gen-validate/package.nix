@@ -7,6 +7,7 @@
 }:
 mkBazelModule {
   package = protoc-gen-validate;
+  inherit (protoc-gen-validate) src;
   binaries.protoc-gen-validate = lib.getExe' protoc-gen-validate "protoc-gen-validate";
   swapLibraries = false;
   # Works with the protobuf of the project as well as with a system module.

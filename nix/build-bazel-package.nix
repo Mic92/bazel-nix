@@ -42,6 +42,9 @@
 #                  repositories before the build, for what the rewriting
 #                  of interpreter lines misses. $bazelShell is a bash
 #                  with the tools on its PATH.
+#   cargoDeps      results of rustPlatform.fetchCargoVendor for the
+#                  Cargo.lock files that crate_universe reads. Their
+#                  crates stay out of the lock.
 #   recordedFiles  source files that the recording regenerates, such as
 #                  crate_universe's lock file when the Rust version
 #                  differs. Kept beside the lock and restored in the
@@ -55,9 +58,12 @@
   stdenv,
   bazel_8,
   bazelRepositoryCache,
+  bazelCrateCache,
+  symlinkJoin,
   bazelNixTooling,
   buildEnv,
   which,
+  cctools,
   unzip,
   zip,
   bash,
@@ -77,6 +83,7 @@ lib.extendMkDerivation {
     "dropExtensions"
     "dropToolchains"
     "recordedFiles"
+    "cargoDeps"
     "recordEnv"
     "toolPackages"
     "usedModules"
@@ -101,6 +108,7 @@ lib.extendMkDerivation {
       toolPackages ? [ ],
       usedModules ? [ ],
       fixFetched ? "",
+      cargoDeps ? [ ],
       extraUnusedModules ? [ ],
       bazel ? bazel_8,
       ...
@@ -110,16 +118,48 @@ lib.extendMkDerivation {
       # Written by the recording. Before the first one there is nothing
       # to fetch and nothing known to be unused.
       recordedFile = bazelLock + "/bazel-nix.lock.json";
-      recorded =
+      lock =
         if builtins.pathExists recordedFile then
           lib.importJSON recordedFile
         else
           {
+            systems = { };
             downloads = [ ];
-            moduleVersions = { };
-            unusedModules = extraUnusedModules;
           };
-      cache = bazelRepositoryCache recorded.downloads;
+      # A system without a recording takes that of another one, first
+      # of the same kernel. Often it fetches the same files.
+      system = stdenv.hostPlatform.system;
+      recordedSystem =
+        if lock.systems ? ${system} then
+          system
+        else
+          lib.findFirst (name: lib.hasSuffix stdenv.hostPlatform.parsed.kernel.name name) (lib.head (
+            lib.attrNames lock.systems ++ [ system ]
+          )) (lib.attrNames lock.systems);
+      recorded = {
+        moduleVersions = { };
+        unusedModules = extraUnusedModules;
+        moduleLock = { };
+      }
+      // lock.systems.${recordedSystem} or { }
+      // {
+        downloads = lib.filter (
+          file: lib.elem recordedSystem (file.systems or [ recordedSystem ])
+        ) lock.downloads;
+      };
+      crates = bazelCrateCache cargoDeps;
+      downloaded = bazelRepositoryCache recorded.downloads;
+      cache =
+        if cargoDeps == [ ] then
+          downloaded
+        else
+          symlinkJoin {
+            name = "bazel-repository-cache";
+            paths = [
+              downloaded
+              crates
+            ];
+          };
 
       # System modules bring the ones their headers need. One that the
       # project names replaces its module everywhere, also where another
@@ -134,6 +174,10 @@ lib.extendMkDerivation {
             operator = item: map toItem item.module.moduleDeps;
           }
         );
+      # System modules also replace repositories that projects define.
+      libraryPackages = lib.catAttrs "package" (
+        modules ++ lib.filter lib.isAttrs (lib.attrValues repositoryOverrides)
+      );
       toItem = module: {
         key = module.moduleName;
         inherit module;
@@ -192,6 +236,12 @@ lib.extendMkDerivation {
       '';
       # Bazel takes patches for a module from a package of the project.
       patchPackage = "bazel-nix-patches";
+      # Lets the toolchain that rules_cc configures stand in for the one
+      # made for Xcode: with Objective-C, and with the SDK of nixpkgs.
+      fetchedPatches = lib.zipAttrsWith (_: lib.concatLists) [
+        (lib.optionalAttrs stdenv.hostPlatform.isDarwin { rules_cc = [ ./rules_cc-darwin.patch ]; })
+        modulePatches
+      ];
       patchOverrides = lib.concatStrings (
         lib.mapAttrsToList (
           name: patches:
@@ -207,7 +257,7 @@ lib.extendMkDerivation {
                 },
             )
           ''
-        ) modulePatches
+        ) fetchedPatches
       );
 
       flags = lib.escapeShellArgs (
@@ -215,7 +265,13 @@ lib.extendMkDerivation {
         # System modules offer every library of their package. The toolchain
         # that Bazel configures turns --as-needed off, and puts these
         # options behind that.
-        ++ lib.optional (systemModules != { } && linkAsNeeded) "--repo_env=BAZEL_LINKOPTS=-Wl,--as-needed"
+        ++
+          lib.optional (systemModules != { } && linkAsNeeded)
+            "--repo_env=BAZEL_LINKOPTS=-Wl,${
+              if stdenv.hostPlatform.isDarwin then "-dead_strip_dylibs" else "--as-needed"
+            }"
+        # Bazel would target macOS 11, older than the libraries of nixpkgs.
+        ++ lib.optional stdenv.hostPlatform.isDarwin "--macos_minimum_os=${stdenv.hostPlatform.darwinMinVersion}"
         ++ finalAttrs.bazelFlags
         ++ finalAttrs.bazelTargets
       );
@@ -227,7 +283,8 @@ lib.extendMkDerivation {
         export HOME=$NIX_BUILD_TOP/home USER=nix
         mkdir -p $HOME
         bazelArgs=(--curses=no "--jobs=$NIX_BUILD_CORES")
-        for name in ''${!NIX_@}; do
+        # On macOS it compiles against the SDK that these two name.
+        for name in ''${!NIX_@} ''${SDKROOT:+SDKROOT} ''${DEVELOPER_DIR:+DEVELOPER_DIR}; do
           bazelArgs+=("--action_env=$name" "--host_action_env=$name")
         done
       '';
@@ -249,9 +306,13 @@ lib.extendMkDerivation {
     {
       inherit bazelTargets bazelFlags;
 
-      nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [
-        bazel
-      ];
+      nativeBuildInputs =
+        (args.nativeBuildInputs or [ ])
+        ++ [
+          bazel
+        ]
+        # The toolchain Bazel configures on macOS archives with libtool.
+        ++ lib.optional stdenv.hostPlatform.isDarwin cctools;
 
       # A configure script beside Bazel files is not for this build.
       dontConfigure = args.dontConfigure or true;
@@ -261,11 +322,11 @@ lib.extendMkDerivation {
       # removes the directories a file has no use for.
       preFixup =
         (args.preFixup or "")
-        + lib.optionalString (modules != [ ]) ''
+        + lib.optionalString (libraryPackages != [ ] && stdenv.hostPlatform.isElf) ''
           for output in $(getAllOutputNames); do
             find "''${!output}" -type f -print0 | while IFS= read -r -d "" file; do
               if isELF "$file" && patchelf --print-needed "$file" > /dev/null 2>&1; then
-                patchelf --add-rpath ${lib.makeLibraryPath (lib.catAttrs "package" modules)} "$file"
+                patchelf --add-rpath ${lib.makeLibraryPath libraryPackages} "$file"
               fi
             done
           done
@@ -290,7 +351,7 @@ lib.extendMkDerivation {
         }
       ''
       + (args.postPatch or "")
-      + lib.optionalString (modulePatches != { }) ''
+      + lib.optionalString (fetchedPatches != { }) ''
         mkdir ${patchPackage}
         touch ${patchPackage}/BUILD.bazel
         ${lib.concatStrings (
@@ -299,12 +360,16 @@ lib.extendMkDerivation {
             lib.concatImapStrings (index: patch: ''
               cp ${patch} ${patchPackage}/${lib.escapeShellArg "${name}-${toString (index - 1)}.patch"}
             '') patches
-          ) modulePatches
+          ) fetchedPatches
         )}
         cat ${writeText "module-patches.bazel" patchOverrides} >> MODULE.bazel
       ''
       + lib.optionalString (builtins.pathExists lockFile) ''
         cp ${lockFile} MODULE.bazel.lock
+      ''
+      + lib.optionalString (recorded.moduleLock != { }) ''
+        chmod u+w MODULE.bazel.lock
+        ${run "lock"} --system ${recordedSystem} ${recordedFile} MODULE.bazel.lock
       ''
       + lib.concatMapStrings (
         file:
@@ -376,13 +441,14 @@ lib.extendMkDerivation {
             lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}\n") recordEnv
           )}
           ${run "record"} \
-            --work "$work" --output "$target" "''${fresh[@]}" \
+            --work "$work" --output "$target" --system ${system} "''${fresh[@]}" \
             ${
               lib.escapeShellArgs (
                 map (name: "--target=${name}") finalAttrs.bazelTargets
                 ++ map (name: "--keep=${name}") usedModules
                 ++ map (name: "--add=${name}") extraUnusedModules
                 ++ map (name: "--file=${name}") recordedFiles
+                ++ lib.optional (cargoDeps != [ ]) "--provided=${crates}"
               )
             } \
             -- "''${bazelArgs[@]}" ${lib.escapeShellArgs (fixedOverrides ++ finalAttrs.bazelFlags)}

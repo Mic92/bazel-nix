@@ -1,0 +1,40 @@
+diff --git a/cc/private/toolchain/unix_cc_configure.bzl b/cc/private/toolchain/unix_cc_configure.bzl
+index 65ac6ce..438b802 100644
+--- a/cc/private/toolchain/unix_cc_configure.bzl
++++ b/cc/private/toolchain/unix_cc_configure.bzl
+@@ -656,6 +656,13 @@ def configure_unix_toolchain(repository_ctx, cpu_value, overridden_tools):
+         (["/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"] if darwin else []),
+     )
+ 
++    # Clang reads the settings of the SDK it compiles against, and the
++    # one of nixpkgs is in the store.
++    builtin_include_directories = _uniq(
++        builtin_include_directories +
++        ([repository_ctx.getenv("SDKROOT")] if repository_ctx.getenv("SDKROOT") else []),
++    )
++
+     generate_modulemap = is_clang
+     if generate_modulemap:
+         repository_ctx.file("module.modulemap", _generate_system_module_map(
+diff --git a/cc/private/toolchain/unix_cc_toolchain_config.bzl b/cc/private/toolchain/unix_cc_toolchain_config.bzl
+index 4724887..b44b1fd 100644
+--- a/cc/private/toolchain/unix_cc_toolchain_config.bzl
++++ b/cc/private/toolchain/unix_cc_toolchain_config.bzl
+@@ -301,6 +301,17 @@ def _impl(ctx):
+         )
+         action_configs.append(llvm_profdata_action)
+ 
++    # The compiler of nixpkgs compiles Objective-C too, which Bazel only
++    # expects from a toolchain made for Xcode.
++    objc_compiler = ctx.attr.tool_paths.get("gcc")
++    if objc_compiler:
++        for objc_action in [ACTION_NAMES.objc_compile, ACTION_NAMES.objcpp_compile]:
++            action_configs.append(action_config(
++                action_name = objc_action,
++                enabled = True,
++                tools = [tool(path = objc_compiler)],
++            ))
++
+     objcopy = ctx.attr.tool_paths.get("objcopy")
+     if objcopy:
+         objcopy_action = action_config(

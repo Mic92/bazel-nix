@@ -4,6 +4,5 @@
 }:
 mkBazelModule {
   package = jsoncpp;
-  targets = [ "//:jsoncpp" ];
   libraries = [ "jsoncpp" ];
 }

@@ -4,6 +4,7 @@
 }:
 mkBazelModule {
   package = boringssl;
+  inherit (boringssl) src;
   libraries = [
     "ssl"
     "crypto"

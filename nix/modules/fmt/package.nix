@@ -4,6 +4,5 @@
 }:
 mkBazelModule {
   package = fmt;
-  targets = [ "//:fmt" ];
   libraries = [ "fmt" ];
 }

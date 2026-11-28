@@ -16,6 +16,9 @@ lib.makeScope newScope (self: {
   # Replacements for downloaded SDKs, for repositoryOverrides.
   bazelToolchainRepos = self.callPackage ./toolchain-repos.nix { };
 
+  # A --repository_cache directory from the crates of fetchCargoVendor.
+  bazelCrateCache = self.callPackage ./crate-cache.nix { };
+
   # A --repository_cache directory from the downloads of a recording.
   bazelRepositoryCache = self.callPackage ./repository-cache.nix { };
 })

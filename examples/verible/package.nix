@@ -38,6 +38,7 @@ buildBazelPackage {
       nlohmann_json
       protobuf
       re2
+      rules_flex
       zlib
       ;
   };

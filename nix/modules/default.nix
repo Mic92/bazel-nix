@@ -1,5 +1,5 @@
 # System modules, made from the nixpkgs package of the same
-# library, one directory each. A project lists the ones it wants in
+# library. A project lists the ones it wants in
 # systemModules. System modules they depend on follow by themselves.
 #
 # Every package a file takes can be replaced with override on this set.
@@ -36,20 +36,23 @@ let
     re2 = re2';
     grpc = grpc';
     bazelModules = self;
+    sourceFile = callPackage ./source-file.nix { };
   };
-  call =
-    name: file:
-    callPackage file (
-      lib.intersectAttrs (lib.functionArgs (import file)) (
-        given
-        // {
-          mkBazelModule = args: mkBazelModule ({ patches = modulePatches.${name} or [ ]; } // args);
-        }
-      )
+  callFile =
+    file: extra:
+    callPackage file (lib.intersectAttrs (lib.functionArgs (import file)) (given // extra));
+  module =
+    name: args:
+    mkBazelModule (
+      {
+        inherit name;
+        patches = modulePatches.${name} or [ ];
+      }
+      // args
     );
   # One directory for each, with package.nix in it.
-  self = lib.mapAttrs (name: _: call name (./. + "/${name}/package.nix")) (
-    lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./.)
-  );
+  self = lib.mapAttrs (
+    name: _: callFile (./. + "/${name}/package.nix") { mkBazelModule = module name; }
+  ) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./.));
 in
 self

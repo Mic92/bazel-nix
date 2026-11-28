@@ -20,12 +20,23 @@ ALWAYS = ["rules_cc", "bazel_skylib", "platforms"]
 TEMPLATES = Path(__file__).parent
 
 
+# ELF and Mach-O.
+SHARED = (".so", ".dylib")
+
+
+def shared_library(directory: Path, name: str) -> str | None:
+    for suffix in SHARED:
+        if (directory / f"lib{name}{suffix}").exists():
+            return f"lib/lib{name}{suffix}"
+    return None
+
+
 def libraries(directory: Path, patterns: list[str]) -> list[str]:
     return sorted(
         {
             path.name.removeprefix("lib").split(".")[0]
             for pattern in patterns
-            for suffix in (".so", ".a")
+            for suffix in (*SHARED, ".a")
             for path in directory.glob(f"lib{pattern}{suffix}")
         }
     )
@@ -64,12 +75,15 @@ def arguments(parser: argparse.ArgumentParser) -> None:
         metavar="TARGET=PATH",
         help="installed program replacing a cc_binary of that name",
     )
-    parser.add_argument("--name", help="name of the module, with --target")
+    parser.add_argument(
+        "--name",
+        help="name of the module, when the source has no Bazel files; the source directory then starts empty",
+    )
     parser.add_argument(
         "--target",
         action="append",
         default=[],
-        help="label of a library, when the source has no Bazel files; the source directory then starts empty",
+        help="label of a further target, with --name",
     )
     parser.add_argument(
         "--file",
@@ -114,19 +128,22 @@ def arguments(parser: argparse.ArgumentParser) -> None:
 def run(args: argparse.Namespace) -> int:
 
     source: Path = args.source
-    if args.target:
-        # The source has no usable Bazel files, so the targets are listed.
-        packages: dict[str, list[str]] = {}
+    names = libraries(args.lib, args.library) if args.lib else []
+    if args.name:
+        # No source with Bazel files: the targets are named after the
+        # module and its libraries, besides the ones listed.
+        packages: dict[str, list[str]] = {"": sorted({args.name, *names})}
         files: dict[str, dict[str, str]] = {}
         for label in args.target:
             package, _, name = label.removeprefix("//").partition(":")
-            packages.setdefault(package, []).append(name)
+            if name not in packages.setdefault(package, []):
+                packages[package].append(name)
         for item in args.file:
             label, _, path = item.partition("=")
             package, _, name = label.removeprefix("//").partition(":")
             packages.setdefault(package, [])
             files.setdefault(package, {})[name] = path
-        for package, names in packages.items():
+        for package, targets in packages.items():
             (source / package).mkdir(parents=True, exist_ok=True)
             offered = files.get(package, {})
             for name, path in offered.items():
@@ -135,8 +152,17 @@ def run(args: argparse.Namespace) -> int:
                 TEMPLATES / "listed.BUILD.bazel", source / package / "BUILD.bazel"
             )
             (source / package / "listed.bzl").write_text(
-                constants(LIBRARIES=names, FILES=list(offered))
+                constants(LIBRARIES=targets, FILES=list(offered))
             )
+        # For a repository that forwards to this module.
+        (source / "aliases.bzl").write_text(
+            constants(
+                ALIASES={
+                    name: f"@@{args.name}+//:{name}"
+                    for name in [*packages[""], *files.get("", {})]
+                }
+            )
+        )
         # Module resolution takes the highest version asked for, and gives
         # system modules whatever version they are.
         (source / "MODULE.bazel").write_text(
@@ -178,15 +204,13 @@ def run(args: argparse.Namespace) -> int:
         target, _, path = item.partition("=")
         binaries[target] = target
         (package / "bin" / target).symlink_to(path)
-    names = libraries(args.lib, args.library) if args.lib else []
     if args.lib:
         (package / "lib").symlink_to(args.lib)
     # Installed libraries need not follow the targets one to one, so every
     # target offers all of them, and the build links with --as-needed.
-    shared = [
-        f"lib/lib{name}.so" for name in names if (args.lib / f"lib{name}.so").exists()
-    ]
-    static = [name for name in names if not (args.lib / f"lib{name}.so").exists()]
+    found = {name: shared_library(args.lib, name) for name in names}
+    shared = [path for path in found.values() if path]
+    static = [name for name, path in found.items() if not path]
     options = [
         f"-Wl,-rpath,{args.lib}",
         *([f"-L{args.lib}"] if static else []),

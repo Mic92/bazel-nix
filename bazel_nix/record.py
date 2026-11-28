@@ -18,6 +18,7 @@ from pathlib import Path
 
 from bazel_nix.downloads import downloads
 from bazel_nix.edit import pin_versions
+from bazel_nix.lock import record
 from bazel_nix.starlark import call
 
 NONEXISTENT = re.compile(r"overrides on nonexistent module\(s\): ([^\n]*)")
@@ -217,6 +218,7 @@ class Recording:
 def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="directory")
+    parser.add_argument("--system", required=True, help="what the build is for")
     parser.add_argument("--target", action="append", default=[])
     parser.add_argument(
         "--add", action="append", default=[], help="module to empty in any case"
@@ -226,6 +228,13 @@ def arguments(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument(
         "--file", action="append", default=[], help="file the analysis rewrites"
+    )
+    parser.add_argument(
+        "--provided",
+        action="append",
+        type=Path,
+        default=[],
+        help="repository cache whose files the build has without the lock",
     )
     parser.add_argument(
         "--fresh",
@@ -241,7 +250,10 @@ def run(args: argparse.Namespace) -> None:
     lock = args.output / LOCK
     if lock.exists() and not args.fresh:
         # The list of the last recording is the starting point.
-        recording.unused |= set(json.loads(lock.read_text())["unusedModules"])
+        systems = json.loads(lock.read_text())["systems"]
+        # Another system's list is a better start than none.
+        known = systems.get(args.system) or next(iter(systems.values()), {})
+        recording.unused |= set(known.get("unusedModules", []))
     recording.settle()
     # Reading fewer versions can take modules out of the graph.
     recording.pin(recording.versions())
@@ -253,15 +265,26 @@ def run(args: argparse.Namespace) -> None:
         sys.exit(log)
     subprocess.run([*recording.root, "shutdown"], check=False)
 
-    recorded = {
+    found = {
         "unusedModules": sorted(recording.unused - recording.gone - recording.keep),
         "moduleVersions": dict(sorted(recording.pins.items())),
         "downloads": downloads(
-            Path("MODULE.bazel.lock"), args.work / "cache", args.work / "rules.log"
+            Path("MODULE.bazel.lock"),
+            args.work / "cache",
+            args.work / "rules.log",
+            args.provided,
         ),
     }
+    module_lock = args.output / "MODULE.bazel.lock"
+    recorded, base = record(
+        json.loads(lock.read_text()) if lock.exists() else None,
+        json.loads(module_lock.read_text()) if module_lock.exists() else None,
+        args.system,
+        found,
+        json.loads(Path("MODULE.bazel.lock").read_text()),
+    )
     lock.write_text(json.dumps(recorded, indent=2) + "\n")
-    shutil.copy("MODULE.bazel.lock", args.output / "MODULE.bazel.lock")
+    module_lock.write_text(json.dumps(base, indent=2) + "\n")
     for name in args.file:
         destination = args.output / "files" / name
         destination.parent.mkdir(parents=True, exist_ok=True)

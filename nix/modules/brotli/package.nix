@@ -1,13 +1,10 @@
 {
   mkBazelModule,
+  sourceFile,
   brotli,
 }:
 mkBazelModule {
   package = brotli;
-  targets = [
-    "//:brotlicommon"
-    "//:brotlidec"
-    "//:brotlienc"
-  ];
+  files."//:LICENSE" = sourceFile brotli "LICENSE";
   libraries = [ "brotli*" ];
 }

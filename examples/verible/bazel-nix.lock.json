@@ -1,25 +1,29 @@
 {
-  "unusedModules": [
-    "bant",
-    "buildozer",
-    "googletest",
-    "rules_bison",
-    "rules_m4",
-    "rules_pkg",
-    "rules_proto",
-    "stardoc"
-  ],
-  "moduleVersions": {
-    "bazel_features": "1.50.0",
-    "bazel_skylib": "1.9.2",
-    "package_metadata": "0.0.3",
-    "platforms": "1.1.0",
-    "rules_cc": "0.2.22",
-    "rules_flex": "0.4.1",
-    "rules_java": "8.14.0",
-    "rules_license": "1.0.0",
-    "rules_python": "1.7.0",
-    "rules_shell": "0.8.0"
+  "moduleLockOf": "x86_64-linux",
+  "systems": {
+    "x86_64-linux": {
+      "unusedModules": [
+        "bant",
+        "buildozer",
+        "googletest",
+        "rules_bison",
+        "rules_m4",
+        "rules_pkg",
+        "rules_proto",
+        "stardoc"
+      ],
+      "moduleVersions": {
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "package_metadata": "0.0.3",
+        "platforms": "1.1.0",
+        "rules_cc": "0.2.22",
+        "rules_java": "8.14.0",
+        "rules_license": "1.0.0",
+        "rules_python": "1.7.0",
+        "rules_shell": "0.8.0"
+      }
+    }
   },
   "downloads": [
     {
@@ -73,14 +77,6 @@
     {
       "url": "https://bcr.bazel.build/modules/rules_cc/0.2.22/source.json",
       "sha256": "b2d6d6f9c332ce269ad75b89c6f3168d809a66173c9040210fb9bcc733ab42fa"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/rules_flex/0.4.1/MODULE.bazel",
-      "sha256": "f3d0e224cdce177fdc17ae8cbae9c7bd7010149b9a9482897d289090b9e78034"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/rules_flex/0.4.1/source.json",
-      "sha256": "09c7de298925d653c98fa242ca490a991703bcfe1da8c4c75432d51c4803e3be"
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_java/8.14.0/MODULE.bazel",
@@ -184,17 +180,6 @@
       "ids": [
         "id-6c4d1bc143996634cd77343420dfa2435acc7ec5d5d62f97d8da70d68c5d4aa1"
       ]
-    },
-    {
-      "url": "https://github.com/jmillikin/rules_flex/releases/download/v0.4.1/rules_flex-v0.4.1.tar.xz",
-      "sha256": "a96d9ce74f723af8570742767772ab8cd2dbdb00df8661899de702fd09807eb8",
-      "ids": [
-        "id-693dc667ddb1cda437982673f55e9fd6056620faafdfdf620352b04976a515c3"
-      ]
-    },
-    {
-      "url": "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz",
-      "sha256": "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
     }
   ]
 }

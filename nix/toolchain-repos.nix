@@ -12,7 +12,11 @@
   zlib,
 }:
 let
-  triple = "${stdenv.hostPlatform.parsed.cpu.name}-unknown-linux-gnu";
+  inherit (stdenv.hostPlatform) isDarwin;
+  cpu = stdenv.hostPlatform.parsed.cpu.name;
+  # The names rule sets give the platform in their repositories.
+  triple = if isDarwin then "${cpu}-apple-darwin" else "${cpu}-unknown-linux-gnu";
+  os = if isDarwin then "macos" else "linux";
   javaSuffix = lib.optionalString stdenv.hostPlatform.isAarch64 "_aarch64";
 in
 rec {
@@ -25,10 +29,7 @@ rec {
       name = "bazel-repo-${name}";
       inherit src;
       sourceRoot = ".";
-      nativeBuildInputs = [
-        autoPatchelfHook
-        unzip
-      ];
+      nativeBuildInputs = [ unzip ] ++ lib.optional stdenv.hostPlatform.isElf autoPatchelfHook;
       buildInputs = [
         stdenv.cc.cc.lib
         zlib
@@ -46,7 +47,7 @@ rec {
   # repositoryOverrides making rules_java use a JDK of nixpkgs where it
   # would download the remote JDK of that major version.
   jdkOverrides = jdk: {
-    "rules_java++toolchains+remotejdk${lib.versions.major jdk.version}_linux${javaSuffix}" =
+    "rules_java++toolchains+remotejdk${lib.versions.major jdk.version}_${os}${javaSuffix}" =
       jdkRuntime jdk;
   };
 
@@ -65,8 +66,7 @@ rec {
       repo = rustToolchain rust;
     in
     {
-      "rules_rust++rust+rust_linux_${stdenv.hostPlatform.parsed.cpu.name}__${triple}__stable_tools" =
-        repo;
+      "rules_rust++rust+rust_${os}_${cpu}__${triple}__stable_tools" = repo;
       "rules_rust++rust_host_tools+rust_host_tools" = repo;
     };
 

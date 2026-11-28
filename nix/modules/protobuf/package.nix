@@ -7,6 +7,7 @@
 }:
 mkBazelModule {
   package = protobuf;
+  inherit (protobuf) src;
   libraries = [
     "protobuf"
     "protoc"
@@ -55,7 +56,7 @@ mkBazelModule {
   prepare = ''
     # The installed library holds the code of the well-known types.
     # Generated again it would be linked a second time, against
-    # symbols the shared library keeps to itbazelModules.
+    # symbols the shared library keeps to itself.
     buildozer \
       'remove plugin' 'remove plugin_format_flag' \
       'add blacklisted_protos ${

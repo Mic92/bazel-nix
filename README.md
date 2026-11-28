@@ -53,12 +53,15 @@ systemModules = {
   # Your own, for a library that nix/modules lacks.
   libuv = mkBazelModule {
     package = libuv;
-    # The source of libuv has no Bazel files, so the labels are listed.
-    targets = [ "//:libuv" ];
     libraries = [ "uv" ];
   };
 };
 ```
+
+Without further arguments a system module has a target for its name and
+for each of its libraries, here `//:libuv` and `//:uv`. `targets` adds
+names, and `src` keeps the Bazel files of the source for projects that
+load `.bzl` files or generate code with them.
 
 [nix/modules](nix/modules) has more examples, and
 [nix/mk-bazel-module.nix](nix/mk-bazel-module.nix) describes all arguments.
@@ -225,9 +228,14 @@ analysis phase with network access, and writes `MODULE.bazel.lock` and
 
 ```json
 {
-  "unusedModules": ["googletest", "rules_pkg", "stardoc"],
-  "moduleVersions": {
-    "bazel_skylib": "1.9.2"
+  "moduleLockOf": "x86_64-linux",
+  "systems": {
+    "x86_64-linux": {
+      "unusedModules": ["googletest", "rules_pkg", "stardoc"],
+      "moduleVersions": {
+        "bazel_skylib": "1.9.2"
+      }
+    }
   },
   "downloads": [
     {
@@ -244,6 +252,22 @@ analysis phase with network access, and writes `MODULE.bazel.lock` and
 - `moduleVersions` are pinned in the build, so Bazel reads one version's
   registry files per module.
 
+A recording on another system adds to the same two files. A download that
+only some systems fetch names them:
+
+```json
+{
+  "url": "https://gitlab.arm.com/kleidi/kleidiai/-/archive/0ec849c4.zip",
+  "sha256": "…",
+  "systems": ["aarch64-darwin"]
+}
+```
+
+`MODULE.bazel.lock` belongs to the system in `moduleLockOf`. The entries
+that differ on another system are kept under its name as `moduleLock`. A
+system without a recording builds with that of another one, which works
+where the nixpkgs toolchains leave nothing platform specific to fetch.
+
 A recording starts from the previous `unusedModules`. After an update that
 needs one of them, start from scratch:
 
@@ -256,6 +280,19 @@ files and keeps them beside the lock:
 ```nix
 recordedFiles = [ "Cargo.Bazel.envoy.lock" ];
 recordEnv.CARGO_BAZEL_REPIN = "true";
+```
+
+crate_universe downloads each crate of a `Cargo.lock` by itself. The
+fetcher of nixpkgs gets the same files with one hash, and they stay out
+of the lock:
+
+```nix
+cargoDeps = [
+  (rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-Pl5FkT/g1GSnNOZqrUYvXPowD86KpDPVUapQvjblVfk=";
+  })
+];
 ```
 
 ## Compared to `buildBazelPackage` in nixpkgs
@@ -272,12 +309,12 @@ What Bazel downloads for the same targets, without and with bazel-nix:
 | project | plain Bazel | bazel-nix | taken from nixpkgs |
 |---|---|---|---|
 | bant | 200 files | 32 files | 3 libraries |
-| Envoy | 1,272 files | 494 files | 16 libraries, JDK, Python, Rust, sysroot |
-| jaxlib | 710 files | 75 files | 10 libraries, Python packages |
+| Envoy | 1,272 files | 327 files | 20 libraries, 143 crates, JDK, Python, Rust, sysroot |
+| jaxlib | 710 files | 70 files | 17 libraries, Python packages |
 
 Fewer downloads also mean less to build. Envoy goes from 10,086 build
-actions to 8,159, and its `MODULE.bazel.lock` from 191 KB to 47 KB.
-TensorFlow was only built with bazel-nix and records 131 files.
+actions to 7,991, and its `MODULE.bazel.lock` from 191 KB to 45 KB.
+TensorFlow was only built with bazel-nix and records 96 files.
 
 ## Limitations
 
@@ -286,5 +323,9 @@ TensorFlow was only built with bazel-nix and records 131 files.
 - Go is unsupported. `bazelModules.rules_go` turns the Go rules into
   no-ops, which is enough for dependencies that ship Go libraries beside
   the C++ ones a project uses.
-- A recording is valid for the platform it ran on. Only x86_64-linux is
-  tested.
+- The small examples build on x86_64-linux, aarch64-linux and
+  aarch64-darwin, and TensorFlow Lite on x86_64-linux and aarch64-darwin.
+  Envoy, jaxlib and TensorFlow are only built on x86_64-linux.
+- On macOS the toolchain is the one `rules_cc` configures, patched to
+  compile Objective-C with the compiler of nixpkgs. Projects that need
+  the rules of `apple_support` for more than that are untested.

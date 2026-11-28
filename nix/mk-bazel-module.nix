@@ -8,6 +8,7 @@
 {
   lib,
   stdenvNoCC,
+  runCommand,
   bazel-buildtools,
   bazelNixTooling,
 }:
@@ -15,14 +16,15 @@
   package,
   # Name of the Bazel module to replace.
   name ? package.pname,
-  # Source with the Bazel files of the module. Its version should be the
-  # one of the package, since generated code and headers have to agree.
-  src ? package.src,
-  # Labels of the libraries, for a source without usable Bazel files. The
-  # source is then left out.
+  # Source with the Bazel files of the module, for projects that use
+  # more of it than libraries. Its version should be the one of the
+  # package, since generated code and headers have to agree. Without
+  # one the module has a target for its name and for each library.
+  src ? null,
+  # Labels of further targets, for a module without source.
   targets ? [ ],
-  # Label -> file, for files that projects take from a source left out,
-  # such as the licence they ship.
+  # Label -> file, for files that projects take from a module without
+  # source, such as the licence they ship.
   files ? { },
   # Installed libraries to link, as names or patterns like "absl_*".
   libraries ? [ ],
@@ -54,10 +56,10 @@
 let
   flag = option: value: "${option} ${lib.escapeShellArg value}";
 in
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation (finalAttrs: {
   name = "bazel-module-${name}-${package.version}";
-  src = if targets == [ ] then src else null;
-  dontUnpack = targets != [ ];
+  inherit src;
+  dontUnpack = src == null;
   nativeBuildInputs = [
     bazelNixTooling
     bazel-buildtools
@@ -70,7 +72,7 @@ stdenvNoCC.mkDerivation {
     ${prepare}
     bazel-nix system-module \
       --source . \
-      ${lib.optionalString (targets != [ ]) (flag "--name" name)} \
+      ${lib.optionalString (src == null) (flag "--name" name)} \
       ${
         if swapLibraries then
           "--include ${lib.getDev package}/include --lib ${lib.getLib package}/lib"
@@ -94,5 +96,14 @@ stdenvNoCC.mkDerivation {
     moduleName = name;
     moduleDeps = deps;
     inherit package;
+    # A repository whose targets are the ones of this module, for a
+    # project that has the library both as a module and as a repository
+    # of its own. Bazel refuses to link one library from two places.
+    alias = runCommand "bazel-repo-${name}-alias" { } ''
+      mkdir $out
+      touch $out/REPO.bazel
+      cp ${./alias.BUILD.bazel} $out/BUILD.bazel
+      cp ${finalAttrs.finalPackage}/aliases.bzl $out/aliases.bzl
+    '';
   };
-}
+})

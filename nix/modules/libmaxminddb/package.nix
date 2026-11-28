@@ -4,6 +4,5 @@
 }:
 mkBazelModule {
   package = libmaxminddb;
-  targets = [ "//:libmaxminddb" ];
   libraries = [ "maxminddb" ];
 }

@@ -147,9 +147,19 @@ def is_metadata(path: Path) -> bool:
         return False
 
 
-def downloads(lockfile: Path, cache: Path, rules_log: Path | None) -> list[dict]:
-    """The files of a repository cache with where each came from."""
+def downloads(
+    lockfile: Path, cache: Path, rules_log: Path | None, provided: list[Path]
+) -> list[dict]:
+    """The files of a repository cache with where each came from.
+
+    Files that one of the provided caches has are left out.
+    """
     store = cache / "content_addressable" / "sha256"
+    given = {
+        entry.name
+        for other in provided
+        for entry in (other / "content_addressable" / "sha256").iterdir()
+    }
     known = {
         digest: [url]
         for digest, url in origins(json.loads(lockfile.read_text()), store).items()
@@ -161,6 +171,8 @@ def downloads(lockfile: Path, cache: Path, rules_log: Path | None) -> list[dict]
     files: list[dict] = []
     unknown: list[str] = []
     for entry in sorted(store.iterdir()):
+        if entry.name in given:
+            continue
         urls = known.get(entry.name)
         if urls is None:
             if not is_metadata(entry / "file"):
@@ -181,6 +193,9 @@ def downloads(lockfile: Path, cache: Path, rules_log: Path | None) -> list[dict]
             )
     files.sort(key=lambda item: item["url"])
     print(f"{len(files)} files", file=sys.stderr)
+    if given:
+        taken = len(given & {entry.name for entry in store.iterdir()})
+        print(f"{taken} more are provided", file=sys.stderr)
     if unknown:
         # Such a download has no checksum, so Bazel cannot take it from a
         # cache. A build only works if it does not ask for it again, which

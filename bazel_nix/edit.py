@@ -150,6 +150,15 @@ def pin_versions(root: Path, versions: dict[str, str]) -> None:
     ]
     with (root / "MODULE.bazel").open("a") as file:
         file.write("\n" + "".join(lines))
+    # An override that only patches leaves the version open.
+    for row in buildozer(
+        root,
+        ["print startline module_name version"],
+        [f"{MODULE}:%single_version_override"],
+    ):
+        line, name, version = row.split()
+        if version == "(missing)" and name in versions:
+            buildozer(root, [f"set version {versions[name]}"], [f"{MODULE}:%{line}"])
 
 
 def swap_cc_rules(root: Path, path: str) -> None:

@@ -1,22 +1,27 @@
 {
-  "unusedModules": [
-    "apple_support",
-    "buildozer",
-    "rules_proto",
-    "stardoc",
-    "zlib"
-  ],
-  "moduleVersions": {
-    "bazel_features": "1.50.0",
-    "bazel_skylib": "1.9.2",
-    "package_metadata": "0.0.3",
-    "platforms": "1.1.0",
-    "rules_cc": "0.2.22",
-    "rules_java": "8.14.0",
-    "rules_license": "1.0.0",
-    "rules_pkg": "1.0.1",
-    "rules_python": "1.7.0",
-    "rules_shell": "0.6.1"
+  "moduleLockOf": "x86_64-linux",
+  "systems": {
+    "x86_64-linux": {
+      "unusedModules": [
+        "apple_support",
+        "buildozer",
+        "rules_proto",
+        "stardoc",
+        "zlib"
+      ],
+      "moduleVersions": {
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "package_metadata": "0.0.3",
+        "platforms": "1.1.0",
+        "rules_cc": "0.2.22",
+        "rules_java": "8.14.0",
+        "rules_license": "1.0.0",
+        "rules_pkg": "1.0.1",
+        "rules_python": "1.7.0",
+        "rules_shell": "0.6.1"
+      }
+    }
   },
   "downloads": [
     {
