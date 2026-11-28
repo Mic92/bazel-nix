@@ -1,0 +1,206 @@
+# TensorFlow with XLA, for the CPU.
+{
+  lib,
+  buildBazelPackage,
+  bazelModules,
+  abseil-cpp,
+  protobuf,
+  bazelToolchainRepos,
+  llvmPackages_latest,
+  python312,
+  unzip,
+  runCommand,
+  patchutils,
+  fetchFromGitHub,
+}:
+let
+  # The first revisions that build with bzlmod are after 2.21.
+  rev = "70808601ec8873e39b3e3849989f40329ccb7d23";
+  version = "2.23.0-unstable-2026-11-20";
+  src = fetchFromGitHub {
+    owner = "tensorflow";
+    repo = "tensorflow";
+    inherit rev;
+    hash = "sha256-0CPF+RprWOtnZgHD6ge4rQAuK4BdnKJrUmmhfAk92uw=";
+  };
+
+  # TensorFlow patches some of its dependencies. Changes to their code
+  # go on the packages of nixpkgs.
+  abseil = abseil-cpp.overrideAttrs (old: {
+    patches = old.patches or [ ] ++ [
+      # raw_hash_set.patch is part of the abseil of nixpkgs.
+      "${src}/third_party/absl/btree.patch"
+    ];
+  });
+  # Upstream every library holds a private protobuf.
+  # _pywrap_profiler_plugin.so carries its own copy of the generated
+  # files that libtensorflow_framework.so has. With one shared protobuf
+  # both register in the same pool.
+  protobuf' = protobuf.overrideAttrs (old: {
+    patches = old.patches or [ ] ++ [ ./protobuf-repeated-registration.patch ];
+  });
+  modules = bazelModules.override {
+    abseil-cpp = abseil;
+    protobuf = protobuf';
+    bazelPythonPackages = python.pkgs;
+    # Changes to their Bazel files go on the stand-ins.
+    modulePatches = {
+      protobuf = [ "${src}/third_party/protobuf/protobuf_arena.patch" ];
+      # The rest of it changes how gRPC itself is built.
+      grpc = [
+        (runCommand "grpc-plugin-flags.patch" { nativeBuildInputs = [ patchutils ]; } ''
+          filterdiff -i '*/bazel/cc_grpc_library.bzl' ${src}/third_party/grpc.patch > $out
+        '')
+      ];
+    };
+  };
+  python = python312;
+  pipHub = bazelToolchainRepos.pipHub {
+    inherit python;
+    packages = {
+      inherit (python.pkgs)
+        astunparse
+        build
+        flatbuffers
+        gast
+        h5py
+        numpy
+        packaging
+        protobuf
+        requests
+        setuptools
+        termcolor
+        wheel
+        wrapt
+        ;
+      absl_py = python.pkgs.absl-py;
+      google_pasta = python.pkgs.google-pasta;
+      ml_dtypes = python.pkgs.ml-dtypes;
+      opt_einsum = python.pkgs.opt-einsum;
+      typing_extensions = python.pkgs.typing-extensions;
+    };
+    headers.numpy = "numpy/_core/include";
+    # Loaded when a program asks for them. Keras itself needs TensorFlow.
+    absent = [
+      "keras_nightly"
+      "tb_nightly"
+      "jax"
+      "dill"
+      "portpicker"
+      "scipy"
+      "tblib"
+    ];
+  };
+in
+(buildBazelPackage.override { inherit (llvmPackages_latest) stdenv; }) (finalAttrs: {
+  pname = "tensorflow";
+  inherit version src;
+
+  nativeBuildInputs = [
+    python
+    unzip
+  ];
+
+  # The protobuf of nixpkgs is newer than the one TensorFlow asks for.
+  # These are the changes pybind11_protobuf made for it since.
+  modulePatches.pybind11_protobuf = [ ./pybind11_protobuf.patch ];
+
+  bazelLock = ./.;
+  bazelTargets = [ "//tensorflow/tools/pip_package:wheel" ];
+  bazelFlags = [
+    # The compiler of the build environment in place of a downloaded
+    # Clang with its sysroot.
+    "--config=clang_local"
+    # TensorFlow runs actions outside of a sandbox, where the compiler
+    # finds the sources that stand-ins are made of before the installed
+    # headers.
+    "--spawn_strategy=sandboxed"
+    # The libraries of nixpkgs are built by GCC. Clang since 18 mangles
+    # constrained templates another way.
+    "--cxxopt=-fclang-abi-compat=17"
+    "--host_cxxopt=-fclang-abi-compat=17"
+    # TensorFlow is developed against libc++, whose headers bring the
+    # fixed-width integers along.
+    "--cxxopt=-include"
+    "--cxxopt=cstdint"
+    "--host_cxxopt=-include"
+    "--host_cxxopt=cstdint"
+    # Newer libraries than TensorFlow asks for mark more results as not to
+    # be ignored.
+    "--copt=-Wno-error=unused-result"
+    "--host_copt=-Wno-error=unused-result"
+    "--inject_repository=pypi=${pipHub}"
+    # A version without the suffix of a development build.
+    "--repo_env=ML_WHEEL_TYPE=release"
+    # Names the wheel after the Python that builds it.
+    "--repo_env=HERMETIC_PYTHON_VERSION=${python.pythonVersion}"
+  ];
+
+  # Python modules of TensorFlow take the symbols of abseil from what
+  # libtensorflow_framework depends on.
+  linkAsNeeded = false;
+
+  systemModules = {
+    inherit (modules)
+      abseil-cpp
+      boringssl
+      curl
+      grpc
+      highway
+      jsoncpp
+      protobuf
+      re2
+      snappy
+      zlib
+      ;
+  };
+
+  # TensorFlow gives pip its whole list of requirements, tests and GPU
+  # plugins included.
+  dropExtensions = [ "pip" ];
+  repositoryOverrides = bazelToolchainRepos.pythonOverrides python // {
+    "rules_python++pip+tf_pypi" = pipHub;
+  };
+
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/${python.sitePackages}
+    unzip -q bazel-bin/tensorflow/tools/pip_package/wheel_house/tensorflow-*.whl -d $out/${python.sitePackages}
+    runHook postInstall
+  '';
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+    PYTHONPATH=$out/${python.sitePackages} HOME=$TMPDIR ${
+      python.withPackages (
+        ps: with ps; [
+          absl-py
+          astunparse
+          flatbuffers
+          gast
+          google-pasta
+          grpcio
+          h5py
+          ml-dtypes
+          numpy
+          opt-einsum
+          packaging
+          protobuf
+          requests
+          six
+          termcolor
+          typing-extensions
+          wrapt
+        ]
+      )
+    }/bin/python ${./smoke-test.py}
+    runHook postInstallCheck
+  '';
+
+  meta = {
+    description = "Machine learning framework";
+    homepage = "https://www.tensorflow.org";
+    license = lib.licenses.asl20;
+  };
+})

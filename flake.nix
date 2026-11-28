@@ -25,6 +25,7 @@
           "bant"
           "envoy"
           "jaxlib"
+          "tensorflow"
           "perf_data_converter"
           "protoc-gen-js"
           "verible"

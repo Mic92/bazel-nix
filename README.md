@@ -207,8 +207,10 @@ buildBazelPackage {
 Projects that build protobuf's or gRPC's Python modules get them from
 nixpkgs with `bazelModules.override { bazelPythonPackages = python312.pkgs; }`.
 
-[examples/envoy](examples/envoy/package.nix) and
-[examples/jaxlib](examples/jaxlib/package.nix) are complete packages.
+[examples/envoy](examples/envoy/package.nix),
+[examples/jaxlib](examples/jaxlib/package.nix) and
+[examples/tensorflow](examples/tensorflow/package.nix) are complete
+packages.
 
 ## Recording
 
@@ -273,6 +275,7 @@ Measured on the examples:
 | Envoy, 16 system modules, toolchains from nixpkgs | 8,159 | 494 files | 47 KB |
 | jaxlib, everything from the Bazel registry | 20,122 | 710 files | 1.5 MB |
 | jaxlib wheel, 10 system modules, LLVM built from source | 20,023 | 75 files | 187 KB |
+| TensorFlow wheel, 10 system modules, LLVM built from source | 28,503 | 131 files | 144 KB |
 
 Bazel counts one action for every installed library file it symlinks, so
 the rows with system modules look worse than they are. Of bant's 145

@@ -1,0 +1,33 @@
+--- a/src/google/protobuf/descriptor.cc
++++ b/src/google/protobuf/descriptor.cc
+@@ -2353,6 +2353,15 @@
+   // any descriptor-based operations, since this might cause infinite recursion
+   // or deadlock.
+   absl::MutexLockMaybe lock(internal_generated_pool()->mutex_);
++  // Projects that expect a private copy of protobuf in each of their
++  // libraries link the same generated file into several of them. With one
++  // shared protobuf they all register here, and the first one stays.
++  FileDescriptorProto file;
++  FileDescriptorProto registered;
++  if (file.ParseFromArray(encoded_file_descriptor, size) &&
++      GeneratedDatabase()->FindFileByName(file.name(), &registered)) {
++    return;
++  }
+   ABSL_CHECK(GeneratedDatabase()->Add(encoded_file_descriptor, size));
+ }
+ 
+--- a/src/google/protobuf/message.cc
++++ b/src/google/protobuf/message.cc
+@@ -580,9 +580,9 @@
+ 
+ void GeneratedMessageFactory::RegisterFile(
+     const google::protobuf::internal::DescriptorTable* table) {
+-  if (!files_.insert(table).second) {
+-    ABSL_LOG(FATAL) << "File is already registered: " << table->filename;
+-  }
++  // The same generated file in a second library. See
++  // DescriptorPool::InternalAddGeneratedFile.
++  files_.insert(table);
+ }
+ 
+ void GeneratedMessageFactory::RegisterType(const Descriptor* descriptor,
