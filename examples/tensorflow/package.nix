@@ -1,6 +1,7 @@
 # TensorFlow with XLA, for the CPU.
 {
   lib,
+  stdenv,
   buildBazelPackage,
   bazelModules,
   abseil-cpp,
@@ -148,14 +149,19 @@ in
     inherit (modules)
       abseil-cpp
       boringssl
+      brotli
       curl
+      google_cloud_cpp
       grpc
       highway
       jsoncpp
+      libpng
       protobuf
       re2
+      rules_android
       snappy
       zlib
+      zstd
       ;
   };
 
@@ -164,6 +170,23 @@ in
   dropExtensions = [ "pip" ];
   repositoryOverrides = bazelToolchainRepos.pythonOverrides python // {
     "rules_python++pip+tf_pypi" = pipHub;
+    # Libraries that TensorFlow and XLA define as repositories of their
+    # own.
+    "+third_party_ext+gif" = modules.giflib;
+    "+third_party_ext+icu" = modules.icu;
+    "+third_party_ext+jpegxl" = modules.libjxl;
+    "+third_party_ext+libjpeg_turbo" = modules.libjpeg_turbo;
+    "+third_party_ext+libwebp" = modules.libwebp;
+    "+third_party_ext+org_sqlite" = modules.sqlite;
+    # nixpkgs has farmhash for Linux only.
+    ${if stdenv.hostPlatform.isLinux then "xla++third_party_ext+farmhash_archive" else null} =
+      modules.farmhash;
+    "xla++third_party_ext+dlpack" = modules.dlpack;
+    "xla++third_party_ext+hwloc" = modules.hwloc;
+    "xla++third_party_ext+robin_map" = modules.robin_map;
+    "xla++third_party_ext+net_zstd" = modules.zstd.alias;
+    "xla++third_party_ext+org_brotli" = modules.brotli.alias;
+    "xla++llvm_extension+llvm_xz" = modules.xz;
   };
 
   installPhase = ''

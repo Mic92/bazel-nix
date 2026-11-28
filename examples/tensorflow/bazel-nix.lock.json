@@ -1,58 +1,48 @@
 {
-  "unusedModules": [
-    "aspect_bazel_lib",
-    "aspect_rules_esbuild",
-    "bazel_worker_api",
-    "bazel_worker_java",
-    "buildozer",
-    "c-ares",
-    "crc32c",
-    "flatbuffers",
-    "fuzztest",
-    "gazelle",
-    "gflags",
-    "google_benchmark",
-    "googleapis",
-    "googleapis-cc",
-    "googleapis-grpc-cc",
-    "googletest",
-    "libprotobuf-mutator",
-    "nlohmann_json",
-    "opentelemetry-cpp",
-    "or-tools",
-    "rules_android_ndk",
-    "rules_apple",
-    "rules_closure",
-    "rules_foreign_cc",
-    "rules_go",
-    "rules_jvm_external",
-    "rules_robolectric",
-    "rules_swift",
-    "rules_webtesting"
-  ],
-  "moduleVersions": {
-    "abseil-py": "2.1.0",
-    "apple_support": "2.8.0",
-    "bazel_features": "1.50.0",
-    "bazel_skylib": "1.9.2",
-    "brotli": "1.1.0",
-    "google_cloud_cpp": "3.0.0-rc1",
-    "libpng": "1.6.50.bcr.1",
-    "package_metadata": "0.0.7",
-    "platforms": "1.1.0",
-    "pybind11_abseil": "202402.0",
-    "pybind11_bazel": "3.0.0",
-    "pybind11_protobuf": "0.0.0-20250210-f02a2b7",
-    "rules_android": "0.6.6",
-    "rules_cc": "0.2.25",
-    "rules_java": "8.16.1",
-    "rules_license": "1.0.0",
-    "rules_pkg": "1.0.1",
-    "rules_proto": "7.1.0",
-    "rules_python": "2.4.5",
-    "rules_shell": "0.8.0",
-    "toml.bzl": "0.4.1",
-    "zstd": "1.5.7"
+  "moduleLockOf": "x86_64-linux",
+  "systems": {
+    "x86_64-linux": {
+      "unusedModules": [
+        "aspect_bazel_lib",
+        "aspect_rules_esbuild",
+        "buildozer",
+        "crc32c",
+        "flatbuffers",
+        "fuzztest",
+        "gflags",
+        "google_benchmark",
+        "googletest",
+        "libprotobuf-mutator",
+        "nlohmann_json",
+        "or-tools",
+        "rules_android_ndk",
+        "rules_apple",
+        "rules_closure",
+        "rules_foreign_cc",
+        "rules_jvm_external",
+        "rules_swift",
+        "rules_webtesting"
+      ],
+      "moduleVersions": {
+        "abseil-py": "2.1.0",
+        "apple_support": "2.8.0",
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "package_metadata": "0.0.7",
+        "platforms": "1.1.0",
+        "pybind11_abseil": "202402.0",
+        "pybind11_bazel": "3.0.0",
+        "pybind11_protobuf": "0.0.0-20250210-f02a2b7",
+        "rules_cc": "0.2.25",
+        "rules_java": "8.16.1",
+        "rules_license": "1.0.0",
+        "rules_pkg": "1.0.1",
+        "rules_proto": "7.1.0",
+        "rules_python": "2.4.5",
+        "rules_shell": "0.8.0",
+        "toml.bzl": "0.4.1"
+      }
+    }
   },
   "downloads": [
     {
@@ -102,42 +92,6 @@
     {
       "url": "https://bcr.bazel.build/modules/bazel_skylib/1.9.2/source.json",
       "sha256": "41cbde7546542dee2f26e3f10bf1c4ac57909943194b7ac48cc5238a01893aa8"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/brotli/1.1.0/MODULE.bazel",
-      "sha256": "3b5b90488995183419c4b5c9b063a164f6c0bc4d0d6b40550a612a5e860cc0fe"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/brotli/1.1.0/patches/module_dot_bazel.patch",
-      "sha256": "80bd7a320963cc771be9dbc53f90953763d14bb466715e53760049b9f7adaf17"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/brotli/1.1.0/source.json",
-      "sha256": "098a4fd315527166e8dfe1fd1537c96a737a83764be38fc43f4da231d600f3d0"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/google_cloud_cpp/3.0.0-rc1/MODULE.bazel",
-      "sha256": "d3dc3ee19f703239a67b5f954784706ffab28c0d5cf4dcc5253df8ee2feba8ff"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/google_cloud_cpp/3.0.0-rc1/patches/copyright.patch",
-      "sha256": "a884cf03e41f34d02512b088b9432841e6787bdb0210401699e4de8517cb3be2"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/google_cloud_cpp/3.0.0-rc1/source.json",
-      "sha256": "0dfad712a3cd6843be34cd3b1b27d56741ce164a8e2ad633fa56932dab4b51b3"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/libpng/1.6.50.bcr.1/MODULE.bazel",
-      "sha256": "5a5bef9f8b723d04b194b80071b927653a4064379bb6673c829fd3c14828fba0"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/libpng/1.6.50.bcr.1/overlay/BUILD.bazel",
-      "sha256": "d760ba2da5ba8ddc2a27319f05ee0b99b852d2ba5a27d5229610c0ad27185741"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/libpng/1.6.50.bcr.1/source.json",
-      "sha256": "90245ae3e111b84da48061935c3f6ebc658e3c87e5bd8c6e2f19cd7eec43203a"
     },
     {
       "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/MODULE.bazel",
@@ -198,14 +152,6 @@
     {
       "url": "https://bcr.bazel.build/modules/pybind11_protobuf/0.0.0-20250210-f02a2b7/source.json",
       "sha256": "6474ec11ffa491308333ce657a6300a6a91a1ccbe34ee08036bc1806cfe9ea72"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/rules_android/0.6.6/MODULE.bazel",
-      "sha256": "b0fb569752aab65ab1a9db0a8f6cfaf5aa1754965e17e95dcf0e4d88e192a68d"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/rules_android/0.6.6/source.json",
-      "sha256": "a9d8dc2d5a102dc03269a94acc886a4cab82cdcb9ccbc77b0f665d6d17a6ae09"
     },
     {
       "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/MODULE.bazel",
@@ -296,22 +242,6 @@
       "sha256": "86a90afd8b43c9b69ad31f5c03998c3adcf4b08175e621addb93e3a38eec538b"
     },
     {
-      "url": "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel",
-      "sha256": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/zstd/1.5.7/patches/add_build_file.patch",
-      "sha256": "796cb12d7148def463bcae7bdb3e251c976889af7a8d47d0c7300ffa1618f5c9"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/zstd/1.5.7/patches/module_dot_bazel.patch",
-      "sha256": "c5c81f7098e2f6ae9e1d1a4496ad636699be14ced3dc3cc5835e55f50952f04d"
-    },
-    {
-      "url": "https://bcr.bazel.build/modules/zstd/1.5.7/source.json",
-      "sha256": "f72c48184b6528ffc908a5a2bcbf3070c6684f3db03da2182c8ca999ae5f5cfd"
-    },
-    {
       "url": "https://github.com/abseil/abseil-py/archive/refs/tags/v2.1.0.tar.gz",
       "sha256": "8a3d0830e4eb4f66c4fa907c06edf6ce1c719ced811a12e26d9d3162f8471758",
       "ids": [
@@ -368,13 +298,6 @@
       ]
     },
     {
-      "url": "https://github.com/bazelbuild/rules_android/releases/download/v0.6.6/rules_android-v0.6.6.tar.gz",
-      "sha256": "f8f8bca6df61ea6070a0a8abc4054940b19c9fdb4fabb864e40d29d124f517f9",
-      "ids": [
-        "id-14c96be25757bdc98ebcc3bb3065e647ab11c5fccdf786469a29e3acda722d39"
-      ]
-    },
-    {
       "url": "https://github.com/bazelbuild/rules_cc/releases/download/0.2.25/rules_cc-0.2.25.tar.gz",
       "sha256": "bd7124a844d0403b4b353bcea34d6c8b2ba88dc26881c26c9ee668da89b71846",
       "ids": [
@@ -410,13 +333,6 @@
       ]
     },
     {
-      "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
-      "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
-      "ids": [
-        "id-59f64386bafd8a884ff726fc96439def1260202973c202803368603347a2cf1a"
-      ]
-    },
-    {
       "url": "https://github.com/google-ml-infra/rules_ml_toolchain/archive/9114bb1c3abf4f1a5889ef8fd7ae5a72b1351db3.tar.gz",
       "sha256": "edea971abaf9f4ccdfba1533030ce76c6fcd0dee75a3234c4a5c5141981243ae",
       "ids": [
@@ -424,31 +340,10 @@
       ]
     },
     {
-      "url": "https://github.com/google/brotli/archive/refs/tags/v1.1.0.tar.gz",
-      "sha256": "e720a6ca29428b803f4ad165371771f5398faba397edf6778837a18599ea13ff",
-      "ids": [
-        "id-16cc1f51604073f5e070730183f7860b5c5e35cfdec15990080b527f45471d05"
-      ]
-    },
-    {
-      "url": "https://github.com/googleapis/google-cloud-cpp/archive/refs/tags/v3.0.0-rc1.tar.gz",
-      "sha256": "ad99fb2fb0e04239a882c53589cb157b72e0e3ddb6e916cb5a9480e902d0aeec",
-      "ids": [
-        "id-5aa55aae8efc9fb85a0ea9face6fd35506951f0d74b74b618f9cc5cba845c33f"
-      ]
-    },
-    {
       "url": "https://github.com/jvolkman/toml.bzl/releases/download/v0.4.1/toml.bzl-v0.4.1.tar.gz",
       "sha256": "46fab1d526b6da6ecb24b17b958d1f391c569053557daf2697eace3a593dcee9",
       "ids": [
         "id-0914eee7fa704b7b288ef5ae744408350f0f370de77ed884a1e668b8ed825a7c"
-      ]
-    },
-    {
-      "url": "https://github.com/pnggroup/libpng/archive/refs/tags/v1.6.50.tar.gz",
-      "sha256": "71158e53cfdf2877bc99bcab33641d78df3f48e6e0daad030afe9cb8c031aa46",
-      "ids": [
-        "id-a97a6f75c0a08a8f4a7ccd4f1d5ffbd098384d7aee2fd901eb0f46e7eb30198c"
       ]
     },
     {
@@ -487,13 +382,6 @@
       "sha256": "2146ff231d9aadd2b11f324c142582f89e3804775877735dc507b4dfd70c788b"
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/download.open-mpi.org/release/hwloc/v2.13/hwloc-2.13.0.tar.gz",
-      "mirrors": [
-        "https://download.open-mpi.org/release/hwloc/v2.13/hwloc-2.13.0.tar.gz"
-      ],
-      "sha256": "1514a5253f0a5c23bc006d3bdd30a6f6125c9a8dc9b5fa4984913d1fff45315d"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/Maratyszcza/FP16/archive/4dfe081cf6bcd15db339cf2680b9281b8451eeb3.zip",
       "mirrors": [
         "https://github.com/Maratyszcza/FP16/archive/4dfe081cf6bcd15db339cf2680b9281b8451eeb3.zip"
@@ -508,20 +396,6 @@
       "sha256": "3d7b0e9c4c658a84376a1086126be02f9b7f753caa95e009d9ac38d11da444db"
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz",
-      "mirrors": [
-        "https://github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz"
-      ],
-      "sha256": "a8424ad3b0affd4c57ed26f0f3d8a29604f0e1f2ef2089f497f614b1c94c7236"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz",
-      "mirrors": [
-        "https://github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz"
-      ],
-      "sha256": "c32e9389f4cb079a3d1fdf0077c257650d00f824df4c079c9468b29fcafcfec7"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dsharlet/slinky/archive/713283a0e7c9968e15b33df80feba7337cb19de1.zip",
       "mirrors": [
         "https://github.com/dsharlet/slinky/archive/713283a0e7c9968e15b33df80feba7337cb19de1.zip"
@@ -529,32 +403,11 @@
       "sha256": "066d6f62a2a6d8eeff6ea75c88aa1d3dc63b754342083e139534133416e9a979"
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/facebook/zstd/archive/v1.5.7.zip",
-      "mirrors": [
-        "https://github.com/facebook/zstd/archive/v1.5.7.zip"
-      ],
-      "sha256": "7897bc5d620580d9b7cd3539c44b59d78f3657d33663fe97a145e07b4ebd69a4"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/XNNPACK/archive/7baca675bedab9b8a835deb0a3148f9a3364788c.zip",
       "mirrors": [
         "https://github.com/google/XNNPACK/archive/7baca675bedab9b8a835deb0a3148f9a3364788c.zip"
       ],
       "sha256": "62bdcc276bc2233c34771e29d8dbf5811efc09520067d0b5a364b88bd7269233"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/brotli/archive/7b93874da36fe4420a18fb105321e8c27d5ef078.tar.gz",
-      "mirrors": [
-        "https://github.com/google/brotli/archive/7b93874da36fe4420a18fb105321e8c27d5ef078.tar.gz"
-      ],
-      "sha256": "ae0fe7f40f6057cb7c592891c0de6657aaa82a1d09317150ff7eb0f662c5f5d8"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz",
-      "mirrors": [
-        "https://github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz"
-      ],
-      "sha256": "18392cf0736e1d62ecbb8d695c31496b6507859e8c75541d7ad0ba092dc52115"
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/flatbuffers/archive/v25.9.23.tar.gz",
@@ -599,13 +452,6 @@
       "sha256": "64a001a81c05743736ed8695edd521c6093519ef2edb6635ffa142e827cfb86b"
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/skcms/archive/refs/tags/2025_09_16.tar.gz",
-      "mirrors": [
-        "https://github.com/google/skcms/archive/refs/tags/2025_09_16.tar.gz"
-      ],
-      "sha256": "08c45dff8ede1b56a6e7d1e9fdaf113dd91ab28ddcbcf696229b683e5e9af45a"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/intel/ARM_NEON_2_x86_SSE/archive/a15b489e1222b2087007546b4912e21293ea86ff.tar.gz",
       "mirrors": [
         "https://github.com/intel/ARM_NEON_2_x86_SSE/archive/a15b489e1222b2087007546b4912e21293ea86ff.tar.gz"
@@ -625,20 +471,6 @@
         "https://github.com/joe-kuo/sobol_data/archive/835a7d7b1ee3bc83e575e302a985c66ec4b65249.tar.gz"
       ],
       "sha256": "583d7b975e506c076fc579d9139530596906b9195b203d42361417e9aad79b73"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/2.1.4.tar.gz",
-      "mirrors": [
-        "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/2.1.4.tar.gz"
-      ],
-      "sha256": "a78b05c0d8427a90eb5b4eb08af25309770c8379592bb0b8a863373128e6143f"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/libjxl/libjxl/archive/refs/tags/v0.11.1.tar.gz",
-      "mirrors": [
-        "https://github.com/libjxl/libjxl/archive/refs/tags/v0.11.1.tar.gz"
-      ],
-      "sha256": "1492dfef8dd6c3036446ac3b340005d92ab92f7d48ee3271b5dac1d36945d3d9"
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/llvm/llvm-project/archive/663f3fbeea7297f24f48d99f67855a00210fb1cc.tar.gz",
@@ -697,32 +529,11 @@
       "sha256": "5e81d70f9534340f7ef8e63ec43bdd5971135e48183079be50ecb3f74b1fed66"
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz",
-      "mirrors": [
-        "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
-      ],
-      "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/unicode-org/icu/releases/download/release-77-1/icu4c-77_1-src.tgz",
-      "mirrors": [
-        "https://github.com/unicode-org/icu/releases/download/release-77-1/icu4c-77_1-src.tgz"
-      ],
-      "sha256": "588e431f77327c39031ffbb8843c0e3bc122c211374485fa87dc5f3faff24061"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/veluca93/fpnge/archive/097ebccf3d3db443d9a8f238b1deed010a82f961.tar.gz",
       "mirrors": [
         "https://github.com/veluca93/fpnge/archive/097ebccf3d3db443d9a8f238b1deed010a82f961.tar.gz"
       ],
       "sha256": "bfbed770bd2e036ab601dc2cca2e040a9553d8d06f06ad7732824823db94db85"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/webmproject/libwebp/archive/v1.4.0.tar.gz",
-      "mirrors": [
-        "https://github.com/webmproject/libwebp/archive/v1.4.0.tar.gz"
-      ],
-      "sha256": "12af50c45530f0a292d39a88d952637e43fb2d4ab1883c44ae729840f7273381"
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/wjakob/nanobind/archive/da42c8a5890eff09e672e7cfd953627655aa3e28.tar.gz",
@@ -753,33 +564,11 @@
       "sha256": "077cf4bd0bd7eddaa6649a024285fff96e2662c5e6f2fb6ed5c5771f9de093f3"
     },
     {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/pilotfiber.dl.sourceforge.net/project/giflib/giflib-5.2.1.tar.gz",
-      "mirrors": [
-        "https://pilotfiber.dl.sourceforge.net/project/giflib/giflib-5.2.1.tar.gz"
-      ],
-      "sha256": "31da5562f44c5f15d63340a09a4fd62b48c45620cd302f77a6d9acf0077879bd"
-    },
-    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/pypi.python.org/packages/source/s/six/six-1.16.0.tar.gz",
       "mirrors": [
         "https://pypi.python.org/packages/source/s/six/six-1.16.0.tar.gz"
       ],
       "sha256": "1e61c37477a1626458e36f7b1d82aa5c9b094fa4802892072e49de9c60c4c926"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/www.nasm.us/pub/nasm/releasebuilds/2.14.02/nasm-2.14.02.tar.bz2",
-      "mirrors": [
-        "http://pkgs.fedoraproject.org/repo/pkgs/nasm/nasm-2.14.02.tar.bz2/sha512/d7a6b4cee8dfd603d8d4c976e5287b5cc542fa0b466ff989b743276a6e28114e64289bf02a7819eca63142a5278aa6eed57773007e5f589e15768e6456a8919d/nasm-2.14.02.tar.bz2",
-        "http://www.nasm.us/pub/nasm/releasebuilds/2.14.02/nasm-2.14.02.tar.bz2"
-      ],
-      "sha256": "34fd26c70a277a9fdd54cb5ecf389badedaf48047b269d1008fbc819b24e80bc"
-    },
-    {
-      "url": "https://storage.googleapis.com/mirror.tensorflow.org/www.sqlite.org/2025/sqlite-amalgamation-3500300.zip",
-      "mirrors": [
-        "https://www.sqlite.org/2025/sqlite-amalgamation-3500300.zip"
-      ],
-      "sha256": "9ad6d16cbc1df7cd55c8b55127c82a9bca5e9f287818de6dc87e04e73599d754"
     }
   ]
 }
