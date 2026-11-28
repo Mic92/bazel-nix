@@ -6,47 +6,47 @@
 #   bazelFlags     further options of `bazel build`
 #   bazelLock      directory holding bazel-nix.lock.json and MODULE.bazel.lock.
 #                  `nix run .#<package>.record -- <directory>` writes both.
-#   systemModules  name of a Bazel module -> stand-in from bazelModules or
-#                  mkBazelModule, which Bazel uses in its place.
+#   bazel          the Bazel to build with, Bazel 8 by default
+#   systemModules  name of a Bazel module -> system module from
+#                  bazelModules or mkBazelModule, which Bazel uses in
+#                  its place.
+#   linkAsNeeded   whether binaries and shared libraries only depend on
+#                  the libraries of system modules they use. Off for
+#                  projects with a library that relies on symbols
+#                  another library links in.
+#   modulePatches  name of a Bazel module -> patches for its source, for
+#                  modules that Bazel fetches. Patches for a system
+#                  module go to bazelModules.override.
 #   repositoryOverrides
 #                  canonical repository name -> directory, for the
-#                  repositories that module extensions make, such as
-#                  downloaded SDKs. bazelToolchainRepos has stand-ins.
-#   recordedFiles  files of the source that the recording rewrites, such
-#                  as the lockfile of crate_universe when the Rust
-#                  version differs. Kept beside the lock and put back in
-#                  the build.
-#   toolPackages   packages whose programs actions find in /bin and
-#                  /usr/bin, besides a shell and the tools of stdenv.
-#   fixFetched     shell commands run in the directory of fetched
-#                  repositories before anything is built, for what the
-#                  rewriting of interpreter lines does not reach.
-#                  $bazelShell is a bash that knows the usual tools.
-#   linkAsNeeded   whether results only depend on the libraries of
-#                  stand-ins that they take symbols from. Off for
-#                  projects whose libraries count on finding symbols in
-#                  what another one of them depends on.
-#   recordEnv      environment variables for the recording only.
-#   dropExtensions names that MODULE.bazel binds use_extension results
+#                  repositories that module extensions create, such as
+#                  downloaded SDKs. bazelToolchainRepos has replacements.
+#   dropExtensions names that MODULE.bazel assigns use_extension results
 #                  to. Their tags and repositories are removed, so the
 #                  extension is never evaluated and fetches nothing.
 #   dropToolchains labels whose register_toolchains calls are removed.
 #                  A registered toolchain is fetched even when another
 #                  one is chosen.
-#   unusedRepositories
-#                  canonical names of repositories that are fetched and
-#                  never read, to leave empty.
 #   extraUnusedModules
-#                  names of modules to leave empty besides the ones the
-#                  recording finds: those that are fetched, give the
-#                  build nothing and escape detection, such as rule sets
-#                  that only register a toolchain. An empty module saves
-#                  fetching it and what it registers. The recording
-#                  lists all of them as unusedModules in
+#                  names of modules to leave empty in addition to the
+#                  ones the recording finds, which misses modules that
+#                  are fetched and only register a toolchain. The
+#                  recording lists all of them as unusedModules in
 #                  bazel-nix.lock.json.
-#   usedModules    names of modules the recording must leave alone:
-#                  ones that are never fetched and still matter, since
-#                  an extension looks for them in the graph.
+#   usedModules    names of modules the recording must keep. It empties
+#                  modules that are never fetched, and an extension may
+#                  still look for one in the dependency graph.
+#   toolPackages   packages whose programs fetched scripts and actions
+#                  may run, in addition to a shell and stdenv's tools.
+#   fixFetched     shell commands run in the directory of fetched
+#                  repositories before the build, for what the rewriting
+#                  of interpreter lines misses. $bazelShell is a bash
+#                  with the tools on its PATH.
+#   recordedFiles  source files that the recording regenerates, such as
+#                  crate_universe's lock file when the Rust version
+#                  differs. Kept beside the lock and restored in the
+#                  build.
+#   recordEnv      environment variables for the recording only.
 #
 # Everything Bazel would download comes from a repository cache made of
 # one fetchurl per file, so an update only fetches what changed.
@@ -54,7 +54,6 @@
   lib,
   stdenv,
   bazel_8,
-  patchelf,
   bazelRepositoryCache,
   bazelNixTooling,
   buildEnv,
@@ -74,7 +73,7 @@ lib.extendMkDerivation {
     "systemModules"
     "extraUnusedModules"
     "repositoryOverrides"
-    "unusedRepositories"
+    "modulePatches"
     "dropExtensions"
     "dropToolchains"
     "recordedFiles"
@@ -94,7 +93,7 @@ lib.extendMkDerivation {
       systemModules ? { },
       linkAsNeeded ? true,
       repositoryOverrides ? { },
-      unusedRepositories ? [ ],
+      modulePatches ? { },
       dropExtensions ? [ ],
       dropToolchains ? [ ],
       recordedFiles ? [ ],
@@ -122,13 +121,13 @@ lib.extendMkDerivation {
           };
       cache = bazelRepositoryCache recorded.downloads;
 
-      # Stand-ins bring the stand-ins their headers need. One that the
-      # project names stands for its module everywhere, also where
-      # another stand-in asks for the ready-made one.
+      # System modules bring the ones their headers need. One that the
+      # project names replaces its module everywhere, also where another
+      # system module asks for the ready-made one.
       modules =
         assert lib.assertMsg (lib.all (name: systemModules.${name}.moduleName == name) (
           lib.attrNames systemModules
-        )) "systemModules: every name has to be the one of the Bazel module its stand-in replaces";
+        )) "systemModules: every name has to be the name of the Bazel module that its value replaces";
         map (item: item.module) (
           builtins.genericClosure {
             startSet = map toItem (lib.attrValues systemModules);
@@ -151,9 +150,7 @@ lib.extendMkDerivation {
         ++ fixedOverrides;
       fixedOverrides =
         map (module: "--override_module=${module.moduleName}=${module}") modules
-        ++ lib.mapAttrsToList (name: path: "--override_repository=${name}=${path}") (
-          lib.genAttrs unusedRepositories (_: emptyRepository) // repositoryOverrides
-        );
+        ++ lib.mapAttrsToList (name: path: "--override_repository=${name}=${path}") (repositoryOverrides);
       run = command: "${lib.getExe bazelNixTooling} ${command}";
       # Programs that scripts of rule sets expect on any system.
       toolList = [
@@ -188,14 +185,29 @@ lib.extendMkDerivation {
         bazelShell=${shell}/bin/bash
         ${fixFetched}
       '';
-      emptyRepository = runCommand "bazel-repo-empty" { } ''
-        mkdir $out
-        touch $out/REPO.bazel
-      '';
+      # Bazel takes patches for a module from a package of the project.
+      patchPackage = "bazel-nix-patches";
+      patchOverrides = lib.concatStrings (
+        lib.mapAttrsToList (
+          name: patches:
+          assert lib.assertMsg (
+            !systemModules ? ${name}
+          ) "modulePatches.${name}: patches for a system module go to bazelModules.override";
+          ''
+            single_version_override(
+                module_name = ${builtins.toJSON name},
+                patch_strip = 1,
+                patches = ${
+                  builtins.toJSON (lib.imap0 (index: _: "//${patchPackage}:${name}-${toString index}.patch") patches)
+                },
+            )
+          ''
+        ) modulePatches
+      );
 
       flags = lib.escapeShellArgs (
         overrides
-        # Stand-ins offer every library of their package. The toolchain
+        # System modules offer every library of their package. The toolchain
         # that Bazel configures turns --as-needed off, and puts these
         # options behind that.
         ++ lib.optional (systemModules != { } && linkAsNeeded) "--repo_env=BAZEL_LINKOPTS=-Wl,--as-needed"
@@ -239,7 +251,7 @@ lib.extendMkDerivation {
       # A configure script beside Bazel files is not for this build.
       dontConfigure = args.dontConfigure or true;
 
-      # Rules that link by themselves can lose the options of stand-ins,
+      # Rules that link by themselves can lose the options of system modules,
       # the search path of their libraries among them. The fixup phase
       # removes the directories a file has no use for.
       preFixup =
@@ -273,6 +285,19 @@ lib.extendMkDerivation {
         }
       ''
       + (args.postPatch or "")
+      + lib.optionalString (modulePatches != { }) ''
+        mkdir ${patchPackage}
+        touch ${patchPackage}/BUILD.bazel
+        ${lib.concatStrings (
+          lib.mapAttrsToList (
+            name: patches:
+            lib.concatImapStrings (index: patch: ''
+              cp ${patch} ${patchPackage}/${lib.escapeShellArg "${name}-${toString (index - 1)}.patch"}
+            '') patches
+          ) modulePatches
+        )}
+        cat ${writeText "module-patches.bazel" patchOverrides} >> MODULE.bazel
+      ''
       + lib.optionalString (builtins.pathExists lockFile) ''
         cp ${lockFile} MODULE.bazel.lock
       ''
@@ -325,7 +350,7 @@ lib.extendMkDerivation {
           fi
           if [ $# != 1 ]; then
             echo "usage: $0 [--fresh] <directory for bazel-nix.lock.json and MODULE.bazel.lock>" >&2
-            echo "--fresh finds the unused modules anew, for when one of them came into use" >&2
+            echo "--fresh ignores the unused modules of the previous recording" >&2
             exit 1
           fi
           target=$(realpath "$1")

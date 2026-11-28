@@ -112,6 +112,15 @@ buildBazelPackage {
 }
 ```
 
+Patches for a dependency that Bazel fetches go to the package:
+
+```nix
+buildBazelPackage {
+  modulePatches.pybind11_protobuf = [ ./protobuf-34.patch ];
+  # ...
+}
+```
+
 ## Fewer downloads
 
 Bazel fetches every module in the dependency graph and every toolchain
