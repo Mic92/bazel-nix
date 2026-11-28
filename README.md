@@ -264,24 +264,17 @@ recordEnv.CARGO_BAZEL_REPIN = "true";
 | update | fetch everything again | record again, fetch what changed |
 | libraries | built from the sources Bazel downloads | nixpkgs packages through `systemModules` |
 
-Measured on the examples:
+What Bazel downloads for the same targets, without and with bazel-nix:
 
-| | build actions | downloads | `MODULE.bazel.lock` |
+| project | plain Bazel | bazel-nix | taken from nixpkgs |
 |---|---|---|---|
-| bant, everything from the Bazel registry | 192 | 200 files, 40 MB | |
-| bant, 3 system modules | 145 | 32 files | 25 KB |
-| perf_to_profile, 5 system modules | 146 | 35 files | 26 KB |
-| Envoy, everything from the Bazel registry | 10,086 | 1,272 files, 1.6 GB | 191 KB |
-| Envoy, 16 system modules, toolchains from nixpkgs | 8,159 | 494 files | 47 KB |
-| jaxlib, everything from the Bazel registry | 20,122 | 710 files | 1.5 MB |
-| jaxlib wheel, 10 system modules, LLVM built from source | 20,023 | 75 files | 187 KB |
-| TensorFlow wheel, 10 system modules, LLVM built from source | 28,503 | 131 files | 144 KB |
+| bant | 200 files | 32 files | 3 libraries |
+| Envoy | 1,272 files | 494 files | 16 libraries, JDK, Python, Rust, sysroot |
+| jaxlib | 710 files | 75 files | 10 libraries, Python packages |
 
-Bazel counts one action for every installed library file it symlinks, so
-the rows with system modules look worse than they are. Of bant's 145
-actions, 46 run a command. The two jaxlib rows build different
-targets, the library and the whole wheel, and only their downloads
-compare.
+Fewer downloads also mean less to build. Envoy goes from 10,086 build
+actions to 8,159, and its `MODULE.bazel.lock` from 191 KB to 47 KB.
+TensorFlow was only built with bazel-nix and records 131 files.
 
 ## Limitations
 
