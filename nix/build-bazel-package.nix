@@ -163,13 +163,18 @@ lib.extendMkDerivation {
       toolPath = lib.makeBinPath toolList;
       # The bash of nixpkgs sets PATH to /no-such-path when it is unset,
       # where others fall back to /bin and /usr/bin. Actions without an
-      # environment count on that.
+      # environment count on that, and genrules with a PATH of their own
+      # still name programs like perl.
       shell = runCommand "bazel-shell" { } ''
         mkdir -p $out/bin
         for name in bash sh; do
           cat > $out/bin/$name <<'EOF'
         #!${lib.getExe bash}
-        if [ "$PATH" = /no-such-path ]; then export PATH=${toolPath}; fi
+        case "$PATH" in
+          /no-such-path) export PATH=${toolPath} ;;
+          *${toolPath}*) ;;
+          *) export PATH=$PATH:${toolPath} ;;
+        esac
         exec -a "$0" ${lib.getExe bash} "$@"
         EOF
           chmod +x $out/bin/$name
@@ -323,6 +328,9 @@ lib.extendMkDerivation {
           bazelArgs+=(
             --repository_cache=$NIX_BUILD_TOP/repository-cache
             --lockfile_mode=error
+            # The Bazel of nixpkgs runs genrules with a bash of its own,
+            # whatever is first on PATH.
+            --shell_executable=${shell}/bin/bash
             # Bazel 9 would keep repositories in a cache of their own and
             # replace the ones that were changed there.
             --repo_contents_cache=

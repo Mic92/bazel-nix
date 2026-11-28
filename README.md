@@ -168,6 +168,9 @@ stdenv's tools and to the packages in:
 toolPackages = [ python312 ];
 ```
 
+Actions that call a program by name, like a genrule running `perl`, find
+these packages on their `PATH`.
+
 `fixFetched` runs in the directory of fetched repositories and patches
 what the rewriting misses:
 
