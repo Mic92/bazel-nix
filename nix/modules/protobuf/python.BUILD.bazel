@@ -1,0 +1,42 @@
+load("@rules_python//python:py_library.bzl", "py_library")
+load("//bazel_nix:cc.bzl", "source_cc_library")
+load("//bazel/toolchains:proto_lang_toolchain.bzl", "proto_lang_toolchain")
+
+package(default_visibility = ["//visibility:public"])
+
+proto_lang_toolchain(
+    name = "python_toolchain",
+    command_line = "--python_out=%s",
+    progress_message = "Generating Python proto_library %{label}",
+    runtime = ":protobuf_python",
+)
+
+py_library(
+    name = "protobuf_python",
+    srcs = glob(["site-packages/**/*.py"]),
+    data = glob(["site-packages/**"], exclude = ["site-packages/**/*.py"]),
+    imports = ["site-packages"],
+)
+
+# No package installs this. It reaches into the Python module from
+# C++, for bindings that pass messages across.
+source_cc_library(
+    name = "proto_api",
+    srcs = ["google/protobuf/proto_api.cc"],
+    hdrs = ["google/protobuf/proto_api.h"],
+    # Found by either path, in a sandbox as well.
+    includes = ["."],
+    deps = [
+        "//src/google/protobuf",
+        "//src/google/protobuf/io",
+        "@abseil-cpp//absl/log:absl_check",
+        "@abseil-cpp//absl/status",
+        "@abseil-cpp//absl/status:statusor",
+        "@rules_python//python/cc:current_py_cc_headers",
+    ],
+)
+
+[alias(
+    name = name,
+    actual = ":protobuf_python",
+) for name in ["python_srcs", "well_known_types_py_pb2"]]

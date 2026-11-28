@@ -8,7 +8,7 @@ lib.makeScope newScope (self: {
   mkBazelModule = self.callPackage ./mk-bazel-module.nix { };
 
   # Stand-ins ready to be listed in systemModules.
-  bazelModules = lib.recurseIntoAttrs (self.callPackage ./bazel-modules.nix { });
+  bazelModules = lib.recurseIntoAttrs (self.callPackage ./modules { });
 
   # Stand-ins for downloaded SDKs, for repositoryOverrides.
   bazelToolchainRepos = self.callPackage ./toolchain-repos.nix { };

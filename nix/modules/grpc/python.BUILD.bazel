@@ -1,0 +1,9 @@
+load("@rules_python//python:py_library.bzl", "py_library")
+
+py_library(
+    name = "grpcio",
+    srcs = glob(["site-packages/**/*.py"]),
+    data = glob(["site-packages/**"], exclude = ["site-packages/**/*.py"]),
+    imports = ["site-packages"],
+    visibility = ["//visibility:public"],
+)

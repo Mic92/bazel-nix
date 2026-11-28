@@ -1,0 +1,6 @@
+load("//bazel_nix:cc.bzl", "installed_binary")
+
+installed_binary(
+    name = "protoc-gen-validate",
+    visibility = ["//visibility:public"],
+)
