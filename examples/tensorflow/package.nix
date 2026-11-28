@@ -120,10 +120,6 @@ in
     # finds the sources that system modules are made of before the installed
     # headers.
     "--spawn_strategy=sandboxed"
-    # The libraries of nixpkgs are built by GCC. Clang since 18 mangles
-    # constrained templates another way.
-    "--cxxopt=-fclang-abi-compat=17"
-    "--host_cxxopt=-fclang-abi-compat=17"
     # TensorFlow is developed against libc++, whose headers bring the
     # fixed-width integers along.
     "--cxxopt=-include"
@@ -139,6 +135,13 @@ in
     "--repo_env=ML_WHEEL_TYPE=release"
     # Names the wheel after the Python that builds it.
     "--repo_env=HERMETIC_PYTHON_VERSION=${python.pythonVersion}"
+  ]
+  # On Linux the libraries of nixpkgs are built by GCC. Clang since 18
+  # mangles constrained templates another way, so abseil::Cord would
+  # not be found in them.
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "--cxxopt=-fclang-abi-compat=17"
+    "--host_cxxopt=-fclang-abi-compat=17"
   ];
 
   # Python modules of TensorFlow take the symbols of abseil from what

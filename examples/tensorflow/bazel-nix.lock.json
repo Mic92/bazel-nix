@@ -1,6 +1,291 @@
 {
   "moduleLockOf": "x86_64-linux",
   "systems": {
+    "aarch64-darwin": {
+      "unusedModules": [
+        "aspect_bazel_lib",
+        "aspect_rules_esbuild",
+        "buildozer",
+        "crc32c",
+        "flatbuffers",
+        "fuzztest",
+        "gflags",
+        "google_benchmark",
+        "googletest",
+        "libprotobuf-mutator",
+        "nlohmann_json",
+        "or-tools",
+        "rules_android_ndk",
+        "rules_apple",
+        "rules_closure",
+        "rules_foreign_cc",
+        "rules_jvm_external",
+        "rules_swift",
+        "rules_webtesting"
+      ],
+      "moduleVersions": {
+        "abseil-py": "2.1.0",
+        "apple_support": "2.8.0",
+        "bazel_features": "1.50.0",
+        "bazel_skylib": "1.9.2",
+        "package_metadata": "0.0.7",
+        "platforms": "1.1.0",
+        "pybind11_abseil": "202402.0",
+        "pybind11_bazel": "3.0.0",
+        "pybind11_protobuf": "0.0.0-20250210-f02a2b7",
+        "rules_cc": "0.2.25",
+        "rules_java": "8.16.1",
+        "rules_license": "1.0.0",
+        "rules_pkg": "1.0.1",
+        "rules_proto": "7.1.0",
+        "rules_python": "2.4.5",
+        "rules_shell": "0.8.0",
+        "toml.bzl": "0.4.1"
+      },
+      "moduleLock": {
+        "moduleExtensions": {
+          "@@rules_ml_toolchain+//extensions:cuda_configure.bzl%cuda_configure_ext": {
+            "general": {
+              "bzlTransitiveDigest": "c+t2K5FN/93NmvF6NCvDgEVFchbEE9TbY0KOPJQXeNY=",
+              "usagesDigest": "wXwgG73xJGGfJbHirTf31GLbU0YP8AelNIRUM8I55Vw=",
+              "recordedFileInputs": {},
+              "recordedDirentsInputs": {},
+              "envVariables": {},
+              "generatedRepoSpecs": {
+                "local_config_cuda": {
+                  "repoRuleId": "@@rules_ml_toolchain+//gpu/cuda:cuda_configure.bzl%cuda_configure",
+                  "attributes": {}
+                }
+              },
+              "recordedRepoMappingEntries": [
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cccl",
+                  "xla++cccl_extension+cuda_cccl"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_crt",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_crt"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cublas",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cublas"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cudart",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cudart"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cudnn",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cudnn"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cufft",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cufft"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cupti",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cupti"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_curand",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_curand"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cusolver",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cusolver"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cusparse",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cusparse"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvcc",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvcc"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvdisasm",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvdisasm"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvjitlink",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvjitlink"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvml",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvml"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvptxcompiler",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvptxcompiler"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvtx",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvtx"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvvm",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvvm"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_profiler_api",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_profiler_api"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "llvm_linux_aarch64",
+                  "rules_ml_toolchain++toolchain_ext+llvm_linux_aarch64"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "llvm_linux_x86_64",
+                  "rules_ml_toolchain++toolchain_ext+llvm_linux_x86_64"
+                ]
+              ]
+            }
+          },
+          "@@rules_ml_toolchain+//extensions:nccl_configure.bzl%nccl_configure_ext": {
+            "general": {
+              "bzlTransitiveDigest": "S3d7VFTtdwVgdmg5wPyGlU2WHyaSYIav62FuvM7c9Xc=",
+              "usagesDigest": "zi1VMTjhpsPeMt8P/B8gk4CSHjaOvpnrZtoEXJj9o0w=",
+              "recordedFileInputs": {},
+              "recordedDirentsInputs": {},
+              "envVariables": {},
+              "generatedRepoSpecs": {
+                "local_config_nccl": {
+                  "repoRuleId": "@@rules_ml_toolchain+//gpu/nccl:nccl_configure.bzl%nccl_configure",
+                  "attributes": {}
+                }
+              },
+              "recordedRepoMappingEntries": [
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cccl",
+                  "xla++cccl_extension+cuda_cccl"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_crt",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_crt"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cublas",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cublas"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cudart",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cudart"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cudnn",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cudnn"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cufft",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cufft"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cupti",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cupti"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_curand",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_curand"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cusolver",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cusolver"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_cusparse",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_cusparse"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nccl",
+                  "+nccl_redist_ext+cuda_nccl"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvcc",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvcc"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvdisasm",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvdisasm"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvjitlink",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvjitlink"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvml",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvml"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvptxcompiler",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvptxcompiler"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvtx",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvtx"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_nvvm",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_nvvm"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "cuda_profiler_api",
+                  "rules_ml_toolchain++cuda_redist_init_ext+cuda_profiler_api"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "llvm_linux_aarch64",
+                  "rules_ml_toolchain++toolchain_ext+llvm_linux_aarch64"
+                ],
+                [
+                  "rules_ml_toolchain+",
+                  "llvm_linux_x86_64",
+                  "rules_ml_toolchain++toolchain_ext+llvm_linux_x86_64"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
     "x86_64-linux": {
       "unusedModules": [
         "aspect_bazel_lib",
@@ -410,6 +695,16 @@
       "sha256": "62bdcc276bc2233c34771e29d8dbf5811efc09520067d0b5a364b88bd7269233"
     },
     {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz",
+      "mirrors": [
+        "https://github.com/google/farmhash/archive/0d859a811870d10f53a594927d0d0b97573ad06d.tar.gz"
+      ],
+      "sha256": "18392cf0736e1d62ecbb8d695c31496b6507859e8c75541d7ad0ba092dc52115",
+      "systems": [
+        "aarch64-darwin"
+      ]
+    },
+    {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/flatbuffers/archive/v25.9.23.tar.gz",
       "mirrors": [
         "https://github.com/google/flatbuffers/archive/v25.9.23.tar.gz"
@@ -456,7 +751,10 @@
       "mirrors": [
         "https://github.com/intel/ARM_NEON_2_x86_SSE/archive/a15b489e1222b2087007546b4912e21293ea86ff.tar.gz"
       ],
-      "sha256": "019fbc7ec25860070a1d90e12686fc160cfb33e22aa063c80f52b363f1361e9d"
+      "sha256": "019fbc7ec25860070a1d90e12686fc160cfb33e22aa063c80f52b363f1361e9d",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/jax-ml/ml_dtypes/archive/cdf3a65e61de720c7da08df451894c8cbfdfd2ac/ml_dtypes-cdf3a65e61de720c7da08df451894c8cbfdfd2ac.tar.gz",
@@ -491,7 +789,10 @@
       "mirrors": [
         "https://github.com/oneapi-src/oneDNN/archive/refs/tags/v3.14.1.tar.gz"
       ],
-      "sha256": "3f2bc020ecc3d3ffcee48075d6bd0bf6894007b95a04bdf3531ebb0fd2ef00ac"
+      "sha256": "3f2bc020ecc3d3ffcee48075d6bd0bf6894007b95a04bdf3531ebb0fd2ef00ac",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/openxla/shardy/archive/0b48975ab2045f0d14a691c97f71095e9408c1c6.zip",
@@ -548,6 +849,16 @@
         "https://github.com/yugr/Implib.so/archive/2cce6cab8ff2c15f9da858ea0b68646a8d62aef2.tar.gz"
       ],
       "sha256": "4ef3089969d57a5b60bb41b8212c478eaa15c56941f86d4bf5e7f98a3afd24e8"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.arm.com/kleidi/kleidiai/-/archive/0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f/kleidiai-0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f.zip",
+      "mirrors": [
+        "https://gitlab.arm.com/kleidi/kleidiai/-/archive/0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f/kleidiai-0ec849c4ee7eecc8e79e6808d20bcdd10e8d137f.zip"
+      ],
+      "sha256": "0119fa3e386c27a10c8b4bb5673eec1c4e32a1c09943e8d84cdda2c6660fb79c",
+      "systems": [
+        "aarch64-darwin"
+      ]
     },
     {
       "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/48f0b66cb2c41a392f88be7485205f71b97b1a16/eigen-48f0b66cb2c41a392f88be7485205f71b97b1a16.tar.gz",
