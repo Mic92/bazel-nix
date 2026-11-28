@@ -3,6 +3,7 @@
 {
   lib,
   runCommand,
+  replaceVars,
   symlinkJoin,
   stdenv,
   autoPatchelfHook,
@@ -72,9 +73,6 @@ rec {
   # with rustc, cargo, clippy and rustfmt, such as rustPackages.
   rustToolchain =
     rust:
-    let
-      lib' = "lib/rustlib/${triple}";
-    in
     runCommand "bazel-repo-rust-${rust.rustc.version}" { } ''
       mkdir -p $out/bin
       touch $out/REPO.bazel
@@ -82,90 +80,12 @@ rec {
       for program in ${rust.rustc.unwrapped}/bin/* ${rust.cargo}/bin/cargo ${rust.clippy}/bin/* ${rust.rustfmt}/bin/rustfmt; do
         ln -s $program $out/bin/
       done
-      cat > $out/BUILD.bazel <<'EOF'
-      load("@rules_rust//rust:toolchain.bzl", "rust_stdlib_filegroup", "rust_toolchain")
-
-      package(default_visibility = ["//visibility:public"])
-
-      [
-          filegroup(
-              name = name,
-              srcs = ["bin/" + program],
-          )
-          for name, program in {
-              "rustc": "rustc",
-              "rustdoc": "rustdoc",
-              "cargo": "cargo",
-              "clippy_driver_bin": "clippy-driver",
-              "cargo_clippy_bin": "cargo-clippy",
-              "rustfmt_bin": "rustfmt",
-              "rustfmt": "rustfmt",
-          }.items()
-      ]
-
-      filegroup(
-          name = "rustc_lib",
-          srcs = glob(
-              [
-                  "lib/*.so*",
-                  "${lib'}/codegen-backends/*.so",
-                  "${lib'}/lib/*.so*",
-                  "${lib'}/lib/*.rmeta",
-              ],
-              allow_empty = True,
-          ),
-      )
-
-      filegroup(
-          name = "rust-objcopy",
-          srcs = glob(["${lib'}/bin/rust-objcopy"], allow_empty = True),
-      )
-
-      rust_stdlib_filegroup(
-          name = "rust_std-${triple}",
-          srcs = glob(
-              [
-                  "${lib'}/lib/*.rlib",
-                  "${lib'}/lib/*.rmeta",
-                  "${lib'}/lib/*.so*",
-                  "${lib'}/lib/*.a",
-                  "${lib'}/lib/self-contained/**",
-              ],
-              allow_empty = True,
-          ),
-      )
-
-      alias(
-          name = "rust_lib-${triple}",
-          actual = "rust_std-${triple}",
-      )
-
-      # Links through the C++ toolchain. nixpkgs ships no rust-lld.
-      rust_toolchain(
-          name = "rust_toolchain",
-          rust_doc = "//:rustdoc",
-          rust_std = "//:rust_std-${triple}",
-          rustc = "//:rustc",
-          rust_objcopy = "//:rust-objcopy",
-          rustfmt = "//:rustfmt_bin",
-          cargo = "//:cargo",
-          clippy_driver = "//:clippy_driver_bin",
-          cargo_clippy = "//:cargo_clippy_bin",
-          rustc_lib = "//:rustc_lib",
-          allocator_library = None,
-          global_allocator_library = None,
-          binary_ext = "",
-          staticlib_ext = ".a",
-          dylib_ext = ".so",
-          stdlib_linkflags = ["-ldl", "-lpthread"],
-          default_edition = "2021",
-          exec_triple = "${triple}",
-          target_triple = "${triple}",
-          version = "${rust.rustc.version}",
-          channel = "stable",
-          tags = ["rust_version=${rust.rustc.version}"],
-      )
-      EOF
+      cp ${
+        replaceVars ./toolchains/rust.BUILD.bazel {
+          inherit triple;
+          inherit (rust.rustc) version;
+        }
+      } $out/BUILD.bazel
     '';
 
   # Laid out like the standalone builds rules_python unpacks.

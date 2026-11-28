@@ -55,6 +55,7 @@
   bazel_8,
   patchelf,
   bazelRepositoryCache,
+  bazelNixTooling,
   bazel-buildtools,
   buildEnv,
   which,
@@ -147,13 +148,9 @@ lib.extendMkDerivation {
         ++ lib.mapAttrsToList (name: path: "--override_repository=${name}=${path}") (
           lib.genAttrs unusedRepositories (_: emptyRepository) // repositoryOverrides
         );
-      tooling = lib.fileset.toSource {
-        root = ../.;
-        fileset = ../bazel_nix;
-      };
       run =
         module:
-        "PYTHONPATH=${tooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} ${lib.getExe python3} -m bazel_nix.${module}";
+        "PYTHONPATH=${bazelNixTooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} ${lib.getExe python3} -m bazel_nix.${module}";
       # Programs that scripts of rule sets expect on any system.
       toolList = [
         which

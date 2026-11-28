@@ -86,7 +86,7 @@ in
     "--repo_env=HERMETIC_PYTHON_VERSION=${python312.pythonVersion}"
   ];
 
-  systemModules = map (name: modules.${name}) [
+  systemModules = lib.attrVals [
     "abseil-cpp"
     "boringssl"
     "curl"
@@ -97,7 +97,7 @@ in
     "re2"
     "snappy"
     "zlib"
-  ];
+  ] modules;
 
   # Rule sets that only register toolchains here.
   unusedModules = [

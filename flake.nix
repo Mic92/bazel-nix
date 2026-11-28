@@ -14,8 +14,6 @@
     in
     {
       # buildBazelPackage, mkBazelModule and bazelModules.
-      overlays.default = final: _prev: { bazelNix = final.callPackage ./nix { }; };
-
       legacyPackages = forAllSystems (pkgs: pkgs.callPackage ./nix { });
 
       packages = forAllSystems (

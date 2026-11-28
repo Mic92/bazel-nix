@@ -9,6 +9,7 @@
   stdenvNoCC,
   python3,
   bazel-buildtools,
+  bazelNixTooling,
 }:
 {
   package,
@@ -51,11 +52,6 @@
   patches ? [ ],
 }:
 let
-  # Only the tooling, so that other changes here rebuild no stand-in.
-  tooling = lib.fileset.toSource {
-    root = ../.;
-    fileset = ../bazel_nix;
-  };
   flag = option: value: "${option} ${lib.escapeShellArg value}";
 in
 stdenvNoCC.mkDerivation {
@@ -72,7 +68,7 @@ stdenvNoCC.mkDerivation {
   dontFixup = true;
   installPhase = ''
     ${prepare}
-    PYTHONPATH=${tooling} python3 -m bazel_nix.standin \
+    PYTHONPATH=${bazelNixTooling} python3 -m bazel_nix.standin \
       --source . \
       ${lib.optionalString (targets != [ ]) (flag "--name" name)} \
       ${

@@ -43,7 +43,7 @@ buildBazelPackage {
 
   bazelLock = ./.;
 
-  systemModules = map (name: bazelModules.${name}) [
+  systemModules = lib.attrVals [
     "abseil-cpp"
     "boringssl"
     "brotli"
@@ -61,7 +61,7 @@ buildBazelPackage {
     "xxhash"
     "yaml-cpp"
     "zlib"
-  ];
+  ] bazelModules;
 
   repositoryOverrides =
     bazelToolchainRepos.jdkOverrides jdk25_headless
