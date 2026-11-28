@@ -48,7 +48,7 @@ systemModules = [
   # Ready-made, from nix/modules. gRPC brings abseil-cpp and protobuf along.
   bazelModules.grpc
 
-  # Made by the project.
+  # Your own, for a library that nix/modules lacks.
   (mkBazelModule {
     package = libuv;
     # The source of libuv has no Bazel files, so the labels are listed.
