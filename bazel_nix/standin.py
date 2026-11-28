@@ -8,16 +8,16 @@ installed headers and libraries, and binaries are the installed ones.
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import sys
 from pathlib import Path
 
 from bazel_nix.edit import reduced_module, swap_cc_rules
+from bazel_nix.starlark import call, constants, literal
 
 # What BUILD files of about every C++ module load.
 ALWAYS = ["rules_cc", "bazel_skylib", "platforms"]
-RULES = Path(__file__).with_name("cc.bzl")
+TEMPLATES = Path(__file__).parent
 
 
 def libraries(directory: Path, patterns: list[str]) -> list[str]:
@@ -31,8 +31,7 @@ def libraries(directory: Path, patterns: list[str]) -> list[str]:
     )
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--source",
         type=Path,
@@ -110,7 +109,9 @@ def main() -> int:
         default=[],
         help="kept module that is a stand-in as well",
     )
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
 
     source: Path = args.source
     if args.target:
@@ -127,29 +128,21 @@ def main() -> int:
             files.setdefault(package, {})[name] = path
         for package, names in packages.items():
             (source / package).mkdir(parents=True, exist_ok=True)
-            rules = [f"cc_library(name = {json.dumps(name)})" for name in names]
             offered = files.get(package, {})
             for name, path in offered.items():
                 shutil.copy(path, source / package / name)
-            if offered:
-                rules.append(f"exports_files({json.dumps(list(offered))})")
-            (source / package / "BUILD.bazel").write_text(
-                "\n".join(
-                    [
-                        'load("//bazel_nix:cc.bzl", "cc_library")',
-                        'package(default_visibility = ["//visibility:public"])',
-                        *rules,
-                        "",
-                    ]
-                )
+            shutil.copy(
+                TEMPLATES / "listed.BUILD.bazel", source / package / "BUILD.bazel"
+            )
+            (source / package / "listed.bzl").write_text(
+                constants(LIBRARIES=names, FILES=list(offered))
             )
         # Module resolution takes the highest version asked for, and gives
         # stand-ins whatever version they are.
-        deps = 'bazel_dep(name = "rules_cc", version = "0.1.1")\n' + "".join(
-            f'bazel_dep(name = "{name}", version = "0")\n' for name in args.keep
-        )
         (source / "MODULE.bazel").write_text(
-            f"module(\n    name = {json.dumps(args.name)},\n)\n{deps}"
+            call("module", name=args.name)
+            + call("bazel_dep", name="rules_cc", version="0.1.1")
+            + "".join(call("bazel_dep", name=name, version="0") for name in args.keep)
         )
     if not args.keep_rules:
         swap_cc_rules(source, "//bazel_nix:cc.bzl")
@@ -158,14 +151,15 @@ def main() -> int:
     # real module asks for would only be resolved and fetched for nothing.
     text, repos = reduced_module(source, ALWAYS + args.keep)
     text += "".join(
-        f"register_toolchains({json.dumps(label)})\n" for label in args.toolchains
+        f"register_toolchains({literal(label)})\n" for label in args.toolchains
     )
     (source / "MODULE.bazel").write_text(text)
     (source / "MODULE.bazel.lock").unlink(missing_ok=True)
 
     package = source / "bazel_nix"
     package.mkdir()
-    shutil.copy(RULES, package / "cc.bzl")
+    shutil.copy(TEMPLATES / "cc.bzl", package / "cc.bzl")
+    shutil.copy(TEMPLATES / "installed.BUILD.bazel", package / "BUILD.bazel")
     # Bazel only takes files that belong to the module.
     if args.include:
         (package / "include").symlink_to(args.include)
@@ -184,18 +178,11 @@ def main() -> int:
         target, _, path = item.partition("=")
         binaries[target] = target
         (package / "bin" / target).symlink_to(path)
-    (package / "installed.bzl").write_text(
-        f"BINARIES = {json.dumps(binaries)}\nREPOS = {json.dumps(list(repos.values()))}\n"
-    )
-
     names = libraries(args.lib, args.library) if args.lib else []
     if args.lib:
         (package / "lib").symlink_to(args.lib)
     # Installed libraries need not follow the targets one to one, so every
     # target offers all of them, and the build links with --as-needed.
-    # Shared ones are given as files: rules that link by themselves, like
-    # the ones making several Python modules share libraries, pick the
-    # files out of what they are handed and lose plain options.
     shared = [
         f"lib/lib{name}.so" for name in names if (args.lib / f"lib{name}.so").exists()
     ]
@@ -205,38 +192,15 @@ def main() -> int:
         *([f"-L{args.lib}"] if static else []),
         *(f"-l{name}" for name in static),
     ]
-    needed = [f"@{repos[name]}//bazel_nix:installed" for name in args.dep]
-    (package / "BUILD.bazel").write_text(
-        "\n".join(
-            [
-                'load("@rules_cc//cc:defs.bzl", "cc_library")',
-                "",
-                'package(default_visibility = ["//visibility:public"])',
-                "",
-                'exports_files(glob(["bin/*"], allow_empty = True))',
-                "",
-                "filegroup(",
-                '    name = "headers",',
-                '    srcs = glob(["include/**", "source/**"], allow_empty = True),',
-                ")",
-                "",
-                "cc_library(",
-                '    name = "installed",',
-                f"    srcs = {json.dumps(shared)},",
-                '    hdrs = [":headers"],',
-                '    includes = ["include", "source"],',
-                f"    defines = {json.dumps(args.define)},",
-                f"    linkopts = {json.dumps(options if names else [])},",
-                # The installed headers include the ones of these.
-                f"    deps = {json.dumps(needed)},",
-                ")",
-                "",
-            ]
+    (package / "installed.bzl").write_text(
+        constants(
+            BINARIES=binaries,
+            REPOS=list(repos.values()),
+            LIBRARIES=shared,
+            DEFINES=args.define,
+            LINKOPTS=options if names else [],
+            DEPS=[f"@{repos[name]}//bazel_nix:installed" for name in args.dep],
         )
     )
     print(f"{len(names)} libraries, {len(binaries)} programs", file=sys.stderr)
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

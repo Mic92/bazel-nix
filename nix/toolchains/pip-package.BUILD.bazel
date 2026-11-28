@@ -1,0 +1,34 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_python//python:py_library.bzl", "py_library")
+
+package(default_visibility = ["//visibility:public"])
+
+# Empty for a package that is only needed when the result runs.
+py_library(
+    name = "pkg",
+    srcs = glob(
+        ["site-packages/**/*.py"],
+        allow_empty = True,
+    ),
+    data = glob(
+        ["site-packages/**"],
+        allow_empty = True,
+        exclude = ["site-packages/**/*.py"],
+    ),
+    imports = ["site-packages"],
+)
+
+alias(
+    name = package_name(),
+    actual = ":pkg",
+)
+
+# Empty for a package without C headers.
+cc_library(
+    name = package_name() + "_headers",
+    hdrs = glob(
+        ["headers/**/*.h"],
+        allow_empty = True,
+    ),
+    includes = ["headers"],
+)

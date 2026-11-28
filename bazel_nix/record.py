@@ -16,12 +16,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-from bazel_nix.downloads import write_downloads
+from bazel_nix.downloads import downloads
 from bazel_nix.edit import pin_versions
+from bazel_nix.starlark import call
 
 NONEXISTENT = re.compile(r"overrides on nonexistent module\(s\): ([^\n]*)")
 REGISTRY_SOURCE = re.compile(r"/modules/([^/]+)/([^/]+)/source\.json$")
 REGISTRY_MODULE = re.compile(r"/modules/([^/]+)/[^/]+/MODULE\.bazel$")
+# What the recording leaves beside the lockfile of Bazel.
+LOCK = "bazel-nix.lock.json"
 CANONICAL = re.compile(r"^@@([^/]*)//", re.MULTILINE)
 
 
@@ -60,7 +63,7 @@ class Recording:
         for name in sorted(self.unused - self.gone - self.keep):
             directory = self.work / "empty" / name
             directory.mkdir(parents=True, exist_ok=True)
-            (directory / "MODULE.bazel").write_text(f'module(name = "{name}")\n')
+            (directory / "MODULE.bazel").write_text(call("module", name=name))
             (directory / "BUILD.bazel").touch()
             flags.append(f"--override_module={name}={directory}")
         return flags
@@ -211,8 +214,7 @@ class Recording:
                 shutil.rmtree(directory)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="directory")
     parser.add_argument("--target", action="append", default=[])
@@ -225,15 +227,21 @@ def main() -> None:
     parser.add_argument(
         "--file", action="append", default=[], help="file the analysis rewrites"
     )
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="find the unused modules anew, for when one of them came into use",
+    )
     parser.add_argument("flags", nargs="*", help="arguments of bazel build")
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> None:
 
     recording = Recording(args, args.flags)
-    listed = args.output / "unused-modules.json"
-    if listed.exists():
-        # The list of the last recording is the starting point. Delete it
-        # when a module on it came into use.
-        recording.unused |= set(json.loads(listed.read_text()))
+    lock = args.output / LOCK
+    if lock.exists() and not args.fresh:
+        # The list of the last recording is the starting point.
+        recording.unused |= set(json.loads(lock.read_text())["unusedModules"])
     recording.settle()
     # Reading fewer versions can take modules out of the graph.
     recording.pin(recording.versions())
@@ -245,22 +253,16 @@ def main() -> None:
         sys.exit(log)
     subprocess.run([*recording.root, "shutdown"], check=False)
 
-    pinned = args.output / "module-versions.json"
-    pinned.write_text(json.dumps(recording.pins, indent=2, sort_keys=True) + "\n")
-    unused = sorted(recording.unused - recording.gone - recording.keep)
-    listed.write_text(json.dumps(unused, indent=2) + "\n")
-    write_downloads(
-        Path("MODULE.bazel.lock"),
-        args.work / "cache",
-        args.work / "rules.log",
-        args.output / "downloads.json",
-    )
+    recorded = {
+        "unusedModules": sorted(recording.unused - recording.gone - recording.keep),
+        "moduleVersions": dict(sorted(recording.pins.items())),
+        "downloads": downloads(
+            Path("MODULE.bazel.lock"), args.work / "cache", args.work / "rules.log"
+        ),
+    }
+    lock.write_text(json.dumps(recorded, indent=2) + "\n")
     shutil.copy("MODULE.bazel.lock", args.output / "MODULE.bazel.lock")
     for name in args.file:
         destination = args.output / "files" / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(name, destination)
-
-
-if __name__ == "__main__":
-    main()

@@ -108,16 +108,23 @@ System modules need sandboxed actions (`--spawn_strategy=sandboxed`).
     nix run .#bant.record -- examples/bant
 
 This unpacks and patches the source like the build, runs the analysis phase
-of Bazel with network access and writes to the directory:
+of Bazel with network access and writes two files to the directory. Both
+are generated and never edited by hand. What you decide goes into the
+package: `unusedModules`, `usedModules` and the other attributes.
 
-- `downloads.json`: URL and hash of every download. Each entry is fetched
-  with `fetchurl`, so an update only downloads the files that changed.
 - `MODULE.bazel.lock`: the lock file of Bazel.
-- `unused-modules.json`: modules that are not fetched, or fetched and not
-  part of the targets. The analysis is repeated without them. Modules that
-  the analysis fails without are kept.
-- `module-versions.json`: the version every module resolved to. The build
-  pins them, so Bazel only reads the registry files of one version.
+- `bazel-nix.lock.json`, with three entries:
+  - `downloads`: URL and hash of every download. Each one is fetched with
+    `fetchurl`, so an update only downloads the files that changed.
+  - `unusedModules`: modules that are not fetched, or fetched and not part
+    of the targets. The analysis is repeated without them. Modules that
+    the analysis fails without are kept.
+  - `moduleVersions`: the version every module resolved to. The build pins
+    them, so Bazel only reads the registry files of one version.
+
+A recording starts from the unused modules of the last one. When one of
+them came into use, `nix run .#bant.record -- --fresh examples/bant` finds
+them anew.
 
 The result depends on the state of the Bazel registry at the time of
 recording, and is valid for the platform it was recorded on.

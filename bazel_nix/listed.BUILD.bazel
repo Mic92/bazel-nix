@@ -1,0 +1,8 @@
+load("//bazel_nix:cc.bzl", "cc_library")
+load(":listed.bzl", "FILES", "LIBRARIES")
+
+package(default_visibility = ["//visibility:public"])
+
+[cc_library(name = name) for name in LIBRARIES]
+
+exports_files(FILES)

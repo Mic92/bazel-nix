@@ -4,7 +4,7 @@
 #
 #   bazelTargets   labels to build
 #   bazelFlags     further options of `bazel build`
-#   bazelLock      directory holding downloads.json and MODULE.bazel.lock.
+#   bazelLock      directory holding bazel-nix.lock.json and MODULE.bazel.lock.
 #                  `nix run .#<package>.record -- <directory>` writes both.
 #   systemModules  stand-ins from bazelModules or mkBazelModule. Bazel
 #                  uses them in place of the modules of the same name.
@@ -41,7 +41,7 @@
 #                  languages. They become empty, which saves fetching them
 #                  and the toolchains they register.
 #                  The recording finds the ones that are never fetched
-#                  by itself and lists them in unused-modules.json,
+#                  by itself and lists them in bazel-nix.lock.json,
 #                  with the ones named here that are in the graph.
 #   usedModules    names of modules the recording must leave alone:
 #                  ones that are never fetched and still matter, since
@@ -56,13 +56,11 @@
   patchelf,
   bazelRepositoryCache,
   bazelNixTooling,
-  bazel-buildtools,
   buildEnv,
   which,
   unzip,
   zip,
   bash,
-  python3,
   runCommand,
   writeShellScriptBin,
   writeText,
@@ -108,12 +106,20 @@ lib.extendMkDerivation {
       ...
     }@args:
     let
-      downloads = bazelLock + "/downloads.json";
       lockFile = bazelLock + "/MODULE.bazel.lock";
-      recorded = builtins.pathExists downloads;
-      cache = bazelRepositoryCache (
-        if recorded then downloads else builtins.toFile "downloads.json" "[]"
-      );
+      # Written by the recording. Before the first one there is nothing
+      # to fetch and nothing known to be unused.
+      recordedFile = bazelLock + "/bazel-nix.lock.json";
+      recorded =
+        if builtins.pathExists recordedFile then
+          lib.importJSON recordedFile
+        else
+          {
+            downloads = [ ];
+            moduleVersions = { };
+            inherit unusedModules;
+          };
+      cache = bazelRepositoryCache recorded.downloads;
 
       # Stand-ins bring the stand-ins their headers need.
       modules = map (item: item.module) (
@@ -130,27 +136,18 @@ lib.extendMkDerivation {
         name:
         runCommand "bazel-module-${name}-empty" { } ''
           mkdir $out
-          echo 'module(name = "${name}")' > $out/MODULE.bazel
+          cp ${writeText "MODULE.bazel" "module(name = ${builtins.toJSON name})\n"} $out/MODULE.bazel
           touch $out/BUILD.bazel
         '';
-      # Written by the recording: modules that the analysis never fetched.
-      detectedFile = bazelLock + "/unused-modules.json";
-      detected = lib.importJSON detectedFile;
-      # Written by the recording: the version each module resolved to.
-      versionsFile = bazelLock + "/module-versions.json";
       overrides =
-        map (name: "--override_module=${name}=${emptyModule name}") (
-          if builtins.pathExists detectedFile then detected else unusedModules
-        )
+        map (name: "--override_module=${name}=${emptyModule name}") recorded.unusedModules
         ++ fixedOverrides;
       fixedOverrides =
         map (module: "--override_module=${module.moduleName}=${module}") modules
         ++ lib.mapAttrsToList (name: path: "--override_repository=${name}=${path}") (
           lib.genAttrs unusedRepositories (_: emptyRepository) // repositoryOverrides
         );
-      run =
-        module:
-        "PYTHONPATH=${bazelNixTooling} BUILDOZER=${lib.getExe' bazel-buildtools "buildozer"} ${lib.getExe python3} -m bazel_nix.${module}";
+      run = command: "${lib.getExe bazelNixTooling} ${command}";
       # Programs that scripts of rule sets expect on any system.
       toolList = [
         which
@@ -286,8 +283,8 @@ lib.extendMkDerivation {
           # Bazel adds to its cache, so it gets a writable directory of links.
           cp -rs ${cache} $NIX_BUILD_TOP/repository-cache
           chmod -R u+w $NIX_BUILD_TOP/repository-cache
-          ${lib.optionalString (builtins.pathExists versionsFile) ''
-            ${run "edit"} --pin-versions ${versionsFile}
+          ${lib.optionalString (recorded.moduleVersions != { }) ''
+            ${run "edit"} --pin-versions ${writeText "module-versions.json" (builtins.toJSON recorded.moduleVersions)}
           ''}
           # Actions that name no shell get the one that knows the tools.
           PATH=${shell}/bin:$PATH
@@ -314,8 +311,14 @@ lib.extendMkDerivation {
         # writes down what it fetched. Bazel fetches nothing after analysis.
         record = writeShellScriptBin "record-${finalAttrs.pname}" ''
           set -euo pipefail
+          fresh=()
+          if [ "''${1:-}" = --fresh ]; then
+            fresh=(--fresh)
+            shift
+          fi
           if [ $# != 1 ]; then
-            echo "usage: $0 <directory for downloads.json and MODULE.bazel.lock>" >&2
+            echo "usage: $0 [--fresh] <directory for bazel-nix.lock.json and MODULE.bazel.lock>" >&2
+            echo "--fresh finds the unused modules anew, for when one of them came into use" >&2
             exit 1
           fi
           target=$(realpath "$1")
@@ -332,8 +335,8 @@ lib.extendMkDerivation {
           ${lib.concatStrings (
             lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}\n") recordEnv
           )}
-          ${run "recording"} \
-            --work "$work" --output "$target" \
+          ${run "record"} \
+            --work "$work" --output "$target" "''${fresh[@]}" \
             ${
               lib.escapeShellArgs (
                 map (name: "--target=${name}") finalAttrs.bazelTargets

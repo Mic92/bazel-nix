@@ -1,4 +1,5 @@
-# A Bazel --repository_cache directory made of one fetchurl per file.
+# A Bazel --repository_cache directory made of one fetchurl per file,
+# from the downloads a recording lists.
 {
   lib,
   fetchurl,
@@ -27,5 +28,5 @@ linkFarm "bazel-repository-cache" (
         );
       };
     }
-  ) (lib.importJSON downloads)
+  ) downloads
 )

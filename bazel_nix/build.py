@@ -67,8 +67,7 @@ def fix_interpreters(external: Path, tools: Path) -> int:
     return changed
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--output-user-root", type=Path, required=True)
     parser.add_argument("--tools", type=Path, required=True)
     parser.add_argument(
@@ -77,7 +76,9 @@ def main() -> int:
         help="shell script run in the directory of fetched repositories",
     )
     parser.add_argument("arguments", nargs="*", help="arguments of bazel build")
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
     bazel = ["bazel", f"--output_user_root={args.output_user_root}"]
 
     fetched = -1
@@ -106,7 +107,3 @@ def main() -> int:
         # The server remembers the failure.
         subprocess.run([*bazel, "shutdown"], check=False)
     return subprocess.run([*bazel, "build", *args.arguments], check=False).returncode
-
-
-if __name__ == "__main__":
-    sys.exit(main())

@@ -147,10 +147,8 @@ def is_metadata(path: Path) -> bool:
         return False
 
 
-def write_downloads(
-    lockfile: Path, cache: Path, rules_log: Path | None, output: Path
-) -> None:
-    """List the files of a repository cache with where each came from."""
+def downloads(lockfile: Path, cache: Path, rules_log: Path | None) -> list[dict]:
+    """The files of a repository cache with where each came from."""
     store = cache / "content_addressable" / "sha256"
     known = {
         digest: [url]
@@ -182,7 +180,6 @@ def write_downloads(
                 }
             )
     files.sort(key=lambda item: item["url"])
-    output.write_text(json.dumps(files, indent=2) + "\n")
     print(f"{len(files)} files", file=sys.stderr)
     if unknown:
         # Such a download has no checksum, so Bazel cannot take it from a
@@ -195,3 +192,4 @@ def write_downloads(
     for digest in unknown:
         size = (store / digest / "file").stat().st_size
         print(f"  {digest} ({size} bytes)", file=sys.stderr)
+    return files

@@ -2,18 +2,19 @@
 
 As a program it edits the MODULE.bazel of a project:
 
-    python3 -m bazel_nix.edit --drop-extension go_sdk --drop-toolchains @llvm_toolchain//:all
+    bazel-nix edit --drop-extension go_sdk --drop-toolchains @llvm_toolchain//:all
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from bazel_nix.starlark import call
 
 CC_RULES = ["cc_library", "cc_binary", "cc_test", "cc_shared_library"]
 MODULE = "//MODULE.bazel"
@@ -25,7 +26,7 @@ def buildozer(root: Path, commands: list[str], targets: list[str]) -> list[str]:
         return []
     result = subprocess.run(
         [
-            os.environ.get("BUILDOZER", "buildozer"),
+            "buildozer",
             "-root_dir",
             str(root),
             *commands,
@@ -110,22 +111,16 @@ def reduced_module(root: Path, keep: list[str]) -> tuple[str, dict[str, str]]:
             for row in rows
         ]
 
-    def call(function: str, values: dict[str, str]) -> str:
-        arguments = ", ".join(
-            f"{name} = {json.dumps(value)}" for name, value in values.items()
-        )
-        return f"{function}({arguments})"
-
     module = attributes(f"{MODULE}:%module", ["name", "repo_name"])
-    lines = [call("module", module[0] if module else {}), ""]
+    lines = [call("module", **(module[0] if module else {}))]
     repos = {}
     for dep in attributes(
         f"{MODULE}:%bazel_dep", ["name", "version", "repo_name", "dev_dependency"]
     ):
         if dep["name"] in keep and dep.pop("dev_dependency", "False") != "True":
-            lines.append(call("bazel_dep", dep))
+            lines.append(call("bazel_dep", **dep))
             repos[dep["name"]] = dep.get("repo_name", dep["name"])
-    return "\n".join(lines) + "\n", repos
+    return "".join(lines), repos
 
 
 OVERRIDES = [
@@ -149,13 +144,12 @@ def pin_versions(root: Path, versions: dict[str, str]) -> None:
         for line in buildozer(root, ["print module_name"], [f"{MODULE}:%{kind}"])
     }
     lines = [
-        f"single_version_override(module_name = {json.dumps(name)}, "
-        f"version = {json.dumps(version)})"
+        call("single_version_override", module_name=name, version=version)
         for name, version in sorted(versions.items())
         if name not in overridden
     ]
     with (root / "MODULE.bazel").open("a") as file:
-        file.write("\n" + "\n".join(lines) + "\n")
+        file.write("\n" + "".join(lines))
 
 
 def swap_cc_rules(root: Path, path: str) -> None:
@@ -175,8 +169,7 @@ def swap_cc_rules(root: Path, path: str) -> None:
             buildozer(root, [f"replace_load {path} {' '.join(loaded)}"], [target])
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Edit the MODULE.bazel of a project.")
+def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--root", type=Path, default=Path())
     parser.add_argument(
         "--drop-extension",
@@ -198,7 +191,9 @@ def main() -> int:
         metavar="FILE",
         help="JSON object of module names and the versions they resolve to",
     )
-    args = parser.parse_args()
+
+
+def run(args: argparse.Namespace) -> int:
     for name in args.drop_extension:
         drop_extension(args.root, name)
     for label in args.drop_toolchains:
@@ -206,7 +201,3 @@ def main() -> int:
     if args.pin_versions:
         pin_versions(args.root, json.loads(args.pin_versions.read_text()))
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

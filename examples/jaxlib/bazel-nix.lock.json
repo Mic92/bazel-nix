@@ -1,0 +1,456 @@
+{
+  "unusedModules": [
+    "abseil-py",
+    "aspect_bazel_lib",
+    "aspect_rules_esbuild",
+    "aspect_rules_js",
+    "aspect_rules_ts",
+    "buildozer",
+    "envoy_api",
+    "google_benchmark",
+    "googletest",
+    "gutil",
+    "or-tools",
+    "pybind11_abseil",
+    "pybind11_protobuf",
+    "rules_go",
+    "rules_nodejs",
+    "rules_swift",
+    "toml.bzl"
+  ],
+  "moduleVersions": {
+    "apple_support": "2.8.0",
+    "bazel_features": "1.50.0",
+    "bazel_skylib": "1.9.2",
+    "flatbuffers": "25.9.23",
+    "package_metadata": "0.0.7",
+    "platforms": "1.1.0",
+    "pybind11_bazel": "3.0.0",
+    "rules_cc": "0.2.25",
+    "rules_java": "9.1.0",
+    "rules_license": "1.0.0",
+    "rules_pkg": "1.0.1",
+    "rules_proto": "7.1.0",
+    "rules_python": "2.2.0",
+    "rules_shell": "0.8.0"
+  },
+  "downloads": [
+    {
+      "url": "https://bcr.bazel.build/bazel_registry.json",
+      "sha256": "8a28e4aff06ee60aed2a8c281907fb8bcbf3b753c91fb5a5c57da3215d5b3497"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.0/MODULE.bazel",
+      "sha256": "c45f5176057092afba0be6c48a9ea02101666802f8be536947e099e94757f8ed"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.0/patches/module_dot_bazel_version.patch",
+      "sha256": "c59c75581f510e529f119dc4af657c7171ee4d3edad9da5792eac720b3dfdb7e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.0/source.json",
+      "sha256": "b7f6d87669c206adaa7d82cc44733349c63e341b80a0e049496ebd91d78c3472"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.50.0/MODULE.bazel",
+      "sha256": "2083ef9c7a469f520890483ccf8e0189d6e71e2117e7752e15e6554433d5ae3e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.50.0/patches/module_dot_bazel_version.patch",
+      "sha256": "a9339c4684b9691dba04ac4ab4334ae55f4eb7dfd305dbb054d9c850f03f8d1c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.50.0/source.json",
+      "sha256": "e0ee3debde2789ff56e4452e612d126925ba9ab64d4bde79c67f099d2902df9b"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_skylib/1.9.2/MODULE.bazel",
+      "sha256": "8c51259b0f4481475586dbfede7591e57b75702e637f840f6138eec80c34b270"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_skylib/1.9.2/source.json",
+      "sha256": "41cbde7546542dee2f26e3f10bf1c4ac57909943194b7ac48cc5238a01893aa8"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/flatbuffers/25.9.23/MODULE.bazel",
+      "sha256": "32753ba60bf3bacfe7737c0f3e8e3e55624b19af5d398c485580d57492d145d8"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/flatbuffers/25.9.23/source.json",
+      "sha256": "a2116f0017f6896353fd3abf65ef2b89b0a257e8a87f395c5000f53934829f31"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/MODULE.bazel",
+      "sha256": "7adb03933fc8401f495800cf4eafcff0edc6da0ff55c7db223ef69d19f689486"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/source.json",
+      "sha256": "50639625e937b56115012674c797cca7a05a96b4878c87d803c13dc2b31de8a0"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/platforms/1.1.0/MODULE.bazel",
+      "sha256": "1c0c09f5bdcf4b3f924720d2478a3711cb39f4977019ca5988685e5b7e18b3d2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/platforms/1.1.0/source.json",
+      "sha256": "fcf351c47596c939140ab0d333dfdd08ed1ea6ce33c2fe70c12493a301cf1344"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/pybind11_bazel/3.0.0/MODULE.bazel",
+      "sha256": "a2bfa6020ed603a00d944161c63173c7f109774e99bee0c2cd8dbf24159f8134"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/pybind11_bazel/3.0.0/source.json",
+      "sha256": "d8f5104d4c21d272bf327ebe44366fb0b4c036cdaa1f5cceb21a408ca4ef2ef8"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/MODULE.bazel",
+      "sha256": "4a3d4f3606d3b3190be495dbc497acca552807d1d5540661ef0d1658472882e3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/patches/module_dot_bazel_version.patch",
+      "sha256": "e0db991df11860808e9691857a12ef8150689257cf541859f55f59b643996ed7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/source.json",
+      "sha256": "8df28a9a97b878fe45f0a4f4adf019869dda51a60ee2f6e15a0c79656a25058d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_java/9.1.0/MODULE.bazel",
+      "sha256": "ee63f27e36a3fada80342869361182f120a9819c74320e8e65b1e04ba0cd7a9d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_java/9.1.0/source.json",
+      "sha256": "da589573c1dee2c9ac4a568b301269a2e8191110ff0345c1a959fa7ea6c4dfd6"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/MODULE.bazel",
+      "sha256": "a7fda60eefdf3d8c827262ba499957e4df06f659330bbe6cdbdb975b768bb65c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/source.json",
+      "sha256": "a52c89e54cc311196e478f8382df91c15f7a2bfdf4c6cd0e2675cc2ff0b56efb"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_pkg/1.0.1/MODULE.bazel",
+      "sha256": "5b1df97dbc29623bccdf2b0dcd0f5cb08e2f2c9050aab1092fd39a41e82686ff"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_pkg/1.0.1/source.json",
+      "sha256": "bd82e5d7b9ce2d31e380dd9f50c111d678c3bdaca190cb76b0e1c71b05e1ba8a"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/MODULE.bazel",
+      "sha256": "002d62d9108f75bb807cd56245d45648f38275cb3a99dcd45dfb864c5d74cb96"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/patches/MODULE.bazel.patch",
+      "sha256": "402e618f1fd065367775e8a5d71f6a4f4362e86d7e66215a43ec461ed5d1d071"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/patches/module_dot_bazel_version.patch",
+      "sha256": "185b5f3678d79528449a9de8d07893abc0167f46293712e498654cb7df1071f2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/source.json",
+      "sha256": "39f89066c12c24097854e8f57ab8558929f9c8d474d34b2c00ac04630ad8940e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.2.0/MODULE.bazel",
+      "sha256": "9ce85518b14625a3abec3c95e3fa739ab0578e58240ef829af20efebcdebc41a"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.2.0/patches/module_dot_bazel_version.patch",
+      "sha256": "03df7784307f558459ac39442eda1f866838dc96efddcb502b11fad559a6c4fa"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.2.0/source.json",
+      "sha256": "274b1ca2363520292527f21b8237aa0f562003ea5912ad07d96d98e87738f618"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/MODULE.bazel",
+      "sha256": "f6a89f1d6a669a26f28fe814503857055d76306b79cfc11d12399af08d0b80ae"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/patches/module_dot_bazel_version.patch",
+      "sha256": "2c4ace6f2dd390bdc5a4da7b36a4b726f82e7f34e675ffb30df9ca48f6bf88db"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/source.json",
+      "sha256": "eb53cc815bc503c6683c5fe12d943f98883f81fc22f51403ec8a95610cba4195"
+    },
+    {
+      "url": "https://github.com/bazel-contrib/bazel_features/releases/download/v1.50.0/bazel_features-v1.50.0.tar.gz",
+      "sha256": "094367e732ece23f334eaf84089a720b861d053beeba6a6a68356d3aee1dc32b",
+      "ids": [
+        "id-7122d2e195730113598dd215a94d713d6c734757a45bbf09200c064c8bdb9bc2"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_python/releases/download/2.2.0/rules_python-2.2.0.tar.gz",
+      "sha256": "e11d2e1efce1589e5bdfa93986712c74fc7467a0f093143d489d2ef5ebb1ed2a",
+      "ids": [
+        "id-b5fe79ae04489f4cf168882b1af2bae4cb730d375cf203ce3f38943ec2e309bc"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_shell/releases/download/v0.8.0/rules_shell-v0.8.0.tar.gz",
+      "sha256": "20721f63908879c083f94869e618ea8d4ff5edb91ff9a72a2ebee357fdbc352d",
+      "ids": [
+        "id-bb6b33f9bf603a19b6e7c28b810c6a559eda26b0f19d2f967c0c160e976d62a3"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/supply-chain/releases/download/v0.0.7/supply-chain-v0.0.7.tar.gz",
+      "sha256": "8f27dc7393e3f3bdc793bdc4ba36d67a63c22cc9d38cc65d3204654974ea4563",
+      "ids": [
+        "id-ab39364f9dea5f3d952a297e05c9b59f953668a6a31be656725cb80ea5345e59"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/apple_support/releases/download/2.8.0/apple_support.2.8.0.tar.gz",
+      "sha256": "7830e480103a26c9627ae95933adfb17f1f0522a9482fcc38ea0e52093db9b19",
+      "ids": [
+        "id-cd19cd18d21a92972a0270d835228eee7b5e4e29f5cbc06dac74963903ec2d72"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/bazel-skylib/releases/download/1.9.2/bazel-skylib-1.9.2.tar.gz",
+      "sha256": "37cdfbc6faefea94f7b37760a305c98c08981116c2bc9e821e3b423221fad8c8",
+      "ids": [
+        "id-7af5b443eeee659337872ef553493bbbbe749c5739342d53aa7afca93c6a2348"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/platforms/releases/download/1.1.0/platforms-1.1.0.tar.gz",
+      "sha256": "dbad4a23abcca6171e47b79edc53bd6a41067a3b75f9e8b104656b459ff25046",
+      "ids": [
+        "id-493164b67a27a9b5bf718efaba0575d023411405b0ba19048128ebfd8be18045"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_cc/releases/download/0.2.25/rules_cc-0.2.25.tar.gz",
+      "sha256": "bd7124a844d0403b4b353bcea34d6c8b2ba88dc26881c26c9ee668da89b71846",
+      "ids": [
+        "id-2381fc056f5529bf7810ab2086e07350461d35175c0f9c0fa4af9fb45b1e63e7"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_java/releases/download/9.1.0/rules_java-9.1.0.tar.gz",
+      "sha256": "4e1a28a25c2efa53500c928d22ceffbc505dd95b335a2d025836a293b592212f",
+      "ids": [
+        "id-4bae247513a8f547d7859f928b1445b286d472fffab9f3f130513b27fff328bb"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_license/releases/download/1.0.0/rules_license-1.0.0.tar.gz",
+      "sha256": "26d4021f6898e23b82ef953078389dd49ac2b5618ac564ade4ef87cced147b38",
+      "ids": [
+        "id-6c4d1bc143996634cd77343420dfa2435acc7ec5d5d62f97d8da70d68c5d4aa1"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_pkg/releases/download/1.0.1/rules_pkg-1.0.1.tar.gz",
+      "sha256": "d20c951960ed77cb7b341c2a59488534e494d5ad1d30c4818c736d57772a9fef",
+      "ids": [
+        "id-747c9c7809c62b704a40402019c1655e577a3799346862d09db16fbd49c8500e"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_proto/releases/download/7.1.0/rules_proto-7.1.0.tar.gz",
+      "sha256": "14a225870ab4e91869652cfd69ef2028277fc1dc4910d65d353b62d6e0ae21f4",
+      "ids": [
+        "id-17bf69504830b36d22cea09a8783083b32e3e9a4126bf1a3386e26df9cf7b34f"
+      ]
+    },
+    {
+      "url": "https://github.com/google-ml-infra/rules_ml_toolchain/archive/3a4df0c8e9e51687ac4c62c793a00a27286e5e83.tar.gz",
+      "sha256": "f7ee2ba7040cbfbecfc40f8018c5a9c1c8e2a1a9161e2e2727b510d223c7ac9a",
+      "ids": [
+        "id-183be5d69337c4efc436f9c6f39e14a76ac95e18a6544e5a023329bea1d0699c"
+      ]
+    },
+    {
+      "url": "https://github.com/google/flatbuffers/archive/refs/tags/v25.9.23.tar.gz",
+      "sha256": "9102253214dea6ae10c2ac966ea1ed2155d22202390b532d1dea64935c518ada",
+      "ids": [
+        "id-5dd9a20672ca7600b97e23df89019e4234952acd01ea1a4da3b98b5446cf56ef"
+      ]
+    },
+    {
+      "url": "https://github.com/openxla/xla/archive/d867969800d4a8fd045505eabc65e1e66f30794f.tar.gz",
+      "sha256": "50a67f42a9f8536ef84cbe2de5c988f3b33dc9844857392c6e61690b2e7fdf88",
+      "ids": [
+        "id-8d12db65bdbaad377bf89df894c1bf88b3b513825a407d85ec163fa3bede6dde"
+      ]
+    },
+    {
+      "url": "https://github.com/pybind/pybind11/archive/refs/tags/v3.0.0.tar.gz",
+      "sha256": "453b1a3e2b266c3ae9da872411cadb6d693ac18063bd73226d96cfb7015a200c",
+      "ids": [
+        "id-f56c30535b1139fb56321a4095384720b652f0393b9a2cbc2b37effc910d38cd"
+      ]
+    },
+    {
+      "url": "https://github.com/pybind/pybind11_bazel/releases/download/v3.0.0/pybind11_bazel-3.0.0.tar.gz",
+      "sha256": "0d2f0fbd184ccd94b852943f912c3de87e5ff6325ba9c37eafe7f47930263fdc",
+      "ids": [
+        "id-4afc6a11b032eeb62b0359cacf52d32e3cd82ad7444db5e8d5a0eea45edad593"
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/download.open-mpi.org/release/hwloc/v2.7/hwloc-2.7.1.tar.gz",
+      "mirrors": [
+        "https://download.open-mpi.org/release/hwloc/v2.7/hwloc-2.7.1.tar.gz"
+      ],
+      "sha256": "4cb0a781ed980b03ad8c48beb57407aa67c4b908e45722954b9730379bc7f6d5"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz",
+      "mirrors": [
+        "https://github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz"
+      ],
+      "sha256": "a8424ad3b0affd4c57ed26f0f3d8a29604f0e1f2ef2089f497f614b1c94c7236"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz",
+      "mirrors": [
+        "https://github.com/dmlc/dlpack/archive/77aafa4d3b0f80feffce9ad4c718dd26751ee0e4.tar.gz"
+      ],
+      "sha256": "c32e9389f4cb079a3d1fdf0077c257650d00f824df4c079c9468b29fcafcfec7"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/dsharlet/slinky/archive/a3eec6fcfe3093be04d6c3d7dcab7d4e70bdd0dc.zip",
+      "mirrors": [
+        "https://github.com/dsharlet/slinky/archive/a3eec6fcfe3093be04d6c3d7dcab7d4e70bdd0dc.zip"
+      ],
+      "sha256": "cca25390873ad01a6e461edd39d220fb16c912beba2ebe02ae3b897ca63f30ef"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/eschnett/mpitrampoline/archive/25efb0f7a4cd00ed82bafb8b1a6285fc50d297ed.tar.gz",
+      "mirrors": [
+        "https://github.com/eschnett/mpitrampoline/archive/25efb0f7a4cd00ed82bafb8b1a6285fc50d297ed.tar.gz"
+      ],
+      "sha256": "5a36656205c472bdb639bffebb0f014523b32dda0c2cbedd9ce7abfc9e879e84"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/facebookincubator/gloo/archive/54cbae0d3a67fa890b4c3d9ee162b7860315e341.tar.gz",
+      "mirrors": [
+        "https://github.com/facebookincubator/gloo/archive/54cbae0d3a67fa890b4c3d9ee162b7860315e341.tar.gz"
+      ],
+      "sha256": "61089361dbdbc9d6f75e297148369b13f615a3e6b78de1be56cce74ca2f64940"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/XNNPACK/archive/0a66ebb5817fce48df605451444dcfc27a5e4ee4.zip",
+      "mirrors": [
+        "https://github.com/google/XNNPACK/archive/0a66ebb5817fce48df605451444dcfc27a5e4ee4.zip"
+      ],
+      "sha256": "cb485a0fe76dec243568ec6ce6c0b75e18909ed7df5459921b46eaada332fe8f"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/brotli/archive/refs/tags/v1.1.0.tar.gz",
+      "mirrors": [
+        "https://github.com/google/brotli/archive/refs/tags/v1.1.0.tar.gz"
+      ],
+      "sha256": "e720a6ca29428b803f4ad165371771f5398faba397edf6778837a18599ea13ff"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/highwayhash/archive/c13d28517a4db259d738ea4886b1f00352a3cc33.tar.gz",
+      "mirrors": [
+        "https://github.com/google/highwayhash/archive/c13d28517a4db259d738ea4886b1f00352a3cc33.tar.gz"
+      ],
+      "sha256": "c0e2b9931fbcce3bfbcd7999c3c114f404ac0f8b89775a5bbccbcaa501868e58"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/riegeli/archive/9f2744dc23e81d84c02f6f51244e9e9bb9802d57.tar.gz",
+      "mirrors": [
+        "https://github.com/google/riegeli/archive/9f2744dc23e81d84c02f6f51244e9e9bb9802d57.tar.gz"
+      ],
+      "sha256": "f63337f63f794ba9dc7dd281b20af3d036dfe0c1a5a4b7b8dc20b39f7e323b97"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/jax-ml/ml_dtypes/archive/00d98cd92ade342fef589c0470379abb27baebe9/ml_dtypes-00d98cd92ade342fef589c0470379abb27baebe9.tar.gz",
+      "mirrors": [
+        "https://github.com/jax-ml/ml_dtypes/archive/00d98cd92ade342fef589c0470379abb27baebe9/ml_dtypes-00d98cd92ade342fef589c0470379abb27baebe9.tar.gz"
+      ],
+      "sha256": "f6e5880666661351e6cd084ac4178ddc4dabcde7e9a73722981c0d1500cf5937"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/llvm/llvm-project/archive/2b35fb9283a44aae92cb72a41d077ee8de2be7ad.tar.gz",
+      "mirrors": [
+        "https://github.com/llvm/llvm-project/archive/2b35fb9283a44aae92cb72a41d077ee8de2be7ad.tar.gz"
+      ],
+      "sha256": "b61c85c97cde1c3e96ea7cfd09737c24578d6d0656c392d79ce402da6904b828"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/oneapi-src/oneDNN/archive/refs/tags/v3.12.3.tar.gz",
+      "mirrors": [
+        "https://github.com/oneapi-src/oneDNN/archive/refs/tags/v3.12.3.tar.gz"
+      ],
+      "sha256": "12d8551668515c64adae2b26e5ebeeefa48b1ad1035717fe8718fd702c5e066b"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/openxla/shardy/archive/38ab99f4d252c59d491899a694fe8cbadfeccec3.zip",
+      "mirrors": [
+        "https://github.com/openxla/shardy/archive/38ab99f4d252c59d491899a694fe8cbadfeccec3.zip"
+      ],
+      "sha256": "f8a14581ac86bf170c1aa6814daa000112f9c3a93afa677c28315433e7b2a33f"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/openxla/stablehlo/archive/b9029ac2228a12e176ea20e56f7d3dcb6bf8a019.zip",
+      "mirrors": [
+        "https://github.com/openxla/stablehlo/archive/b9029ac2228a12e176ea20e56f7d3dcb6bf8a019.zip"
+      ],
+      "sha256": "16af6c8f0baacda15dd72d98dc295a213be455b8fa1899af46e144d6dae670bd"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/pytorch/cpuinfo/archive/8ce83db858065145192c97af90cb668ad72a12e9.zip",
+      "mirrors": [
+        "https://github.com/pytorch/cpuinfo/archive/8ce83db858065145192c97af90cb668ad72a12e9.zip"
+      ],
+      "sha256": "fe2aa43254838a2eb5658d1742696473a1d834a57f2a0b38d533346bcd212482"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/triton-lang/triton/archive/b575c0c38d428a609e25487db64051a5fa7bfab8.tar.gz",
+      "mirrors": [
+        "https://github.com/triton-lang/triton/archive/b575c0c38d428a609e25487db64051a5fa7bfab8.tar.gz"
+      ],
+      "sha256": "8af8fff829127873870396b6fc0a6e402b1fb5ca96692126c9138ba2710b0346"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz",
+      "mirrors": [
+        "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
+      ],
+      "sha256": "3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/github.com/wjakob/nanobind/archive/da42c8a5890eff09e672e7cfd953627655aa3e28.tar.gz",
+      "mirrors": [
+        "https://github.com/wjakob/nanobind/archive/da42c8a5890eff09e672e7cfd953627655aa3e28.tar.gz"
+      ],
+      "sha256": "3b24ad20ce0429b1a501151eeaeff723451b9e9b812887b7f9cb8575fa5e7ec7"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/ea13a98decd497a8c5588fb5de71b57bcf10d864/eigen-ea13a98decd497a8c5588fb5de71b57bcf10d864.tar.gz",
+      "mirrors": [
+        "https://gitlab.com/libeigen/eigen/-/archive/ea13a98decd497a8c5588fb5de71b57bcf10d864/eigen-ea13a98decd497a8c5588fb5de71b57bcf10d864.tar.gz"
+      ],
+      "sha256": "35c6126e246585d9cf6600b65471582c2701aae64b784a6fd19168a90cfc841e"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/gitlab.mpcdf.mpg.de/mtr/ducc/-/archive/aa46a4c21e440b3d416c16eca3c96df19c74f316/ducc-aa46a4c21e440b3d416c16eca3c96df19c74f316.tar.gz",
+      "mirrors": [
+        "https://gitlab.mpcdf.mpg.de/mtr/ducc/-/archive/aa46a4c21e440b3d416c16eca3c96df19c74f316/ducc-aa46a4c21e440b3d416c16eca3c96df19c74f316.tar.gz"
+      ],
+      "sha256": "077cf4bd0bd7eddaa6649a024285fff96e2662c5e6f2fb6ed5c5771f9de093f3"
+    },
+    {
+      "url": "https://storage.googleapis.com/mirror.tensorflow.org/sqlite.org/2026/sqlite-amalgamation-3530200.zip",
+      "mirrors": [
+        "https://sqlite.org/2026/sqlite-amalgamation-3530200.zip"
+      ],
+      "sha256": "8a310d0a16c7a90cacd4c884e70faa51c902afed2a89f63aaa0126ab83558a32"
+    }
+  ]
+}

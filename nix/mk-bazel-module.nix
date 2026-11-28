@@ -7,7 +7,6 @@
 {
   lib,
   stdenvNoCC,
-  python3,
   bazel-buildtools,
   bazelNixTooling,
 }:
@@ -59,7 +58,7 @@ stdenvNoCC.mkDerivation {
   src = if targets == [ ] then src else null;
   dontUnpack = targets != [ ];
   nativeBuildInputs = [
-    python3
+    bazelNixTooling
     bazel-buildtools
   ];
   inherit patches;
@@ -68,7 +67,7 @@ stdenvNoCC.mkDerivation {
   dontFixup = true;
   installPhase = ''
     ${prepare}
-    PYTHONPATH=${bazelNixTooling} python3 -m bazel_nix.standin \
+    bazel-nix standin \
       --source . \
       ${lib.optionalString (targets != [ ]) (flag "--name" name)} \
       ${

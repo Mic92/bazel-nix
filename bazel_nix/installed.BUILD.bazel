@@ -1,0 +1,37 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+load(":installed.bzl", "DEFINES", "DEPS", "LIBRARIES", "LINKOPTS")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(glob(
+    ["bin/*"],
+    allow_empty = True,
+))
+
+filegroup(
+    name = "headers",
+    srcs = glob(
+        [
+            "include/**",
+            "source/**",
+        ],
+        allow_empty = True,
+    ),
+)
+
+cc_library(
+    name = "installed",
+    # Shared libraries are files here: rules that link by themselves,
+    # like the ones making several Python modules share libraries, pick
+    # the files out of what they are handed and lose plain options.
+    srcs = LIBRARIES,
+    hdrs = [":headers"],
+    defines = DEFINES,
+    includes = [
+        "include",
+        "source",
+    ],
+    linkopts = LINKOPTS,
+    # The installed headers include the ones of these.
+    deps = DEPS,
+)

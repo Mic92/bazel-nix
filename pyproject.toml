@@ -1,0 +1,16 @@
+[project]
+name = "bazel-nix"
+version = "0.1.0"
+description = "Tooling to build Bazel projects in Nix"
+requires-python = ">=3.12"
+
+[project.scripts]
+bazel-nix = "bazel_nix.__main__:main"
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "bazel_nix"
+module-root = ""

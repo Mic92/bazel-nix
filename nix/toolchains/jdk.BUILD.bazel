@@ -1,0 +1,8 @@
+load("@rules_java//java:defs.bzl", "java_runtime")
+
+java_runtime(
+    name = "jdk",
+    java_home = @home@,
+    version = @major@,
+    visibility = ["//visibility:public"],
+)

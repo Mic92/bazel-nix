@@ -1,5 +1,11 @@
 load("@rules_rust//rust:toolchain.bzl", "rust_stdlib_filegroup", "rust_toolchain")
 
+TRIPLE = @triple@
+
+VERSION = @version@
+
+RUSTLIB = "lib/rustlib/" + TRIPLE
+
 package(default_visibility = ["//visibility:public"])
 
 [
@@ -23,9 +29,9 @@ filegroup(
     srcs = glob(
         [
             "lib/*.so*",
-            "lib/rustlib/@triple@/codegen-backends/*.so",
-            "lib/rustlib/@triple@/lib/*.so*",
-            "lib/rustlib/@triple@/lib/*.rmeta",
+            RUSTLIB + "/codegen-backends/*.so",
+            RUSTLIB + "/lib/*.so*",
+            RUSTLIB + "/lib/*.rmeta",
         ],
         allow_empty = True,
     ),
@@ -33,33 +39,33 @@ filegroup(
 
 filegroup(
     name = "rust-objcopy",
-    srcs = glob(["lib/rustlib/@triple@/bin/rust-objcopy"], allow_empty = True),
+    srcs = glob([RUSTLIB + "/bin/rust-objcopy"], allow_empty = True),
 )
 
 rust_stdlib_filegroup(
-    name = "rust_std-@triple@",
+    name = "rust_std-" + TRIPLE,
     srcs = glob(
         [
-            "lib/rustlib/@triple@/lib/*.rlib",
-            "lib/rustlib/@triple@/lib/*.rmeta",
-            "lib/rustlib/@triple@/lib/*.so*",
-            "lib/rustlib/@triple@/lib/*.a",
-            "lib/rustlib/@triple@/lib/self-contained/**",
+            RUSTLIB + "/lib/*.rlib",
+            RUSTLIB + "/lib/*.rmeta",
+            RUSTLIB + "/lib/*.so*",
+            RUSTLIB + "/lib/*.a",
+            RUSTLIB + "/lib/self-contained/**",
         ],
         allow_empty = True,
     ),
 )
 
 alias(
-    name = "rust_lib-@triple@",
-    actual = "rust_std-@triple@",
+    name = "rust_lib-" + TRIPLE,
+    actual = "rust_std-" + TRIPLE,
 )
 
 # Links through the C++ toolchain. nixpkgs ships no rust-lld.
 rust_toolchain(
     name = "rust_toolchain",
     rust_doc = "//:rustdoc",
-    rust_std = "//:rust_std-@triple@",
+    rust_std = "//:rust_std-" + TRIPLE,
     rustc = "//:rustc",
     rust_objcopy = "//:rust-objcopy",
     rustfmt = "//:rustfmt_bin",
@@ -74,9 +80,9 @@ rust_toolchain(
     dylib_ext = ".so",
     stdlib_linkflags = ["-ldl", "-lpthread"],
     default_edition = "2021",
-    exec_triple = "@triple@",
-    target_triple = "@triple@",
-    version = "@version@",
+    exec_triple = TRIPLE,
+    target_triple = TRIPLE,
+    version = VERSION,
     channel = "stable",
-    tags = ["rust_version=@version@"],
+    tags = ["rust_version=" + VERSION],
 )

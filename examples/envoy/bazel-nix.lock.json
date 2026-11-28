@@ -1,0 +1,2896 @@
+{
+  "unusedModules": [
+    "aspect_rules_esbuild",
+    "aspect_rules_js",
+    "aspect_rules_ts",
+    "aws-c-auth-testdata",
+    "bazel-compdb",
+    "bazel_linux_packages",
+    "boost.headers",
+    "boringssl-fips",
+    "boringssl-source",
+    "buildifier_prebuilt",
+    "buildozer",
+    "colm",
+    "cpp-httplib",
+    "curl",
+    "cython",
+    "dragonbox",
+    "emsdk",
+    "fast_float",
+    "fp16",
+    "gawk",
+    "gazelle",
+    "google_benchmark",
+    "googleapis-go",
+    "googleapis-java",
+    "googleapis-python",
+    "googletest",
+    "gperftools",
+    "highway",
+    "hyperscan",
+    "icu",
+    "ipp-crypto",
+    "jemalloc",
+    "kafka",
+    "libbpf",
+    "libprotobuf-mutator",
+    "libsxg",
+    "m4",
+    "make",
+    "ninja",
+    "numactl",
+    "opencensus-cpp",
+    "openssl",
+    "opentracing-cpp",
+    "perfetto",
+    "pkgconf",
+    "prometheus-cpp",
+    "proxy-wasm-rust-sdk",
+    "qat-zstd",
+    "qatlib",
+    "qatzip",
+    "ragel",
+    "rapidyaml",
+    "rules_buf",
+    "rules_jvm_external",
+    "rules_nodejs",
+    "rules_proto_grpc",
+    "rules_proto_grpc_cpp",
+    "rules_shellcheck",
+    "simdutf",
+    "sql-parser",
+    "stardoc",
+    "su-exec",
+    "swift_argument_parser",
+    "tcmalloc",
+    "thrift",
+    "toolchains_llvm",
+    "uadk",
+    "vectorscan",
+    "vpp-vcl",
+    "wamr",
+    "wasmtime",
+    "xctestrunner"
+  ],
+  "moduleVersions": {
+    "antlr4-cpp-runtime": "4.13.2.bcr.2",
+    "apple_support": "2.8.4",
+    "aspect_bazel_lib": "2.22.5",
+    "bazel_features": "1.51.0",
+    "bazel_lib": "3.2.0",
+    "bazel_skylib": "1.9.2",
+    "cel-cpp": "0.16.1.envoy",
+    "cel-spec": "0.25.1",
+    "cpp2sky": "0.6.0.envoy",
+    "dd-trace-cpp": "2.1.1.envoy",
+    "envoy_toolshed": "0.5.3.envoy",
+    "envoy_toolshed_jq": "0.5.3.envoy",
+    "flatbuffers": "25.12.19",
+    "googleapis": "0.0.0-20251003-2193a2bf",
+    "googleapis-cc": "1.0.0",
+    "googleapis-grpc-cc": "1.0.0",
+    "googleapis-rules-registry": "1.0.0",
+    "googleurl": "0.0.0-221103-dd4080f.envoy",
+    "grpc": "1.83.0.envoy",
+    "grpc-httpjson-transcoding": "0.0.0-20250507-a6e226f.envoy",
+    "hessian2-codec": "0.0.0-250114-6f5a647.envoy",
+    "jq.bzl": "0.1.0",
+    "libcircllhist": "0.3.2.envoy",
+    "libevent": "2.2.2-alpha.envoy",
+    "librdkafka": "2.15.0",
+    "liburing": "2.15.envoy",
+    "luajit": "0.0.0-260126-871db2c.envoy",
+    "nghttp2": "1.66.0.envoy",
+    "ocp-diag-core": "0.0.0-230505-e965ac0.envoy",
+    "opentelemetry-cpp": "1.29.0",
+    "opentelemetry-proto": "1.8.0",
+    "package_metadata": "0.0.7",
+    "platforms": "1.1.0",
+    "prometheus-metrics-model": "0.6.2.envoy",
+    "proto-converter": "0.0.0-20260912-3850764.envoy",
+    "proto-field-extraction": "0.0.0-240710-d5d39f0.envoy",
+    "proto-processing": "0.0.0-250110-279353c.envoy",
+    "proxy-wasm-cpp-host": "0.0.0-260704-f2db56a.envoy",
+    "proxy-wasm-cpp-sdk": "0.0.0-250925-e5256b0.envoy",
+    "quiche": "0.0.0-261006-9e60ac2.envoy",
+    "rules_apple": "5.1.0",
+    "rules_cc": "0.2.25",
+    "rules_foreign_cc": "0.16.0",
+    "rules_fuzzing": "0.6.0",
+    "rules_java": "9.9.0",
+    "rules_license": "1.0.0",
+    "rules_pkg": "1.3.0",
+    "rules_proto": "7.1.0",
+    "rules_python": "2.3.3",
+    "rules_rust": "0.74.0.envoy",
+    "rules_shell": "0.8.0",
+    "rules_swift": "4.0.1",
+    "skywalking-data-collect-protocol": "10.4.0.envoy",
+    "tar.bzl": "0.5.1",
+    "tclap": "1.2.5.bcr.1",
+    "toml.bzl": "0.4.1",
+    "v8": "14.6.202.10.envoy",
+    "wuffs": "0.4.0-alpha.9.envoy",
+    "xds": "0.0.0-20251210-ee656c7",
+    "yq.bzl": "0.4.0",
+    "zipkin-api": "1.0.0.bcr.1",
+    "zlib-ng": "2.3.3.bcr.2",
+    "zstd": "1.5.7.bcr.2"
+  },
+  "downloads": [
+    {
+      "url": "https://bcr.bazel.build/bazel_registry.json",
+      "sha256": "8a28e4aff06ee60aed2a8c281907fb8bcbf3b753c91fb5a5c57da3215d5b3497"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/antlr4-cpp-runtime/4.13.2.bcr.2/MODULE.bazel",
+      "sha256": "746535182c0824d4c7367d4e2f4588999adb11fff0f77d5d96a900588e5cab20"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/antlr4-cpp-runtime/4.13.2.bcr.2/overlay/BUILD",
+      "sha256": "ffca07e46756e8a8c54f81e17eee0e586119435a338de20bf3783e2a2bfdd636"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/antlr4-cpp-runtime/4.13.2.bcr.2/patches/remove_version.patch",
+      "sha256": "28330aa1501532441d058b0f7408b5c2d21aa91a640b985534cc321f82d59d5b"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/antlr4-cpp-runtime/4.13.2.bcr.2/source.json",
+      "sha256": "6cf2fbbd0fd937e132af3229b0febdb36424d4ab6df31fde3c363f49c0289384"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.4/MODULE.bazel",
+      "sha256": "83ae0682db2a4ea86d20416a9b3bdba7f6c2a81e136b4d210e5986e30436585e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.4/patches/module_dot_bazel_version.patch",
+      "sha256": "feaf92997addb637091e067c7d3d6bf091a183b7663889260f5e7c99923a3969"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/apple_support/2.8.4/source.json",
+      "sha256": "1c9c86472ed56669622b46e2ddfeb36f58e1234cea73d52740f09de58e93ec6e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.22.5/MODULE.bazel",
+      "sha256": "004ba890363d05372a97248c37205ae64b6fa31047629cd2c0895a9d0c7779e8"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.22.5/patches/go_dev_dep.patch",
+      "sha256": "96370666d2676a6fb19e0ed75be487f2e9c0c7a969c13cb248f361847ff9a81f"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.22.5/patches/module_dot_bazel_version.patch",
+      "sha256": "7eb48e5ee1a4a5dcf94777ac654b7a302932b289ea06bc994da3b557245e6831"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/aspect_bazel_lib/2.22.5/source.json",
+      "sha256": "ac2c3213df8f985785f1d0aeb7f0f73d5324e6e67d593d9b9470fb74a25d4a9b"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.51.0/MODULE.bazel",
+      "sha256": "8e1310d09db6ee2e4f19f9994e360aca941ddc32083edc8d9bdc19c83c94cee4"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.51.0/patches/module_dot_bazel_version.patch",
+      "sha256": "38e23209deed617bb19d9a4967794db35821215f49e9fcd6bac88bfe1d97d7b2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_features/1.51.0/source.json",
+      "sha256": "d5af1f1748d2b4ace5f04087030c0a1cfd93f5be6bdf0b5c1beb24ed0fd24955"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/MODULE.bazel",
+      "sha256": "39b50d94b9be6bda507862254e20c263f9b950e3160112348d10a938be9ce2c2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/patches/go_dev_dep.patch",
+      "sha256": "6e85a9eecbc488b0c55c4220ea1abbd09713a26e2b605373bf07e908faeeb03c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/patches/module_dot_bazel_version.patch",
+      "sha256": "5ed4352cf4e632404390986cc38b81a3ce10920fa80d55474acdd9f4c271ac41"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_lib/3.2.0/source.json",
+      "sha256": "a6f45a903134bebbf33a6166dd42b4c7ab45169de094b37a85f348ca41170a84"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_skylib/1.9.2/MODULE.bazel",
+      "sha256": "8c51259b0f4481475586dbfede7591e57b75702e637f840f6138eec80c34b270"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/bazel_skylib/1.9.2/source.json",
+      "sha256": "41cbde7546542dee2f26e3f10bf1c4ac57909943194b7ac48cc5238a01893aa8"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/cel-spec/0.25.1/MODULE.bazel",
+      "sha256": "72d9f7a9cdf072c659a1afa145d217b42f51fb40ab2dfa348f8e3e6686a3931a"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/cel-spec/0.25.1/patches/module_dot_bazel.patch",
+      "sha256": "ebf297eae09962e7d723f04836518ddea2adbd06e140f79db014da68e7af34ec"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/cel-spec/0.25.1/source.json",
+      "sha256": "af0408f0108ba99b834e426b83205ead3eb820a55dd9ef8a78b2512d751e4072"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/flatbuffers/25.12.19/MODULE.bazel",
+      "sha256": "fe3a7f7811f43264f68136ad99e64384d70b2a25245e09ab800c4bb83171da25"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/flatbuffers/25.12.19/source.json",
+      "sha256": "ea0204be7a79de9141cee5fa436e58a14e88b39b5b59227b21efa0394474ebea"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis-cc/1.0.0/MODULE.bazel",
+      "sha256": "cf01757e7590c56140a4b81638ff2b3e7074769e6271720bbf738fcda25b6fc2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis-cc/1.0.0/source.json",
+      "sha256": "ab0e3a2ee9968a8848f59872fbbfa3e1f768597d71d2229e6caa319d357967c7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis-grpc-cc/1.0.0/MODULE.bazel",
+      "sha256": "3553358a9d8d96026c9e28d9fb6c268574950d0be7fa9b4c0aeaf3c37c73f2d3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis-grpc-cc/1.0.0/source.json",
+      "sha256": "fa7b79043b3c82bf74f1f2fa45af289e19b247375868d0752db2c114a1c7366c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis-rules-registry/1.0.0/MODULE.bazel",
+      "sha256": "97c6a4d413b373d4cc97065da3de1b2166e22cbbb5f4cc9f05760bfa83619e24"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis-rules-registry/1.0.0/source.json",
+      "sha256": "cf611c836a60e98e2e2ab2de8004f119e9f06878dcf4ea2d95a437b1b7a89fe9"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/MODULE.bazel",
+      "sha256": "cc9e5ed294ed9ebf42cdbbdddd2df29048519e3797004df1e3f369f31ff4f2d4"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/overlay/extensions.bzl",
+      "sha256": "e7d164a2aacc5ff6bfeeddf39122c398c92e1a76a349e3a8648e0564523012ec"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/overlay/tests/bcr/.bazelrc",
+      "sha256": "845653fa08adb3756d5dc5242ae877342102f45801346b8dc5a3950ae3a214f9"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/overlay/tests/bcr/BUILD.bazel",
+      "sha256": "299cc35112d43433a232cbab507ae7b966288073c5b3b5be02bf59ae294f2ee1"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/overlay/tests/bcr/MODULE.bazel",
+      "sha256": "e339811b5b809fb5b71318d43100a105cac955234213a2bc3e122cf527cacb55"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/overlay/tests/bcr/failure_test.bzl",
+      "sha256": "0092f37fb35f40e2e959b3484774c8536f2d40c4a3777b2f940821e320a85e6f"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/patches/module_dot_bazel.patch",
+      "sha256": "d2eecbb20c1a54c8ee8249c4e0e2a0346edefd29fc4bb93bb2d4d6e8f135feca"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/patches/remove_upb_c_rules.patch",
+      "sha256": "3265c1f98cd7846d398436d5830e52fd565182ee1bdaa8d097438754412d3fb6"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/googleapis/0.0.0-20251003-2193a2bf/source.json",
+      "sha256": "21558a194c519e27262cca9cf031bb166a666a8b7fb89993b700c828f8dc0857"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/jq.bzl/0.1.0/MODULE.bazel",
+      "sha256": "2ce69b1af49952cd4121a9c3055faa679e748ce774c7f1fda9657f936cae902f"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/jq.bzl/0.1.0/patches/module_dot_bazel_version.patch",
+      "sha256": "c86a20ffbb78fef68e867e3048e2a4f949bac41ddcb353daccf190130d098842"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/jq.bzl/0.1.0/source.json",
+      "sha256": "746bf13cac0860f091df5e4911d0c593971cd8796b5ad4e809b2f8e133eee3d5"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/MODULE.bazel",
+      "sha256": "fb0b967462e8ab4531f38bb78b759eb758a5e120b94b3a16d9724a10547d41ac"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/overlay/BUILD.bazel",
+      "sha256": "3f91985542102e4f974f9420534616406dc4bc714fc6492d01ca83ecb9fbcda9"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/overlay/test/MODULE.bazel",
+      "sha256": "753d82dfad2ba14df6ae90dedadf65b39207fd693ade14eccde27d9ce34d1056"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/patches/src-cpp_rdkafkacpp_int.h.patch",
+      "sha256": "da329b0bfbf7ac3d899c160bcc8388d189571fef158fc8d25a5d06c3ae228213"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/patches/src_rd.h.patch",
+      "sha256": "d95eeaeabaf90784247d3bc490c2300bdc892f7e4d664820b3bd011de720da5a"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/patches/src_tinycthread.h.patch",
+      "sha256": "e5c7fd497cb7e7ec7aaa388dcbc94bc864865b3826aea61f3f09e3d84d2a9af3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/patches/tests_testcpp.h.patch",
+      "sha256": "0ab88c226601728044f226c3cf60639dc7b19be57fdd990a8215b924b32764f1"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/librdkafka/2.15.0/source.json",
+      "sha256": "f2b2f7240884946edffb820d9b1d2ad536de5c7f2ea220bfbb0b629e96dee4af"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/opentelemetry-cpp/1.29.0/MODULE.bazel",
+      "sha256": "ac682468786a7767b5f15d3fccba91b38d15798f677e19a5c346da414b01ec3c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/opentelemetry-cpp/1.29.0/source.json",
+      "sha256": "5411bfcf3ee1e7b9c65954e001822a893bb7eb253b066aa679dc60de23695e29"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/opentelemetry-proto/1.8.0/MODULE.bazel",
+      "sha256": "0db9b378be8c5608058d31a4bad0b2194bbb349f7ac484fdfb5ad315c58b15aa"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/opentelemetry-proto/1.8.0/overlay/BUILD.bazel",
+      "sha256": "25690d752c10366dabbfbe6a399000a332c17a013c1a3bd8b5a0841c46340d62"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/opentelemetry-proto/1.8.0/source.json",
+      "sha256": "407cd35e6a9ec89e542a575f4107bd637813170e68129c8f7471b341824b23e7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/MODULE.bazel",
+      "sha256": "7adb03933fc8401f495800cf4eafcff0edc6da0ff55c7db223ef69d19f689486"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/package_metadata/0.0.7/source.json",
+      "sha256": "50639625e937b56115012674c797cca7a05a96b4878c87d803c13dc2b31de8a0"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/platforms/1.1.0/MODULE.bazel",
+      "sha256": "1c0c09f5bdcf4b3f924720d2478a3711cb39f4977019ca5988685e5b7e18b3d2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/platforms/1.1.0/source.json",
+      "sha256": "fcf351c47596c939140ab0d333dfdd08ed1ea6ce33c2fe70c12493a301cf1344"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_apple/5.1.0/MODULE.bazel",
+      "sha256": "57a85577faf7de9f98ecd4d84c3cd9e85f701d8881206ff6f4f31751c8fe4ded"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_apple/5.1.0/patches/module_dot_bazel_version.patch",
+      "sha256": "036516a86f266617e50d4d64076369d888a3872083b4b2ed329cd84377ed701a"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_apple/5.1.0/source.json",
+      "sha256": "33eea0f632b6175f9433bdecb36794ab8c831d15cd3bc54e57743b22b3e220c0"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/MODULE.bazel",
+      "sha256": "4a3d4f3606d3b3190be495dbc497acca552807d1d5540661ef0d1658472882e3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/patches/module_dot_bazel_version.patch",
+      "sha256": "e0db991df11860808e9691857a12ef8150689257cf541859f55f59b643996ed7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_cc/0.2.25/source.json",
+      "sha256": "8df28a9a97b878fe45f0a4f4adf019869dda51a60ee2f6e15a0c79656a25058d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_foreign_cc/0.16.0/MODULE.bazel",
+      "sha256": "185eee33e2f9ac635ca24261dcab2659b6c890b11d737ec71cc68409b26c8017"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_foreign_cc/0.16.0/patches/module_dot_bazel_version.patch",
+      "sha256": "3e446454d439fcb0e9702ee5dd55242fd78e9cc2ba1dfd3ce39bf3b328473718"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_foreign_cc/0.16.0/source.json",
+      "sha256": "a22a8da3386e9b042fdfebf9d4e79f4a71d1f088e5b41194cd7b2e51412f41a4"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_fuzzing/0.6.0/MODULE.bazel",
+      "sha256": "85e11f0640353bd11190db8d8e11162ab7684f382085b81c1bab0702d568f445"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_fuzzing/0.6.0/patches/module_dot_bazel_version.patch",
+      "sha256": "6f0ca4af632e401464723a377868e89c8a5e18a162bf50dba2c4995c9d3bb6df"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_fuzzing/0.6.0/source.json",
+      "sha256": "5dda75d267a03611001147cb00874de5c8e7503e1cfbe3c225479dff89bfd111"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_java/9.9.0/MODULE.bazel",
+      "sha256": "6b2092957b4849ffcbb84d5c7fe0d5a4582f5e3062bc84d607122ac4ef832e55"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_java/9.9.0/source.json",
+      "sha256": "9c4e694db18812d19b5c1e279ba9dffc1adc3fcac163896829f374a7c426fe12"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/MODULE.bazel",
+      "sha256": "a7fda60eefdf3d8c827262ba499957e4df06f659330bbe6cdbdb975b768bb65c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_license/1.0.0/source.json",
+      "sha256": "a52c89e54cc311196e478f8382df91c15f7a2bfdf4c6cd0e2675cc2ff0b56efb"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_pkg/1.3.0/MODULE.bazel",
+      "sha256": "ae0bdefbacc990c91f843206c90cf0f4be620639a5bf22119043599ba86d51a3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_pkg/1.3.0/source.json",
+      "sha256": "58ae84c545141762f7c434c0ce78bfb55ef0be08d84863e7f0503fff135fe4e2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/MODULE.bazel",
+      "sha256": "002d62d9108f75bb807cd56245d45648f38275cb3a99dcd45dfb864c5d74cb96"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/patches/MODULE.bazel.patch",
+      "sha256": "402e618f1fd065367775e8a5d71f6a4f4362e86d7e66215a43ec461ed5d1d071"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/patches/module_dot_bazel_version.patch",
+      "sha256": "185b5f3678d79528449a9de8d07893abc0167f46293712e498654cb7df1071f2"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_proto/7.1.0/source.json",
+      "sha256": "39f89066c12c24097854e8f57ab8558929f9c8d474d34b2c00ac04630ad8940e"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.3.3/MODULE.bazel",
+      "sha256": "f6ff81e044aedbcf4ccb915431fea6f506f1262a7f6366f36a6e156ec89b7890"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.3.3/patches/module_dot_bazel_version.patch",
+      "sha256": "6db5bcae0d008ccac0bdcfe09b9adb88266e825559439c92d7141b412650f763"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_python/2.3.3/source.json",
+      "sha256": "8dbd175f0d158d0a0aa35581584f075b598a00be3a39b04d57e30b3c0ccdd16c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/MODULE.bazel",
+      "sha256": "f6a89f1d6a669a26f28fe814503857055d76306b79cfc11d12399af08d0b80ae"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/patches/module_dot_bazel_version.patch",
+      "sha256": "2c4ace6f2dd390bdc5a4da7b36a4b726f82e7f34e675ffb30df9ca48f6bf88db"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_shell/0.8.0/source.json",
+      "sha256": "eb53cc815bc503c6683c5fe12d943f98883f81fc22f51403ec8a95610cba4195"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_swift/4.0.1/MODULE.bazel",
+      "sha256": "24ad295128e648c117a9defc50a994e9fc4790b6e9a6dab64ba3988146eb4736"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_swift/4.0.1/patches/module_dot_bazel_version.patch",
+      "sha256": "1a1f1cddb7bce9066ca88620a9c3fa74c7dff316a48505b4e22de3faaba6727b"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/rules_swift/4.0.1/source.json",
+      "sha256": "77c535c18868a21e3109be7e96acd5cf9811fdee19c1bfcd50909121c643d26c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/tar.bzl/0.5.1/MODULE.bazel",
+      "sha256": "7c2eb3dcfc53b0f3d6f9acdfd911ca803eaf92aadf54f8ca6e4c1f3aee288351"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/tar.bzl/0.5.1/patches/module_dot_bazel_version.patch",
+      "sha256": "e2e7c2defabbcc79aa605e7b7efa306439adcf02fc0b332bc82881dfa51f315a"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/tar.bzl/0.5.1/source.json",
+      "sha256": "deed3094f7cc779ed1d37a68403847b0e38d9dd9d931e03cb90825f3368b515f"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/tclap/1.2.5.bcr.1/MODULE.bazel",
+      "sha256": "e79bb0e5f39d04e0b69bf36be65419e4fc595787a4344b1177efa5c149f11313"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/tclap/1.2.5.bcr.1/overlay/BUILD.bazel",
+      "sha256": "81ecc4b4d04453f453085058a73e2c41c330f8ab663a383e7a228443b9a040a7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/tclap/1.2.5.bcr.1/source.json",
+      "sha256": "3f51d07ad439a4d8986ecb69699d768397c34050eb8489673fa3e68317e909c8"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/MODULE.bazel",
+      "sha256": "6bc0b938f03ade8d58c2fca0ad5c3fa12b4764e1e1927ad50b0c860286db2167"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/patches/module_dot_bazel_version.patch",
+      "sha256": "057403303b6d4908bdec8b8002870cec2d4a6f43555e379c1706976147b74b37"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/toml.bzl/0.4.1/source.json",
+      "sha256": "86a90afd8b43c9b69ad31f5c03998c3adcf4b08175e621addb93e3a38eec538b"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/xds/0.0.0-20251210-ee656c7/MODULE.bazel",
+      "sha256": "03e1c50b16fc2403de5dd98ff8e2dc0b404865740434b8705c7c0853241f943d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/xds/0.0.0-20251210-ee656c7/patches/bzlmod.patch",
+      "sha256": "da47fdd16bd0d6efe5631ac6e19c31ece3c0e92732aec16a74a11106523aca1f"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/xds/0.0.0-20251210-ee656c7/source.json",
+      "sha256": "69b87f3bff38ba29399c012f3e3fc0f239ac4e5c1ae66ebd9481be6d8461da55"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/yq.bzl/0.4.0/MODULE.bazel",
+      "sha256": "1e4b142e391b62c95eb637fc0e944c17f3ed5276cdc9d7033df72a2f96a2a457"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/yq.bzl/0.4.0/patches/module_dot_bazel_version.patch",
+      "sha256": "85d95da160be683759cfb4a3de30f2441b1d3cb9c9a9f40f0ae641aafb830e2d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/yq.bzl/0.4.0/source.json",
+      "sha256": "e5a3b94fe7ab720818ac2d8150cb19b009daf48c69a72eaab9a4852efb75331d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zipkin-api/1.0.0.bcr.1/MODULE.bazel",
+      "sha256": "70616960ecd07fb708362e80bc9b2800da523f75487e2a7b256d25ebeaf9daf3"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zipkin-api/1.0.0.bcr.1/patches/add_build_file.patch",
+      "sha256": "5319ad7f4204449dc81b633c02b2bf94c268a352e92c1f6d80c67e5676445676"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zipkin-api/1.0.0.bcr.1/source.json",
+      "sha256": "a9b9eec6079225cc995802979753ba30c293a4fb1c39ce56f0332e97accf8c70"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zlib-ng/2.3.3.bcr.2/MODULE.bazel",
+      "sha256": "86130924115bf8dfc4aba286fb49a2ec8d32430a21771db9ccf5381acf0d10cc"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zlib-ng/2.3.3.bcr.2/overlay/BUILD.bazel",
+      "sha256": "98f8622dba3e907864f79468369c75dd37f7929244ffa1da939eee2b33f5f86d"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zlib-ng/2.3.3.bcr.2/overlay/tests/BUILD.bazel",
+      "sha256": "b7e0ded1366113ac0be4efbf675460079f4647b51b34c831f4af4d377bac202f"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zlib-ng/2.3.3.bcr.2/overlay/tests/MODULE.bazel",
+      "sha256": "08c2036d907e8c325ac4b1361ae2ad894cd0047163b6fcf6fca4682e17546f94"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zlib-ng/2.3.3.bcr.2/overlay/tests/gzip_smoke.c",
+      "sha256": "55786fef3726bdcc37c999e0b76fefbdff1f6d95138191e88ceb419c0c3dcd9c"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zlib-ng/2.3.3.bcr.2/source.json",
+      "sha256": "7aa4112eb2fbb99757e97cf0b7a4e2bdb3464b2b3cfb351bc807ffcb34bd349f"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.2/MODULE.bazel",
+      "sha256": "d20bf700aacefca7c09840baa4bae9b347ddb31bd9125f4e592998f80b980cd7"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.2/overlay/BUILD.bazel",
+      "sha256": "0fb1f21f2a7a729035aea92f19a07aa91b3443904ed42e38aadafade03f554f0"
+    },
+    {
+      "url": "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.2/source.json",
+      "sha256": "19cf972e5efc777e24008b90c2d819a4c814d33d1326c62d736ed97544817bf0"
+    },
+    {
+      "url": "https://github.com/DataDog/dd-trace-cpp/archive/v2.1.1.tar.gz",
+      "sha256": "3e8d2a12c434b766ac92c1fcec07f49b92b8a12902f97e6c54839a65abe44649",
+      "ids": [
+        "id-4f807b0eee1fb6b13b9926432d98a242cf8675b0e6e90610a8b770a749c9330a"
+      ]
+    },
+    {
+      "url": "https://github.com/LuaJIT/LuaJIT/archive/871db2c.tar.gz",
+      "sha256": "ab3f16d82df6946543565cfb0d2810d387d79a3a43e0431695b03466188e2680",
+      "ids": [
+        "id-aeeb55a55e8af2f82b818793ba74dadf2a40380d5e9d955ec236a6e98782a1ae"
+      ]
+    },
+    {
+      "url": "https://github.com/SkyAPM/cpp2sky/archive/v0.6.0.tar.gz",
+      "sha256": "d7e52f517de5a1dc7d927dd63a2e5aa5cf8c2dcfd8fcf6b64e179978daf1c3ed",
+      "ids": [
+        "id-8cf9a6a96319a18ff6f487c8b84503bbd6186faa21bf0727459d9b105c1793dd"
+      ]
+    },
+    {
+      "url": "https://github.com/alibaba/hessian2-codec/archive/6f5a64770f0374a761eece13c8863b80dc5adcd8.tar.gz",
+      "sha256": "bb4c4af6a7e3031160bf38dfa957b0ee950e2d8de47d4ba14c7a658c3a2c74d1",
+      "ids": [
+        "id-558755d5b3a2209a64f7d9e846f41135bc26a7cd7c568dfadd251811f9c3c0ad"
+      ]
+    },
+    {
+      "url": "https://github.com/antlr/antlr4/archive/refs/tags/4.13.2.tar.gz",
+      "sha256": "9f18272a9b32b622835a3365f850dd1063d60f5045fb1e12ce475ae6e18a35bb",
+      "ids": [
+        "id-d93b723ba5963e4d6fa3b6338a57339c68607f70c34cde0e2adec154040d1f37"
+      ]
+    },
+    {
+      "url": "https://github.com/apache/skywalking-data-collect-protocol/archive/v10.4.0.tar.gz",
+      "sha256": "70e63dd30d9dfdcf0a0ef0976e19c7e21fa1411af13ec31452bd1da37e578e35",
+      "ids": [
+        "id-efddd062c5483628af3764f522374200e1920716ab1d1a39eb5a54aaf2fa17f6"
+      ]
+    },
+    {
+      "url": "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz",
+      "sha256": "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a",
+      "ids": [
+        "id-fcf989bd4c3afa5dfa7a1168b56376251fb5f2c20d017fc3012ad883882ae03b"
+      ]
+    },
+    {
+      "url": "https://github.com/bats-core/bats-core/archive/v1.10.0.tar.gz",
+      "sha256": "a1a9f7875aa4b6a9480ca384d5865f1ccf1b0b1faead6b47aa47d79709a5c5fd",
+      "ids": [
+        "id-13af01978e3f456cfc5d84ccc4f6bedb9e25a38266d4d2c7dce6f9eeea752e3b"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/bazel-lib/releases/download/v2.22.5/bazel-lib-v2.22.5.tar.gz",
+      "sha256": "94e192033ca8027f26de71c9000a67ef9c73695c2b88e2c559045170917ead0c",
+      "ids": [
+        "id-5a97194af169121b4ea23038509afc2a578d79b1e459b02bb688d866498f1f1a"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/bazel-lib/releases/download/v3.2.0/bazel-lib-v3.2.0.tar.gz",
+      "sha256": "e733937de2f542436c5d3d618e22c638489b40dfd251284050357babe71103d7",
+      "ids": [
+        "id-43b9b09fa14b1bc9561e0469e47e99570159a51d05a584f9954fa7b80be049b5"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/bazel_features/releases/download/v1.51.0/bazel_features-v1.51.0.tar.gz",
+      "sha256": "5450bfb2c8b4bc961c75368838f86156f563cc9adef1be7d504fc5619d54daab",
+      "ids": [
+        "id-72fd64fe83a182b8c6854619a6265f8e9ff17c9153cd5ae81628e40ced438ce4"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/jq.bzl/releases/download/v0.1.0/jq.bzl-v0.1.0.tar.gz",
+      "sha256": "7b63435aa19cc6a0cfd1a82fbdf2c7a2f0a94db1a79ff7a4469ffa94286261ab",
+      "ids": [
+        "id-45e41790437fd2c783596d2c04a4bd7feb177ff0902a5c8d75725234ba2f4607"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_foreign_cc/releases/download/0.16.0/rules_foreign_cc-0.16.0.tar.gz",
+      "sha256": "327b3fcacde97b9665424db2b6c37e6f8da59ecc783dc5b8683c69396f820a12",
+      "ids": [
+        "id-92508bbf5f7829a9918996c76f76a7d6368ace26a80ace08dd402b72ddc7e00e"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_fuzzing/releases/download/v0.6.0/rules_fuzzing-v0.6.0.tar.gz",
+      "sha256": "e4b0329bb6335689d03961549a8227192cc6bf9458b20b07cbd735ec5c58e7d7",
+      "ids": [
+        "id-0cca95679849d2f4832cb0a1181b2281b594f6e0c84df89705a219efc3021c70"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_python/releases/download/2.3.3/rules_python-2.3.3.tar.gz",
+      "sha256": "f700c75859a827a2e3e3ba4c9c0ec2d796e191bf0438ac3fee0b7851d83a3d4c",
+      "ids": [
+        "id-555aab90baafb3d98ffd10b6a2efaa6fca9da1f0ec6dff07c1cbd9f48d25fe82"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/rules_shell/releases/download/v0.8.0/rules_shell-v0.8.0.tar.gz",
+      "sha256": "20721f63908879c083f94869e618ea8d4ff5edb91ff9a72a2ebee357fdbc352d",
+      "ids": [
+        "id-bb6b33f9bf603a19b6e7c28b810c6a559eda26b0f19d2f967c0c160e976d62a3"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/supply-chain/releases/download/v0.0.7/supply-chain-v0.0.7.tar.gz",
+      "sha256": "8f27dc7393e3f3bdc793bdc4ba36d67a63c22cc9d38cc65d3204654974ea4563",
+      "ids": [
+        "id-ab39364f9dea5f3d952a297e05c9b59f953668a6a31be656725cb80ea5345e59"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/tar.bzl/releases/download/v0.5.1/tar.bzl-v0.5.1.tar.gz",
+      "sha256": "b47e3c83a0c1440ce335aa1ae18753da6eb7cd551d4946fa303de2abde07e20b",
+      "ids": [
+        "id-56efe8d10f45a5c0a440f31d266b96ea3f2d01f2fd344d38ec0ab337d7035b40"
+      ]
+    },
+    {
+      "url": "https://github.com/bazel-contrib/yq.bzl/releases/download/v0.4.0/yq.bzl-v0.4.0.tar.gz",
+      "sha256": "58dddbe703a26df30f79a6335ab13f4a4a0c128dc2f9371ec7a4722e12f258cc",
+      "ids": [
+        "id-3cd5f8fcc7af7e06f3102ee48b7882e45aed503e074aacfa83222a7b9e0b8f18"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/apple_support/releases/download/2.8.4/apple_support.2.8.4.tar.gz",
+      "sha256": "fe45a2a78d12e9683fbe3ca53c55e0238dff702fa0b2f451f1ef339fc400f478",
+      "ids": [
+        "id-c9a43d1ebf00a3304ec6f99196ef7f0ef2b9d2d3628913842e211bf977516e42"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/bazel-skylib/releases/download/1.9.2/bazel-skylib-1.9.2.tar.gz",
+      "sha256": "37cdfbc6faefea94f7b37760a305c98c08981116c2bc9e821e3b423221fad8c8",
+      "ids": [
+        "id-7af5b443eeee659337872ef553493bbbbe749c5739342d53aa7afca93c6a2348"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/platforms/releases/download/1.1.0/platforms-1.1.0.tar.gz",
+      "sha256": "dbad4a23abcca6171e47b79edc53bd6a41067a3b75f9e8b104656b459ff25046",
+      "ids": [
+        "id-493164b67a27a9b5bf718efaba0575d023411405b0ba19048128ebfd8be18045"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_apple/releases/download/5.1.0/rules_apple.5.1.0.tar.gz",
+      "sha256": "ee54e3624f2c0fcac47ce917dcaae13810c83d846163f46172ec98840b49e8da",
+      "ids": [
+        "id-9d6a850d3b97ec4a7c5286245a3ac76ea519b0c4bfa131f6513fc3c82cd76018"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_cc/releases/download/0.2.25/rules_cc-0.2.25.tar.gz",
+      "sha256": "bd7124a844d0403b4b353bcea34d6c8b2ba88dc26881c26c9ee668da89b71846",
+      "ids": [
+        "id-2381fc056f5529bf7810ab2086e07350461d35175c0f9c0fa4af9fb45b1e63e7"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_java/releases/download/9.9.0/rules_java-9.9.0.tar.gz",
+      "sha256": "0ad9898f81f8a3caf143fdbcf6229dbbff5da398b04c44c1c99c24888469a176",
+      "ids": [
+        "id-8957783a721534e0f6cc9a1372a62810dcb1d9e516eb42cf2e28dcb4803b283d"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_license/releases/download/1.0.0/rules_license-1.0.0.tar.gz",
+      "sha256": "26d4021f6898e23b82ef953078389dd49ac2b5618ac564ade4ef87cced147b38",
+      "ids": [
+        "id-6c4d1bc143996634cd77343420dfa2435acc7ec5d5d62f97d8da70d68c5d4aa1"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_pkg/releases/download/1.3/rules_pkg-1.3.0.tar.gz",
+      "sha256": "e41eca2339d1d38b824b8f7fae81ca24885f2d91011243bd1080ac85dcb9a3a3",
+      "ids": [
+        "id-5bb2515d1c3a8ef0679cf5ed048e736c125eba3ace2b5c417df1d539b3df7b7f"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_proto/releases/download/7.1.0/rules_proto-7.1.0.tar.gz",
+      "sha256": "14a225870ab4e91869652cfd69ef2028277fc1dc4910d65d353b62d6e0ae21f4",
+      "ids": [
+        "id-17bf69504830b36d22cea09a8783083b32e3e9a4126bf1a3386e26df9cf7b34f"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_rust/releases/download/0.74.0/cargo-bazel-x86_64-unknown-linux-musl",
+      "sha256": "460522ed30a4ccc843cf6a91f1b17a98ef1e6447739fb8d07d532f7013512dbd"
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_rust/releases/download/0.74.0/rules_rust-0.74.0.tar.gz",
+      "sha256": "d8bcc1e111e98270dc03172e22ef7af9c2f94f3269801618a2b83d20890f8df5",
+      "ids": [
+        "id-3ca828809baf1552c99d69946d37b10669e5c96c9cdc2817ce4101e30455b62c"
+      ]
+    },
+    {
+      "url": "https://github.com/bazelbuild/rules_swift/releases/download/4.0.1/rules_swift.4.0.1.tar.gz",
+      "sha256": "0814d7513a3a18c2fedca69d44ee35b41168ae10e24ba50ec711e496e82ae3eb",
+      "ids": [
+        "id-3fd5196e2b51989779c1445d0cfd7e08e42da720c67d55a100a1ff1f4702b1e2"
+      ]
+    },
+    {
+      "url": "https://github.com/cel-expr/cel-cpp/archive/refs/tags/v0.16.1.tar.gz",
+      "sha256": "6857282c68184e42c22cdb6cab33043ae53dfb87ba99127ded5f59431666f33d",
+      "ids": [
+        "id-d2fa570a40758aeb915cd0d4344df02a7c2e7812d02e5c6d8ca237103e78a21e"
+      ]
+    },
+    {
+      "url": "https://github.com/cncf/xds/archive/ee656c7534f5d7dc23d44dd611689568f72017a6.tar.gz",
+      "sha256": "49535f3c3370004309da50194c09bbfc528d4702424dd46e7d56a278a3dfc15d",
+      "ids": [
+        "id-b974ca7280faadafb2b4e10551404a8383a2e9a07c5576ed733de4f1b97a500f"
+      ]
+    },
+    {
+      "url": "https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.15.0.tar.gz",
+      "sha256": "259015220cdca708afe838b5aa79ebf1a5fb710fb4179cf918d390aed85d5dbc",
+      "ids": [
+        "id-6d69da3fbbc8e9b51cbdbbb2d3706e7b6c3ec2e8d3f7cdc0cdf03652263e8324"
+      ]
+    },
+    {
+      "url": "https://github.com/envoyproxy/toolshed/releases/download/bazel-v0.5.3/toolshed-bazel-v0.5.3.tar.gz",
+      "sha256": "5d02921be9bfe60d6db4fb9f839021e0401973c9f95fe5056231e83f85e19d5e",
+      "ids": [
+        "id-21eb02c47ee7e46e85339f7eaed6d79fd5bb3d1b94c7ea00c650477d40e42af3"
+      ]
+    },
+    {
+      "url": "https://github.com/envoyproxy/toolshed/releases/download/bazel-v0.5.3/toolshed-jq-v0.5.3.tar.gz",
+      "sha256": "e89d739f206281af998cabb65cd465fbf28e9105b85190482871d572e1df2407",
+      "ids": [
+        "id-3daa4c7fda7e5fc9a7851667f98c4e6d8313634196578c64f0a08dd8f01983be"
+      ]
+    },
+    {
+      "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+      "ids": [
+        "id-59f64386bafd8a884ff726fc96439def1260202973c202803368603347a2cf1a"
+      ]
+    },
+    {
+      "url": "https://github.com/fmeum/googleapis-rules-registry/releases/download/v1.0.0/googleapis-rules-registry-v1.0.0.tar.gz",
+      "sha256": "af7b098716da243485a91e1e679b2c7c8ee28bb391b734ddcb1adce5a992e9be",
+      "ids": [
+        "id-f5cbd73c8fcb840b2eda7b753a38e1038fc2849ac128ad06639415bf3a6cee03"
+      ]
+    },
+    {
+      "url": "https://github.com/google/cel-spec/archive/refs/tags/v0.25.1.tar.gz",
+      "sha256": "13583c5a312861648449845b709722676a3c9b43396b6b8e9cbe4538feb74ad2",
+      "ids": [
+        "id-bccc78a76127fbed43e2c71b9fb9c5f59829e038d12038a6f70cc8997465c359"
+      ]
+    },
+    {
+      "url": "https://github.com/google/flatbuffers/archive/refs/tags/v25.12.19.tar.gz",
+      "sha256": "f81c3162b1046fe8b84b9a0dbdd383e24fdbcf88583b9cb6028f90d04d90696a",
+      "ids": [
+        "id-6e5a56b57326965936aac47db25d6410fbcb8eeac866febcf578db35c1b9280f"
+      ]
+    },
+    {
+      "url": "https://github.com/google/gurl/archive/dd4080fec0b443296c0ed0036e1e776df8813aa7.tar.gz",
+      "sha256": "4ffa45a827646692e7b26e2a8c0dcbc1b1763a26def2fbbd82362970962a2fcf",
+      "ids": [
+        "id-0a5a4ba7eb3b8f6dc4a763dc1dd85192d00fce7a36a90530a1570eaeb68dc52c"
+      ]
+    },
+    {
+      "url": "https://github.com/google/quiche/archive/9e60ac2b905a435555e071f403e9418ce11c773f.tar.gz",
+      "sha256": "f548de9756248600e319db2b2f1c59063f471e884079c04d10817c2b8faedd73",
+      "ids": [
+        "id-5a68d92544e3cc4340eeffd82a2dde78058cfbd486810a1f9a4bf198d2ebad25"
+      ]
+    },
+    {
+      "url": "https://github.com/google/wuffs-mirror-release-c/archive/refs/tags/v0.4.0-alpha.9.tar.gz",
+      "sha256": "9ca4f5401a76be244362de8b39138f01f2456c444b03584703a9f1db90491ba6",
+      "ids": [
+        "id-62817c0168da426b59c798e821274bd6c777cdb8925e816648b4baacdcd156d4"
+      ]
+    },
+    {
+      "url": "https://github.com/googleapis/googleapis/archive/1d5522ad1056f16a6d593b8f3038d831e64daeea.tar.gz",
+      "sha256": "cd13e547cffaad217c942084fd5ae0985a293d0cce3e788c20796e5e2ea54758",
+      "ids": [
+        "id-1caa07a9fc51e1e747e8d3aa735c67ca355fdd8f442015bb792ade8b7f238437"
+      ]
+    },
+    {
+      "url": "https://github.com/googleapis/googleapis/archive/2193a2bfcecb92b92aad7a4d81baa428cafd7dfd.zip",
+      "sha256": "07a6f700cee5ca796f5230876ed8454bf1d8cc409b3b3e634505bc4f32a9f72b",
+      "ids": [
+        "id-cf3f84370717eed945c4daeed7b340259c07bd3801d808ce9719341406aeaf9c"
+      ]
+    },
+    {
+      "url": "https://github.com/grpc-ecosystem/grpc-httpjson-transcoding/archive/a6e226f9a2e656a973df3ad48f0ee5efacce1a28.tar.gz",
+      "sha256": "45dc1a630f518df21b4e044e32b27c7b02ae77ef401b48a20e5ffde0f070113f",
+      "ids": [
+        "id-1b6cd822716e520fb56d202781a763ff936051ac3d523ba16b51c1bc7e97bdad"
+      ]
+    },
+    {
+      "url": "https://github.com/grpc-ecosystem/proto-converter/archive/385076472517e4e006cfb7a2c5401b918c233d7d.zip",
+      "sha256": "8c3fdc7a1be8aeb0fb5fba4672e5618230f6e59277004e8fecf448c7112b026f",
+      "ids": [
+        "id-ffb0bcefe66614f67c6d2d20901bb94ecc41ab5a537b9cd9d96de0cb3a841386"
+      ]
+    },
+    {
+      "url": "https://github.com/grpc-ecosystem/proto-field-extraction/archive/d5d39f0373e9b6691c32c85929838b1006bcb3fb.zip",
+      "sha256": "cba864db90806515afa553aaa2fb3683df2859a7535e53a32cb9619da9cebc59",
+      "ids": [
+        "id-c0dbf8da997bca9302f1bf9111fb2d0fb4c2df892b05c933a8f78c02141a04f6"
+      ]
+    },
+    {
+      "url": "https://github.com/grpc-ecosystem/proto_processing_lib/archive/279353cfab372ac7f268ae529df29c4d546ca18d.zip",
+      "sha256": "bac7a0d02fd8533cd5ce6d0f39dc324fc0565702d85a9ee3b65b0be8e7cbdd8d",
+      "ids": [
+        "id-0bad037bc4f181e8fef45e366f5c9a44ebf9aa1c1744152eb7c2545ec91d3ecd"
+      ]
+    },
+    {
+      "url": "https://github.com/grpc/grpc/archive/v1.83.0.tar.gz",
+      "sha256": "90d453393a9d41215df546103b10b33b9566df79cdf6f49dc67f6c4d044d090d",
+      "ids": [
+        "id-269bd3c36284ab8d7730f3aace5bc69b39fe81f1dff0a1b005f3ab3e23443679"
+      ]
+    },
+    {
+      "url": "https://github.com/jvolkman/toml.bzl/releases/download/v0.4.1/toml.bzl-v0.4.1.tar.gz",
+      "sha256": "46fab1d526b6da6ecb24b17b958d1f391c569053557daf2697eace3a593dcee9",
+      "ids": [
+        "id-0914eee7fa704b7b288ef5ae744408350f0f370de77ed884a1e668b8ed825a7c"
+      ]
+    },
+    {
+      "url": "https://github.com/libevent/libevent/archive/release-2.2.2-alpha.tar.gz",
+      "sha256": "f0a1ead383fb4992cde92dfea88a19e43d8198b592938e454da1f5b7dbc39da9",
+      "ids": [
+        "id-e9d9bd5018c0ffecc156176831fff2a88f3ce7a652a725a783157ceed895fd8b"
+      ]
+    },
+    {
+      "url": "https://github.com/mirror/tclap/archive/refs/tags/v1.2.5.tar.gz",
+      "sha256": "7e87d13734076fa4f626f6144ce9a02717198b3f054341a6886e2107b048b235",
+      "ids": [
+        "id-48666126b6b94943cc1e4368acf5cc9400e3160a339dd96c09963ec77dd16292"
+      ]
+    },
+    {
+      "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.66.0/nghttp2-1.66.0.tar.gz",
+      "sha256": "e178687730c207f3a659730096df192b52d3752786c068b8e5ee7aeb8edae05a",
+      "ids": [
+        "id-0a7f41da86207aee9e798799020bd3c81095f06e9fa6c6341adecdaf9a851e9b"
+      ]
+    },
+    {
+      "url": "https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.29.0.tar.gz",
+      "sha256": "63effc2b0aaef32c9543bd95c8c227f1c80da8248392a6d97e8a2c3ffbcf7ea1",
+      "ids": [
+        "id-f8dfd910dc1f8fb6d1e94d8dfd122c236589274ac27738bde621b40db451a2a3"
+      ]
+    },
+    {
+      "url": "https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.8.0.tar.gz",
+      "sha256": "057812cab50122c0fd504aae57b0b58424a5ec05d1b07889814bdfc7699abbe7",
+      "ids": [
+        "id-34452b0fc4a4874fe7307214d6e4a56b7f5c2c933bb29e8d44025400f0891659"
+      ]
+    },
+    {
+      "url": "https://github.com/opencomputeproject/ocp-diag-core/archive/e965ac0ac6db6686169678e2a6c77ede904fa82c.zip",
+      "sha256": "b83b8ea7a937ce7f5d6870421be8f9a5343e8c2de2bd2e269452981d67da1509",
+      "ids": [
+        "id-950a4e3515ef32d88bf1674c2a90ce0c7d648e6c796e25ade630d0422fd5fc18"
+      ]
+    },
+    {
+      "url": "https://github.com/openhistogram/libcircllhist/archive/refs/tags/py-0.3.2.tar.gz",
+      "sha256": "6dfbd649fde380f7a2256def43b9c6374c6d6fe768178b09e39eedf874b139f4",
+      "ids": [
+        "id-823d96daf9e438e02638f65ec15913e0f28f7845795457ad62d64de02c4de91b"
+      ]
+    },
+    {
+      "url": "https://github.com/openzipkin/zipkin-api/archive/refs/tags/1.0.0.tar.gz",
+      "sha256": "6c8ee2014cf0746ba452e5f2c01f038df60e85eb2d910b226f9aa27ddc0e44cf",
+      "ids": [
+        "id-b841c0afa4d82663ef1fefd876c4f4913413d855a974ab6f49b15516b866515a"
+      ]
+    },
+    {
+      "url": "https://github.com/prometheus/client_model/archive/v0.6.2.tar.gz",
+      "sha256": "47c5ea7949f68e7f7b344350c59b6bd31eeb921f0eec6c3a566e27cf1951470c",
+      "ids": [
+        "id-1b362f3f04bca6a262c2e9618a0d8ffcd94457580e53a013f67c646f657384ca"
+      ]
+    },
+    {
+      "url": "https://github.com/proxy-wasm/proxy-wasm-cpp-host/archive/f2db56af443571e92a31c0b877106d9ea96e19ef.tar.gz",
+      "sha256": "34dac5bcebf0b156e435bf8dd9bdac5be60b95f967c420c680578d73af28c604",
+      "ids": [
+        "id-fca4e68aa804a5bb55fd42ecee10249ba6ebe15de921b50feafc69a20f3075bf"
+      ]
+    },
+    {
+      "url": "https://github.com/proxy-wasm/proxy-wasm-cpp-sdk/archive/e5256b0c5463ea9961965ad5de3e379e00486640.tar.gz",
+      "sha256": "b560a1da27a0d3ab374527e9c7dfa4fe6493887299945be2762a0518ce35570e",
+      "ids": [
+        "id-3a06a651fa48f4142485d5660a0ff7fd32f9e0a36a6dbe0660aa799832e591c7"
+      ]
+    },
+    {
+      "url": "https://github.com/v8/v8/archive/refs/tags/14.6.202.10.tar.gz",
+      "sha256": "09c3d9f796a671fb9630c7190032f00171ce99effd7c80c7aaeba148a7bcbc1b",
+      "ids": [
+        "id-f5ff729e48e141906cc7f4e7b7290133baa2cabaac9dde60ed1b9a93ffb90e06"
+      ]
+    },
+    {
+      "url": "https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz",
+      "sha256": "f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1",
+      "ids": [
+        "id-fa0ccf936560f52893f966112d2a6254b6f1e8b74db148cd2e35554e7f91d6a3"
+      ]
+    },
+    {
+      "url": "https://mirror.bazel.build/bazel_java_tools/releases/java/v21.0/java_tools-v21.0.zip",
+      "mirrors": [
+        "https://github.com/bazelbuild/java_tools/releases/download/java_v21.0/java_tools-v21.0.zip"
+      ],
+      "sha256": "a0017111e49727f54e7e0d684e69735d3ac79abe933de2aef8577b2808cbbe46",
+      "ids": [
+        "id-9e8ea440b6cb0eb6273c0fc58c8ecec7ac0c7fc747f49a3200a79acae4a2c5f2"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/bazel_registry.json",
+      "sha256": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/cel-cpp/0.16.1.envoy/MODULE.bazel",
+      "sha256": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/cel-cpp/0.16.1.envoy/patches/cel-cpp.patch",
+      "sha256": "ec2279c4502a4447ed6226f180c9d8e8a14a74c704e167d1567f55ed78a62be3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/cel-cpp/0.16.1.envoy/source.json",
+      "sha256": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/cpp2sky/0.6.0.envoy/MODULE.bazel",
+      "sha256": "4634ce1499a7cd15ba625196eda5ed058cccc37be62c7ea3bf11b978ac49201b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/cpp2sky/0.6.0.envoy/patches/cpp2sky.patch",
+      "sha256": "cf0914c547e2cc566891f6cd9e82f40336d14cdf4ff856f72cedd8dba2f93380"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/cpp2sky/0.6.0.envoy/source.json",
+      "sha256": "ab2067d20eb1bde1e5beed3fd5cc54b3c91ed6ed162d597078f2e315b147092b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/dd-trace-cpp/2.1.1.envoy/MODULE.bazel",
+      "sha256": "53d840ca189cd07b628465d4e7461c0b16458a108c9b1a5088248a16e4cf7074"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/dd-trace-cpp/2.1.1.envoy/source.json",
+      "sha256": "5542a7bd9a69e1e180fe8655560703f1d287c2a790f97a1bacd56c30f3bc49da"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/envoy_toolshed/0.5.3.envoy/MODULE.bazel",
+      "sha256": "ed07f070c24eefddeabf18dc1fbf8e2c44e278b9e3fd664ff45a6b7bb92f9f6b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/envoy_toolshed/0.5.3.envoy/source.json",
+      "sha256": "185e9b21127fe42d54b3b44dd10e7881bd6e1fdd690e012c37e34c46f7b43321"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/envoy_toolshed_jq/0.5.3.envoy/MODULE.bazel",
+      "sha256": "4751a69fa90c783f2cb5027bdf34875d5592c5225ba3695309a1a185e008220e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/envoy_toolshed_jq/0.5.3.envoy/source.json",
+      "sha256": "0cdb4559041770664a6456c1ac67db87cbd916343cdee2fc80906aa49c82752b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/googleurl/0.0.0-221103-dd4080f.envoy/MODULE.bazel",
+      "sha256": "dc049475e14a1c77a8e306cfaede9208f6df16dfb6b75c22990c19d9113fe6b9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/googleurl/0.0.0-221103-dd4080f.envoy/patches/googleurl.patch",
+      "sha256": "aeb8a45dfb5a8d329a34abc4229956e5fe11229bdfd081229b73141bf5ac0fd7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/googleurl/0.0.0-221103-dd4080f.envoy/source.json",
+      "sha256": "d8f2befb8dc7e2e891dcbe5d8be118497277dc8ee60cf3ddda087da34fa3b74d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc-httpjson-transcoding/0.0.0-20250507-a6e226f.envoy/MODULE.bazel",
+      "sha256": "a68a5f38f92a8665798fa3eb6bd9af9d1c87b7341332874261f5c4ee9eeec469"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc-httpjson-transcoding/0.0.0-20250507-a6e226f.envoy/patches/absl-mutexlock.patch",
+      "sha256": "38fc7368f79101a249c2274ff594d3b1eecf9783d979037409424b9cfb016573"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc-httpjson-transcoding/0.0.0-20250507-a6e226f.envoy/patches/grpc-httpjson-transcoding.patch",
+      "sha256": "436b8878f0c90e3563889dff7d437560f6a6b1ecea38a56d5ec707a22398e92a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc-httpjson-transcoding/0.0.0-20250507-a6e226f.envoy/patches/module_dot_bazel.patch",
+      "sha256": "feae85fb493cd23e95dc78d65de2dac076930de0c43d0458429b01a98b2c96ea"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc-httpjson-transcoding/0.0.0-20250507-a6e226f.envoy/source.json",
+      "sha256": "37ef413a76717db2ab97571f4d4380240016f7217bc8078a878faabb12678714"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc/1.83.0.envoy/MODULE.bazel",
+      "sha256": "71ff92df79911a0975a09c1482791fd3983696383d4652277684e67884ac9d40"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc/1.83.0.envoy/patches/grpc.patch",
+      "sha256": "d66c775c48a2a48af236a342841a124a7bc4b3e2873559a54aff2fbc590858cc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/grpc/1.83.0.envoy/source.json",
+      "sha256": "39d70fd55602db781fc793f0417b7ecce8f2427e9fdaf6c18938e33acdc4d549"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/hessian2-codec/0.0.0-250114-6f5a647.envoy/MODULE.bazel",
+      "sha256": "2444f17603d30883fcca2aa40c6379307e1ee28ca716da981d5acd2071fe3ff5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/hessian2-codec/0.0.0-250114-6f5a647.envoy/source.json",
+      "sha256": "13edf5f4100d565062fea1478d0a1dc508597cffa949b72bcd9efd2c8cc9f864"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libcircllhist/0.3.2.envoy/MODULE.bazel",
+      "sha256": "093e50ec67a5615229453870c477310985f6feaf282d6a2dbb4ed7059be0085d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libcircllhist/0.3.2.envoy/overlay/BUILD.bazel",
+      "sha256": "ebed8b904d69289e195c95f2fbe316e1f101931ab31ab98a243ddfff1ee56597"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libcircllhist/0.3.2.envoy/source.json",
+      "sha256": "51fe6317d2bcc64f396a662d6c57ed8312e2dd8c1e650f95171f08d18f8b4fb7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/MODULE.bazel",
+      "sha256": "c48ae76869f4b3eb10706706342071f946991e7813086658ebcb57dedf8f06e8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/BUILD.bazel",
+      "sha256": "fff34b85ce3624015a3fa515356e0c0989e81db7c68fd40871e4d9a761e08ccf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/WIN32-Code/BUILD.bazel",
+      "sha256": "ed46e7910c3346a4b421ee93d7283796f80fb54c263e18cb524dc0192ca59ee1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/compat/BUILD.bazel",
+      "sha256": "dba87375ddef326578dce481ea6e7045f0bcf12012b78b1277f57868e8fe4615"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/evconfig-private.h",
+      "sha256": "2c8be3b830804ffd91fa0f7ecbfc42fe9d0b70b449ef41a46ee5d04bf8480f6c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/evconfig-private_android.h",
+      "sha256": "a2fb28ae630afb4f8fce5480d1c6710b9a66d00039f882c4c82efd51d1f24e56"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/evconfig-private_apple.h",
+      "sha256": "de1486671283f497c3cb43b5676918667ca43cf99fc746ecfa61a7bc71dbfcaf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/evconfig-private_linux.h",
+      "sha256": "5722c9c59f5e93df1740f882b0150bee3ac6b057bf8afa3ddc45ca466a99ea86"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/event2-config_android.h",
+      "sha256": "55c9e4d971e16bbad4fd211dce9abfaa9e9e6db1e9d5d3843fc9af7e2409d515"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/event2-config_apple.h",
+      "sha256": "2757899e16775864bd0f8baa74638cfb7b1bfdd963ad45115803817f2e3632f0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/event2-config_common.h",
+      "sha256": "3eb7d26957fd8d2315778ae73d04f7bdb1af426fba2d6060a97930e58b058606"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/event2-config_linux.h",
+      "sha256": "516c87f9a5311012c5fd29592629f2216ae2f601b535e604d728a8001c06a9e3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/event2-config_msvc.h",
+      "sha256": "c08a27d9c1c784211fb1b3c68a09221eb461c1022c6181ea7483b9aa18d200b7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/include/event2/event-config.h",
+      "sha256": "1db9499c92be697fcbe138f6846ddd6ffae2430e72f2dbd0405677c216de4e62"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/sample/BUILD.bazel",
+      "sha256": "8846502d6f400b0ea93e9ad23f8227d23ec0ba3cc5e2bb356acede38c372a70a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/test/BUILD.bazel",
+      "sha256": "afb5073c12b4cb7b07e8b4b64bea2821370b33ca8cdc10bc4eb4b30b57537e2d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/overlay/test/test-config.c",
+      "sha256": "15790893da323484a70f5f2aafcbf4fad5880168a819de59657c081532a46ed7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/libevent/2.2.2-alpha.envoy/source.json",
+      "sha256": "9fb08bed4313e04cdf4ae7fbc410e1e13fd3df9c1c9a563570ecb9df32c43031"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/liburing/2.15.envoy/MODULE.bazel",
+      "sha256": "8b912bfd4df468e56e35bb3bfc148fac83e8a5fb22e52328f131731c381a300b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/liburing/2.15.envoy/overlay/BUILD.bazel",
+      "sha256": "f67488b3d26d207e735ef2d207c7b8c74cb7697101a279124064da134f41cb79"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/liburing/2.15.envoy/overlay/MODULE.bazel",
+      "sha256": "04b50e6e211eed2ca5d1226b4e1d5cc25432382c49a403f8d6a2e93d4f818b4e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/liburing/2.15.envoy/patches/liburing.patch",
+      "sha256": "c53c7f57234ef6f873b90f994a5e5c8644e08fb1dc969106cd10b440d78c5ea0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/liburing/2.15.envoy/source.json",
+      "sha256": "1003378e3b9e1bb2a0f5edfa3c6e8c106814d0adb69e6b40a89c4fd45557df8a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/luajit/0.0.0-260126-871db2c.envoy/MODULE.bazel",
+      "sha256": "0b7a728ac0272b81346c907fd52f4dce689feeb4a4ee99328681f07d55331d1c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/luajit/0.0.0-260126-871db2c.envoy/overlay/BUILD.bazel",
+      "sha256": "3494ee535e3725ef013bb2d7287f550505e3ec8f8238d2459fb4658c6ab8df66"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/luajit/0.0.0-260126-871db2c.envoy/source.json",
+      "sha256": "98c71438265293c5010b7f68c54d3e2ea8bd9b1dc265ad7f96c4b76679b416d5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/MODULE.bazel",
+      "sha256": "49c64a0d1d580d72ba543506540bafa9ebcac9fc9899d1d6b83a0c701f3085b1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/overlay/BUILD.bazel",
+      "sha256": "e9cace5996f0ad25f23aea0ea943ef94c7109df28712116a749f5c18f42a4aba"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/overlay/config/config.h",
+      "sha256": "8a89df08251fec6d113fe01efbd3f21a87f96c0198b5c85ae6d0c2118ef01d44"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/patches/nghttp2-CVE-2026-27135_part1.patch",
+      "sha256": "b8fe970c0ea60ebdce0f4ae44b33ab0b6bdb4ca26bca979682dd52528f73e30e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/patches/nghttp2-CVE-2026-27135_part2.patch",
+      "sha256": "baab260e3cf446ac896e258e798ce5cce9bab10497ffc4b7ba7f8b19e1c5bb15"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/patches/nghttp2-CVE-2026-27135_part3.patch",
+      "sha256": "ed073a4d6d965264b984b61d2533412735cb5c1d9f00b47090a3cf566678c5ce"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/patches/nghttp2-CVE-2026-27135_part4.patch",
+      "sha256": "3c7f1a07cb1b0c5779fffc6ba2a18973731a6110f021124a0a56f1b560ce9795"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/patches/nghttp2.patch",
+      "sha256": "5d04d01f4109ceffba11929f0b319e341dc93c2b6195c06b684456e4eee8e4cf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/patches/nghttp2_huffman.patch",
+      "sha256": "76b38e9d451b30c29939bfcf484b2ce708101cfcfb3710bd37715b2369111ac9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/patches/nghttp2_max_hd_nv.patch",
+      "sha256": "3d32bda90f7cd2ac6fde00d3ce8d2279990b1b2bbfe21fe40dd9e9092553169b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/nghttp2/1.66.0.envoy/source.json",
+      "sha256": "9aeae96b83a7d38913a127bce69d80fbe16503b7c35c09cfa73cce5ba6eb007c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ocp-diag-core/0.0.0-230505-e965ac0.envoy/MODULE.bazel",
+      "sha256": "e946ff0e3eec7f94a76189c47f8aefb086b753ae012c7455eb6d5a7d7d52d340"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ocp-diag-core/0.0.0-230505-e965ac0.envoy/overlay/BUILD.bazel",
+      "sha256": "a70055930ff59300748f75831f494bf9aafcc0c3537a3622e323ab227aef7c24"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ocp-diag-core/0.0.0-230505-e965ac0.envoy/overlay/MODULE.bazel",
+      "sha256": "5e991e29c0a4a307031f20bcfb379eceefcb91ab1aca76ed6fd06f9462257987"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/ocp-diag-core/0.0.0-230505-e965ac0.envoy/source.json",
+      "sha256": "bfec9a281eaea5ccdc59af0d9ac808abb5d567286c55bccf34810d4a8993e2de"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel",
+      "sha256": "40e1b9b9db52c3238fcc3e85c08ef35eb9157783e620009ed01eeed7631a9f67"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/prometheus-metrics-model/0.6.2.envoy/overlay/BUILD.bazel",
+      "sha256": "e5bc4b390788574be653899bc6a3d6429853ee38e6635382ee6fdaed05d54c71"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/prometheus-metrics-model/0.6.2.envoy/source.json",
+      "sha256": "0943a090f19491879321638e307bf6bea1459659fb8de4d85ff7e1eb153f12c9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-converter/0.0.0-20260912-3850764.envoy/MODULE.bazel",
+      "sha256": "4eb07ebfdecce30b188524dcd5e217df5ac8dd0ca6a6b8daec625bcab84ff16b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-converter/0.0.0-20260912-3850764.envoy/patches/module_dot_bazel.patch",
+      "sha256": "e8b53b6540581b211ff0a3bbdd8881d12faefbd256d2b6c0ab15ab9a8df88e48"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-converter/0.0.0-20260912-3850764.envoy/patches/proto-converter.patch",
+      "sha256": "0bb22827824fd3cf2673de51a8a7f28bce4c915c569b136756f31790a9f184bf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-converter/0.0.0-20260912-3850764.envoy/source.json",
+      "sha256": "c3c5f3e0a26f30883a27ef45c4d911e8c14534ccbdc962f861d6d37a2dcafb28"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-field-extraction/0.0.0-240710-d5d39f0.envoy/MODULE.bazel",
+      "sha256": "d99a43759299070160315edafc6808433e9ca6a0b427afcbdb7fa33d4e518185"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-field-extraction/0.0.0-240710-d5d39f0.envoy/patches/module_dot_bazel.patch",
+      "sha256": "e2c944f6147019938780c00fbdf989c85ed56976d5e5616d997423b4bce22736"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-field-extraction/0.0.0-240710-d5d39f0.envoy/patches/ocp.patch",
+      "sha256": "09599729f2f3d8f87d5890c33b8e92aed513b7ece2bafad12e7e13600b52285e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-field-extraction/0.0.0-240710-d5d39f0.envoy/patches/protobuf-v35.patch",
+      "sha256": "2965386301e9255f266ff1da534dbfd2202425fbd6e659ad27b1bd81468073d4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-field-extraction/0.0.0-240710-d5d39f0.envoy/source.json",
+      "sha256": "701548f6ec18a892525214ee77cc88ce55a25368caaecff4e948cdff904cb15d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-processing/0.0.0-250110-279353c.envoy/MODULE.bazel",
+      "sha256": "04aa144a38236501db9ae2ccfd4b7719760cadadbbd4b31189003565c57cce37"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-processing/0.0.0-250110-279353c.envoy/patches/ocp.patch",
+      "sha256": "69a2aeed5806f2723a85831d36a2d1a059bd2dc0b2da5314244abd18e254995d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-processing/0.0.0-250110-279353c.envoy/patches/proto_scrubber_nodiscard.patch",
+      "sha256": "e7d8943199c80ad33d969d4bc739b3d8c067c50b947ad4c07f869fa7c9396f79"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-processing/0.0.0-250110-279353c.envoy/patches/skipfield.patch",
+      "sha256": "1e1e1da677a5d21e56422e776d9e4461daa09fa358b8bae3babb672937ca4862"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-processing/0.0.0-250110-279353c.envoy/patches/utility.patch",
+      "sha256": "bca439309f1fc772946964e257c043203414aa433a124f2d4c41102f990f0b40"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-processing/0.0.0-250110-279353c.envoy/patches/warnings.patch",
+      "sha256": "05bcff9b34947c12148a8ec58915282b24b9df77d3e4fd8be1f4658e0791f924"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proto-processing/0.0.0-250110-279353c.envoy/source.json",
+      "sha256": "8be438fea43b7b4c99f0784d1f1dbfbf7038d07ba1d29dfca6cfa378d1ecfb3b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-host/0.0.0-260704-f2db56a.envoy/MODULE.bazel",
+      "sha256": "5ec13aeb03c5c148f1d340127d5f225c5094bc80a152b4c7c90708c529d57722"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-host/0.0.0-260704-f2db56a.envoy/patches/proxy-wasm-cpp-host.patch",
+      "sha256": "5a16ae71cdeec103f7aaba033a7c45d566ddae091e9c9344277f996f22161a87"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-host/0.0.0-260704-f2db56a.envoy/source.json",
+      "sha256": "39721bf8eee5b6543a959c5a7271524d9b42b6f5618875a10064ba257ed747bf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-sdk/0.0.0-250925-e5256b0.envoy/MODULE.bazel",
+      "sha256": "dfc7349d5177a6d63cceac9710e2b00b4ea069973235031c45eb0e8c6a466fd7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-sdk/0.0.0-250925-e5256b0.envoy/patches/proxy-wasm-cpp-sdk.patch",
+      "sha256": "d6935ddf249fedfb2ddc636815a0b48f7178e9c10582f90d3f569e2ca19ea177"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-sdk/0.0.0-250925-e5256b0.envoy/patches/proxy_wasm_cpp_sdk-protobuf-v35.patch",
+      "sha256": "09b7100b39ee17642c2daf37f4dd15c2585fb7b6f08409efc8f1b168b6f53902"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/proxy-wasm-cpp-sdk/0.0.0-250925-e5256b0.envoy/source.json",
+      "sha256": "59ba8d0658f8da92d73259baf75e419dc23c25fa4909357a3ba784806ebfcf8a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/MODULE.bazel",
+      "sha256": "80964ef537c45786617df5c0ce2e6bed4cbc36f7a0bef6f4ead41fb9abfaaa0a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/overlay/BUILD.bazel",
+      "sha256": "d04845e6a27c0eb4709c3fd8f58d79bc1df440950c5cb08e05b2950365411414"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/overlay/envoy_deps.bzl",
+      "sha256": "89265d7286787c94c3b1ecc83cb842655d05519428f76806a6658f24708af9a9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/overlay/extensions.bzl",
+      "sha256": "08c3731f2af2e1418b4c6a87d5a4459e0663773dd61290f08a9749c8821ddedd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/overlay/quiche_overlay.bzl",
+      "sha256": "1bc5543607b88b0784374eff62d8e6952bca79ec9f719ca13c4e70b4b2072b49"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/patches/balsa_frame_unused_variable.patch",
+      "sha256": "1e744c2c35c0c76a708b18c578290188c2d597cd290237e7edb543bf81bc7ed4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/patches/delete-bazel-files.patch",
+      "sha256": "a4f5eae516cc5b962925dabf81c199c2666087044f216de5333956e31776c775"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/quiche/0.0.0-261006-9e60ac2.envoy/source.json",
+      "sha256": "ac80d790475f7422eb990efa88b9ab8d7f8f3d3def40d40d112dfa61e05b19c3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/rules_rust/0.74.0.envoy/MODULE.bazel",
+      "sha256": "f53417a525a4d4468c791ed782e2134b8e72d1815c51b2d7b847bc265279f57a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/rules_rust/0.74.0.envoy/patches/rules_rust.patch",
+      "sha256": "3d11b81f2711b35ff3af4035e74452a4b9f759c9a821c5eb3b032ffbae89814d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/rules_rust/0.74.0.envoy/source.json",
+      "sha256": "e0887f4021cd7972dc569db2b07e6b5ee572bee38809283801f769ec07194d04"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/skywalking-data-collect-protocol/10.4.0.envoy/MODULE.bazel",
+      "sha256": "a30a9b06eb67f4b6e48846859c64102740fd76d1fafa2590e9985eeadf0d5bad"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/skywalking-data-collect-protocol/10.4.0.envoy/source.json",
+      "sha256": "7e7a4138fd7c763dfd71c890f4505aed8f693ff13fcc082515ebb3f759093b0b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/v8/14.6.202.10.envoy/MODULE.bazel",
+      "sha256": "57fa395049458e9768b26e4789236ee620bd177414bf979cf583887f06c71749"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/v8/14.6.202.10.envoy/patches/requirements.patch",
+      "sha256": "52d2c1d251a69583d0a51f9b55f6fcfbe85b8aa5b59062cf38e02402cbcc5cd9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/v8/14.6.202.10.envoy/patches/v8.patch",
+      "sha256": "d512ae5d6d3a01f72dba5cc35e55f07c419385cb16b285f18af8144eee85f4ce"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/v8/14.6.202.10.envoy/source.json",
+      "sha256": "eb0a534601513683071d65daa8f27fb100832177f88c9e37821a46ed5942aa0d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/wuffs/0.4.0-alpha.9.envoy/MODULE.bazel",
+      "sha256": "e46699ee4851ddd18a50012b34c662f2390f014394cb17b8e07337cbc4033eb2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/wuffs/0.4.0-alpha.9.envoy/overlay/BUILD.bazel",
+      "sha256": "f2bd41b43273d68e203c51e2a32bd94b19663beb8c76593a54ed5d2289639ff2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/envoyproxy/bazel-registry/8ef390e133ec41491e397681c91c30e9cda1395a/modules/wuffs/0.4.0-alpha.9.envoy/source.json",
+      "sha256": "b215401a4bd5bb7c4af8b37940209e955e905cd41f3beaffffb00424eec8afcc"
+    },
+    {
+      "url": "https://static.crates.io/crates/anstyle/1.0.14/download",
+      "sha256": "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000",
+      "ids": [
+        "id-802184b4965147e358b63d836eb5094caf360b2a39feb6da7751225f9adf81e8"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/async-trait/0.1.89/download",
+      "sha256": "9035ad2d096bed7955a320ee7e2230574d28fd3c3a0f186cbea1ff3c7eed5dbb",
+      "ids": [
+        "id-612706bea0b8a139213aba28215c842e333c0a3ae2de0182860fe6f2c2c77b6a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/atomic-waker/1.1.2/download",
+      "sha256": "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0",
+      "ids": [
+        "id-014a2b37beaace5446cd366f6b4d0b41fcb7620d508fd571eda34ce6af946c31"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/autocfg/1.5.0/download",
+      "sha256": "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8",
+      "ids": [
+        "id-45266c4367337acf2d10a57954593e5a5b64c69444920f2edb5a548806c1fafb"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/bindgen/0.73.2/download",
+      "sha256": "787ef8ef523575546b106a58213d6e6b06198a05c2f757258c68a74273670cfa",
+      "ids": [
+        "id-0f71755b7de18b9b5fd21618d8d6495b3eec61c027e3acc995587fb51e22f8ef"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/bitflags/2.11.0/download",
+      "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af",
+      "ids": [
+        "id-f32b0e4286814182bfd6aaf6247d792437dd4f2331326911ab746e44c36442bf"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/bytes/1.11.1/download",
+      "sha256": "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33",
+      "ids": [
+        "id-9b5f17e6d510147e73a28ac53bfbbe7bed38009fc72a9c22687b66578ec4a0d4"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/cargo-util-schemas/0.3.1/download",
+      "sha256": "161d4f7828830c7893180528e121e701bb8070b80c0f97f793a930d285b315a6",
+      "ids": [
+        "id-22b126066fc2609fe1f7ab1a8adde04d101529ba1696a6c0799bd0887ab78a87"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/cc/1.2.57/download",
+      "sha256": "7a0dd1ca384932ff3641c8718a02769f1698e7563dc6974ffd03346116310423",
+      "ids": [
+        "id-f2eaa6bf6cfa3686af88cbf51e0e6dd1aa9d03960362042d19171966d279ad05"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/cexpr/0.6.0/download",
+      "sha256": "6fac387a98bb7c37292057cffc56d62ecb629900026402633ae9160df93a8766",
+      "ids": [
+        "id-113f6231aacaf69edfbd65f9a3f306ee37c407b0e15216667c474b8f5448adda"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/cfg-if/1.0.4/download",
+      "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+      "ids": [
+        "id-a75664f605f2d3dacc71b53ff760277f0c7eb7feb4803cbfb1daaff464ea8e7d"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/chacha20/0.10.0/download",
+      "sha256": "6f8d983286843e49675a4b7a2d174efe136dc93a18d69130dd18198a6c167601",
+      "ids": [
+        "id-46d4347c4656b123d4874483ba58c96491c520ff0d7755c5879903e2ea67f08c"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/clang-sys/1.8.1/download",
+      "sha256": "0b023947811758c97c59bf9d1c188fd619ad4718dcaa767947df1cadb14f39f4",
+      "ids": [
+        "id-86b7271f15c2fe5995d6c7a13e22a07b120932f40642daa25096a0f7c4f39aec"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/cpufeatures/0.3.0/download",
+      "sha256": "8b2a41393f66f16b0823bb79094d54ac5fbd34ab292ddafb9a0456ac9f87d201",
+      "ids": [
+        "id-ec7c36e8e082680861382bddc80a9dcd30ccc796b8587bc0b5d20cf5ae900b2b"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/critical-section/1.2.0/download",
+      "sha256": "790eea4361631c5e7d22598ecd5723ff611904e3344ce8720784c93e3d83d40b",
+      "ids": [
+        "id-d0aadb4728a39cdbaee5c2725a504b07b82847911a443595544fe92bd8c9f5f5"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/crossbeam-channel/0.5.15/download",
+      "sha256": "82b8f8f868b36967f9606790d1903570de9ceaf870a7bf9fbbd3016d636a2cb2",
+      "ids": [
+        "id-eed024ad4a9c17718ab9a21502b6d9d4e455e8ce8b3c7c462f65eb84e2827ca0"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/crossbeam-epoch/0.9.18/download",
+      "sha256": "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e",
+      "ids": [
+        "id-1d1afdd130ebfe57f284618aec58aa9204a1e362cf10a16e51641709fcaa8473"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/crossbeam-utils/0.8.21/download",
+      "sha256": "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28",
+      "ids": [
+        "id-6479e0b27b9d346937ffce1bb16509042a74e4bace5c39dbce7d19eed23fd427"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/data-encoding/2.10.0/download",
+      "sha256": "d7a1e2f27636f116493b8b860f5546edb47c8d8f8ea73e1d2a20be88e28d1fea",
+      "ids": [
+        "id-a7917b842b5ca5450fe3c4ba8906c2b0d30e0388f94720e42d3d70bac0a44a35"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/deranged/0.5.8/download",
+      "sha256": "7cd812cc2bc1d69d4764bd80df88b4317eaef9e773c75226407d9bc0876b211c",
+      "ids": [
+        "id-9ed9f05a61a1c8a57367ae580c3fdfb017b3cc2b23fa03b0fe59b15969866018"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/displaydoc/0.2.5/download",
+      "sha256": "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0",
+      "ids": [
+        "id-6c103022e1ddaf611d24074c8d8f9bc3e279077e60c90a29f9154745a88a1683"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/downcast/0.11.0/download",
+      "sha256": "1435fa1053d8b2fbbe9be7e97eca7f33d37b28409959813daefc1446a14247f1",
+      "ids": [
+        "id-7a2ce4379f8b3226c3bd2135cddeb7b4d5add5fcb05f27ba9cb827c900f8be3f"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/either/1.15.0/download",
+      "sha256": "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719",
+      "ids": [
+        "id-6f0987f943073fded3be5d1187c9eadbd464c79703c374c4e710337863858bbd"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/equivalent/1.0.1/download",
+      "sha256": "5443807d6dff69373d433ab9ef5378ad8df50ca6298caf15de6e52e24aaf54d5",
+      "ids": [
+        "id-c2da601248ffd93ae35aa00b56a1dbd5db6069fef5b07983858b90f4911eb0af"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/equivalent/1.0.2/download",
+      "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f",
+      "ids": [
+        "id-d924ec414d6eb0070e955ebb2cc0a35dfd9a3d055a55cd0424a10b249b791049"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/erased-serde/0.4.5/download",
+      "sha256": "24e2389d65ab4fab27dc2a5de7b191e1f6617d1f1c8855c0dc569c94a4cbb18d",
+      "ids": [
+        "id-56e69119df1892d1fc5e148aba4cd4cc38d73beb746c6c12c1c399a5bd522488"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/find-msvc-tools/0.1.9/download",
+      "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582",
+      "ids": [
+        "id-e0724db3aa5572e5efc62c11ca83bfe05d9e6f32a465509fde1c8f3c4a9047b4"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/fnv/1.0.7/download",
+      "sha256": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1",
+      "ids": [
+        "id-829e5cdbe68e827a0238b1be54663f58ad7a9a345db9912b8aed65ba8705b7a8"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/form_urlencoded/1.2.1/download",
+      "sha256": "e13624c2627564efccf4934284bdd98cbaa14e79b0b5a141218e507b3a823456",
+      "ids": [
+        "id-65644e4d07f6b2ceb0042c2599c26f09be8630f0ae00bcea433b82f05e0e60e9"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/form_urlencoded/1.2.2/download",
+      "sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+      "ids": [
+        "id-0afc59e8c4b299504327e87c34d94b58a0eeae344cd9d974df1b5483440c8212"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/fragile/2.0.1/download",
+      "sha256": "28dd6caf6059519a65843af8fe2a3ae298b14b80179855aeb4adc2c1934ee619",
+      "ids": [
+        "id-4926e7c450100d8cf26422fcfa83371ceae19697692efff2cfcb0d157ff95e84"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/futures-channel/0.3.32/download",
+      "sha256": "07bbe89c50d7a535e539b8c17bc0b49bdb77747034daa8087407d655f3f7cc1d",
+      "ids": [
+        "id-1cae09cb48cb52eaa93f03310026bf5cf72faa6151fe052404a0dcddc786c002"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/futures-core/0.3.32/download",
+      "sha256": "7e3450815272ef58cec6d564423f6e755e25379b217b0bc688e295ba24df6b1d",
+      "ids": [
+        "id-91e8db6469182ceb0f6bafe31eb65d4e77e34febe01102f61c8fe4824af8d435"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/futures-io/0.3.32/download",
+      "sha256": "cecba35d7ad927e23624b22ad55235f2239cfa44fd10428eecbeba6d6a717718",
+      "ids": [
+        "id-9e19a279a10c63286b7e2fce990996a4855e10486f8954bffccd9a85c39a57ef"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/futures-macro/0.3.32/download",
+      "sha256": "e835b70203e41293343137df5c0664546da5745f82ec9b84d40be8336958447b",
+      "ids": [
+        "id-3c4f3860db7f89c0a1cbef171580dae27a46df771b63715dd4216b019af3ce04"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/futures-sink/0.3.32/download",
+      "sha256": "c39754e157331b013978ec91992bde1ac089843443c49cbc7f46150b0fad0893",
+      "ids": [
+        "id-7ed053c15922d2261a86c56a45e2596e9f3c94ad917ba78cd8bbad3cdbcdfed0"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/futures-task/0.3.32/download",
+      "sha256": "037711b3d59c33004d3856fbdc83b99d4ff37a24768fa1be9ce3538a1cde4393",
+      "ids": [
+        "id-066b108536bdf43a02d295451a40aa5a5fbd5289f032efc5f1618980271428b2"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/futures-util/0.3.32/download",
+      "sha256": "389ca41296e6190b48053de0321d02a77f32f8a5d2461dd38762c0593805c6d6",
+      "ids": [
+        "id-743b11cd713837e97cfd37a17545b689fc9db1748c08587fb3f6c7fdd59abc0a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/getrandom/0.2.17/download",
+      "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+      "ids": [
+        "id-d277865f72aa8d6cf556bb0c4fdaad84af4cd65f7bc78d1b3bb38699294b8ea0"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/getrandom/0.4.2/download",
+      "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555",
+      "ids": [
+        "id-106e06d48fe122003192431e5c9a7e24150f92f8da40835ba9d706e6efbf3758"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/glob/0.3.3/download",
+      "sha256": "0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280",
+      "ids": [
+        "id-62b42d59c0103d0bcd98e36751f1b6a9f91d56eadb62efed8aac437c29ef87c3"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/h2/0.4.13/download",
+      "sha256": "2f44da3a8150a6703ed5d34e164b875fd14c2cdab9af1252a9a1020bde2bdc54",
+      "ids": [
+        "id-1f76ef9b7f20c7f79d6fd479ae24c72d328a98f183297f7caf006292a0aee169"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/hashbrown/0.16.1/download",
+      "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100",
+      "ids": [
+        "id-c0aaf62a3500535dcae5c70cf7a23ba5e41149532149a160d96aa169f692e12e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/hickory-net/0.26.3/download",
+      "sha256": "c480823ed7c2c5d0f09c41020cb6b7c28029ce60ec42dc942158dcf22f8e0a4d",
+      "ids": [
+        "id-ba184216dad238d2c9d46ed7e331a672f3c83e92167cb2052430adbf70030876"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/hickory-proto/0.26.3/download",
+      "sha256": "12b92608f679a6fa515dd1d15c1ff89443026e391200a2c840c7afcba482893d",
+      "ids": [
+        "id-e73efcd4130a56b969df6d08e92e1d4307cff0886b5f54a9773cb9e7293f163b"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/hickory-resolver/0.26.3/download",
+      "sha256": "3f3da5255c95d5a716857d54b5b8f4e8d67c3484d3beaaaae2ce25063b3ba981",
+      "ids": [
+        "id-1f95542e2ee7febbebaff04ce157e09725f0243e1c85416b2666371f140f8e74"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/http/1.4.0/download",
+      "sha256": "e3ba2a386d7f85a81f119ad7498ebe444d2e22c2af0b86b069416ace48b3311a",
+      "ids": [
+        "id-c1f9b660a61aa6eaf771ba111eefc0e3d550bc48419bda08c536ee8aa1094ace"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_collections/1.5.0/download",
+      "sha256": "db2fa452206ebee18c4b5c2274dbf1de17008e874b4dc4f0aea9d01ca79e4526",
+      "ids": [
+        "id-75ddb69f8fb0b9ada5c2ca78cbcefe65b3be9f618785fa6b28407f2f881ef7c8"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_collections/2.1.1/download",
+      "sha256": "4c6b649701667bbe825c3b7e6388cb521c23d88644678e83c0c4d0a621a34b43",
+      "ids": [
+        "id-aa43a1a91ddcdf1dfbbba9f1ff514e7652487af8b580c995d89fd60b28dada68"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_locale_core/2.1.1/download",
+      "sha256": "edba7861004dd3714265b4db54a3c390e880ab658fec5f7db895fae2046b5bb6",
+      "ids": [
+        "id-343b7e84716703df78762732cbfddd390186993c36e6d24a83b15138d9e02e07"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_locid/1.5.0/download",
+      "sha256": "13acbb8371917fc971be86fc8057c41a64b521c184808a698c02acc242dbf637",
+      "ids": [
+        "id-67d1a3b2cd357a6ec837901d3deed5b9eb746f8a3a526fd3a8bc7a42d8b0926f"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_locid_transform/1.5.0/download",
+      "sha256": "01d11ac35de8e40fdeda00d9e1e9d92525f3f9d887cdd7aa81d727596788b54e",
+      "ids": [
+        "id-925349e113f95bcd8b0eb2eeb99fac67b0d421eb9985c9d2410217498aa31e4a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_locid_transform_data/1.5.0/download",
+      "sha256": "fdc8ff3388f852bede6b579ad4e978ab004f139284d7b28715f773507b946f6e",
+      "ids": [
+        "id-858a59d7676b1f1a4c4c42f2c5120fe1bf909b06087bce8d78f806b80706ad12"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_normalizer/1.5.0/download",
+      "sha256": "19ce3e0da2ec68599d193c93d088142efd7f9c5d6fc9b803774855747dc6a84f",
+      "ids": [
+        "id-9ee269b8df2cd98f10b4670a04deb0983334b6f48f026ebfc514e92942101302"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_normalizer/2.1.1/download",
+      "sha256": "5f6c8828b67bf8908d82127b2054ea1b4427ff0230ee9141c54251934ab1b599",
+      "ids": [
+        "id-3f73a024877c9bad41a84e53964f749463004e17f090dae54626641d45270302"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_normalizer_data/1.5.0/download",
+      "sha256": "f8cafbf7aa791e9b22bec55a167906f9e1215fd475cd22adfcf660e03e989516",
+      "ids": [
+        "id-6a645417dda505cfe1f3b193c27c89fda51b1a4e0b07b48be99d19de406d3056"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_normalizer_data/2.1.1/download",
+      "sha256": "7aedcccd01fc5fe81e6b489c15b247b8b0690feb23304303a9e560f37efc560a",
+      "ids": [
+        "id-3ce313a536500d8c338029855e255755e561fdc8701e0f3dcf32613857fe97ca"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_properties/1.5.1/download",
+      "sha256": "93d6020766cfc6302c15dbbc9c8778c37e62c14427cb7f6e601d849e092aeef5",
+      "ids": [
+        "id-5eb85e53c075bf392aada10d6cbcf31330f0775326008cd4665e02f3df25e79e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_properties/2.1.2/download",
+      "sha256": "020bfc02fe870ec3a66d93e677ccca0562506e5872c650f893269e08615d74ec",
+      "ids": [
+        "id-494914fa840c6473718a7dbb2533aa79b3645985a83dde843a79ef6adcfa96be"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_properties_data/1.5.0/download",
+      "sha256": "67a8effbc3dd3e4ba1afa8ad918d5684b8868b3b26500753effea8d2eed19569",
+      "ids": [
+        "id-4d437d2f11593dc386b8e30ddf5447a92dec5578cb981c8c4633b7d86851602d"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_properties_data/2.1.2/download",
+      "sha256": "616c294cf8d725c6afcd8f55abc17c56464ef6211f9ed59cccffe534129c77af",
+      "ids": [
+        "id-c6eada11b0a62bd66f5f16c38740992f4855c79635517e17dd91e691f1fc1c8d"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_provider/1.5.0/download",
+      "sha256": "6ed421c8a8ef78d3e2dbc98a973be2f3770cb42b606e3ab18d6237c4dfde68d9",
+      "ids": [
+        "id-4d934592634eeb141cae9045792403473385aa774a5e99e96f468d76d5f482be"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_provider/2.1.1/download",
+      "sha256": "85962cf0ce02e1e0a629cc34e7ca3e373ce20dda4c4d7294bbd0bf1fdb59e614",
+      "ids": [
+        "id-84c90563c8119797fc6b2e4d54c85a867ea237a225c50ab46f71c68537426348"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/icu_provider_macros/1.5.0/download",
+      "sha256": "1ec89e9337638ecdc08744df490b221a7399bf8d164eb52a665454e60e075ad6",
+      "ids": [
+        "id-ec7b0048e47d17149efe9567b1a8c1fd1463748cc630b3fcae16f5d25ed30bf6"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/idna/1.0.3/download",
+      "sha256": "686f825264d630750a544639377bae737628043f20d38bbc029e8f29ea968a7e",
+      "ids": [
+        "id-b3cd6defba597191dd32d812a732468a0018d6b6380e473a1c4cfc9c4d20c07e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/idna/1.1.0/download",
+      "sha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de",
+      "ids": [
+        "id-1f92deffaf5f0608df1e21775ee9f364474e6cb662a93d96364f32fb32232419"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/idna_adapter/1.2.0/download",
+      "sha256": "daca1df1c957320b2cf139ac61e7bd64fed304c5040df000a745aa1de3b4ef71",
+      "ids": [
+        "id-41f880fb33bac9ed86eda617674bfdef49099480778d5c2e3be45c30847db589"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/idna_adapter/1.2.1/download",
+      "sha256": "3acae9609540aa318d1bc588455225fb2085b9ed0c4f6bd0d9d5bcd86f1a0344",
+      "ids": [
+        "id-4f2c60d3ebbe504f737a7fb36d0d43ca5c166f13939b606930c58abe39c84c91"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/indexmap/2.13.0/download",
+      "sha256": "7714e70437a7dc3ac8eb7e6f8df75fd8eb422675fc7678aff7364301092b1017",
+      "ids": [
+        "id-a0e5ba43b207c4b3f99ac942086916f43284d254b6501c422883266f3e54d1b8"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/ipnet/2.12.0/download",
+      "sha256": "d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2",
+      "ids": [
+        "id-38233dacef4d1534571fa0b727e24faf247b40cbcf8eba481e66ce9faf6e0097"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/itoa/1.0.18/download",
+      "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+      "ids": [
+        "id-f0862f86ba34f03569bf523c5edcfca5ce2d5aef4e6aa39cadc41f5f40e5488b"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/libc/0.2.183/download",
+      "sha256": "b5b646652bf6661599e1da8901b3b9522896f01e736bad5f723fe7a3a27f899d",
+      "ids": [
+        "id-f9f6afee64a5634948a5b2887cee57fd765b21cd414f7a2b882e92c4ce323708"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/libloading/0.8.9/download",
+      "sha256": "d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55",
+      "ids": [
+        "id-79f8df40937c25341a76084d857cd805198805bfeb0793c161904e98a0fbb2d4"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/linked-hash-map/0.5.6/download",
+      "sha256": "0717cef1bc8b636c6e1c1bbdefc09e6322da8a9321966e8928ef80d20f7f770f",
+      "ids": [
+        "id-06e7aae548f4ffff8fb11fecb9e7e183b45b7677f9827c7d8f6e514652dec6b4"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/litemap/0.7.4/download",
+      "sha256": "4ee93343901ab17bd981295f2cf0026d4ad018c7c31ba84549a4ddbb47a45104",
+      "ids": [
+        "id-6c426c4c3dec87ce692da210d704c2094b978310741178094c59b715b21660e1"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/litemap/0.8.1/download",
+      "sha256": "6373607a59f0be73a39b6fe456b8192fcc3585f602af20751600e974dd455e77",
+      "ids": [
+        "id-de01c2dd446154d8ece45bc459baeb50c75e07512f873f2b9c83411dee90755e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/lock_api/0.4.14/download",
+      "sha256": "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965",
+      "ids": [
+        "id-92a8d1d5f6fc86a8ea8be9ae654acc140560f1e1adb1b858c61c934a8826160a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/log/0.4.29/download",
+      "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897",
+      "ids": [
+        "id-1e9fcc851bfaea581607c7baea42bbd7860ac5015e85491ccf828dbb4762c464"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/lru-cache/0.1.2/download",
+      "sha256": "31e24f1ad8321ca0e8a1e0ac13f23cb668e6f5466c2c57319f6a5cf1cc8e3b1c",
+      "ids": [
+        "id-0e93925d58fce4809b28e4fe0185378fa9a2f0e78aec612bbc37291152f8a9d1"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/memchr/2.8.0/download",
+      "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+      "ids": [
+        "id-208c7c4cc822b5cd797c16b6fa83c87a29e26e4e98553da1ca277cf015260993"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/minimal-lexical/0.2.1/download",
+      "sha256": "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a",
+      "ids": [
+        "id-bbed2dedda803eda883b7dec4a846ec945bb69f9e989fe0712b5c0956fd2ffb6"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/mio/1.1.1/download",
+      "sha256": "a69bcab0ad47271a0234d9422b131806bf3968021e5dc9328caf2d4cd58557fc",
+      "ids": [
+        "id-60e1ba54c0a7018971db11335af6eb87c985d5d02030caa036c19b6959777102"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/mockall/0.15.0/download",
+      "sha256": "1a6ceddfe3ce334925e96bf420fdb2dcee5bed6c632a168ece622676dadeaf8a",
+      "ids": [
+        "id-562eefa5ec6b5fb2e0e8f7d7369d42823f8786b51d3d3a3b09aee368c27eef70"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/mockall_derive/0.15.0/download",
+      "sha256": "9cfe16fbe8a314aeec0b861ac24e60b1e123e97634bab045475b9d6a18416fd8",
+      "ids": [
+        "id-c11933b075cc2e3280b9e1e81e777a17de0d951045e5b375fb0dd31201f4f2c2"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/moka/0.12.15/download",
+      "sha256": "957228ad12042ee839f93c8f257b62b4c0ab5eaae1d4fa60de53b27c9d7c5046",
+      "ids": [
+        "id-85294168abb11682189b47e871025343a8a94da6b2db2ed16d59eed2e0e49fb0"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/nom/7.1.3/download",
+      "sha256": "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a",
+      "ids": [
+        "id-e6fdfaa2565c20a5f52df891824733fab68f5ef95c93b3050c11fb81a3791725"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/num-conv/0.2.1/download",
+      "sha256": "c6673768db2d862beb9b39a78fdcb1a69439615d5794a1be50caa9bc92c81967",
+      "ids": [
+        "id-35447eda8ff14689925ec1989a648185edea27f8e20c58111c21ffd2585e4d62"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/num-traits/0.2.19/download",
+      "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "ids": [
+        "id-50ae3b2e9fb210c2e2d3322a9102ac2a2cc6567b14fadb310bccc71bc16aed9d"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/once_cell/1.21.4/download",
+      "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+      "ids": [
+        "id-730868d747dda808eb42515a7ccbef7cde84e338b449e2573d6de748a9c5f452"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/ordered-float/2.10.1/download",
+      "sha256": "68f19d67e5a2795c94e73e0bb1cc1a7edeb2e28efd39e2e1c9b7a40c1108b11c",
+      "ids": [
+        "id-d13e2665e145afbd68b18feda20b6cae86fadcff438918a146095ac96af98ae1"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/parking_lot/0.12.5/download",
+      "sha256": "93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a",
+      "ids": [
+        "id-d94829e20eec59146e0d9220b43bbecd26490d8eca40f22643b4e946f9f4dda7"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/parking_lot_core/0.9.12/download",
+      "sha256": "2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1",
+      "ids": [
+        "id-c336907e6dfdd38284acaec9d47f04ff55db37e3ace77cb4d05eadb8b4564477"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/pathdiff/0.1.0/download",
+      "sha256": "a3bf70094d203e07844da868b634207e71bfab254fe713171fae9a6e751ccf31",
+      "ids": [
+        "id-4baf1206f00a3d24643e41af22999a6e74282ce678a47e63c0540db68576ef04"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/percent-encoding/2.3.1/download",
+      "sha256": "e3148f5046208a5d56bcfc03053e3ca6334e51da8dfb19b6cdc8b306fae3283e",
+      "ids": [
+        "id-4348ed773457a54a480b5135d92b72342c1a39204594498c708635766e765355"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/percent-encoding/2.3.2/download",
+      "sha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220",
+      "ids": [
+        "id-ed3df7b541b600836c034c7cfe137cc65ccdf3b09c4e96f6fc43611113803bf6"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/pin-project-lite/0.2.17/download",
+      "sha256": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+      "ids": [
+        "id-844296ad697589db78797bd823d6bb4f1ef09bf96f1c9f554ff3a29ee0a4c29c"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/portable-atomic/1.13.1/download",
+      "sha256": "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49",
+      "ids": [
+        "id-c7fc97d8ed7994a75d96ecee430d53c68e4b59ba4cf3b88c2774b8447fabe6a2"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/potential_utf/0.1.4/download",
+      "sha256": "b73949432f5e2a09657003c25bca5e19a0e9c84f8058ca374f49e0ebe605af77",
+      "ids": [
+        "id-c0632783c8460a687b8bd8de77b8bba9f1f15106382ced78ac8e991ab74a36e1"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/powerfmt/0.2.0/download",
+      "sha256": "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391",
+      "ids": [
+        "id-49839cb696ac9722877f3d092fcf69361954e3f568a547bdd8257568299a0228"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/predicates-core/1.0.10/download",
+      "sha256": "cad38746f3166b4031b1a0d39ad9f954dd291e7854fcc0eed52ee41a0b50d144",
+      "ids": [
+        "id-84461d0ebfd7df60a8cdcd344c4ddb8c1b7267c6cc05cf15556b38c5dfceb60a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/predicates-tree/1.0.13/download",
+      "sha256": "d0de1b847b39c8131db0467e9df1ff60e6d0562ab8e9a16e568ad0fdb372e2f2",
+      "ids": [
+        "id-08ac3a325de1a1feba45f2067b1d4699eb5fe38c0548141f00cbc18121c5c45d"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/predicates/3.1.4/download",
+      "sha256": "ada8f2932f28a27ee7b70dd6c1c39ea0675c55a36879ab92f3a715eaa1e63cfe",
+      "ids": [
+        "id-c5eaf5609c848a685f406e5fe240bd949385ba4c0709692e9ffd0390c451e89d"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/prefix-trie/0.8.4/download",
+      "sha256": "4cf6e3177f0684016a5c209b00882e15f8bdd3f3bb48f0491df10cd102d0c6e7",
+      "ids": [
+        "id-2d90aee564f00565e508f0eb44e277ad55fb65fd38419476800611512682a644"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/prettyplease/0.2.37/download",
+      "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b",
+      "ids": [
+        "id-dfb785c2c7607e6994268df1d9a2e750b39a03fc1dd574a824e1e27c2f8676a5"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/proc-macro2/1.0.106/download",
+      "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+      "ids": [
+        "id-cf8c9570ec298242d1304c2716326ee49c5789b4c7250b22c466d0d06eb4a714"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/proc-macro2/1.0.93/download",
+      "sha256": "60946a68e5f9d28b0dc1c21bb8a97ee7d018a8b322fa57838ba31cc878e22d99",
+      "ids": [
+        "id-3cfa21d43e3bec23bda73d1cd7d1854a3d9228055e574b9b1fac83f6c4678f16"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/quote/1.0.38/download",
+      "sha256": "0e4dccaaaf89514f546c693ddc140f729f958c247918a13380cccc6078391acc",
+      "ids": [
+        "id-3fab02189e1c1e2c50a768b719b6a6089e1c1c7d730300e7902f239f09903aec"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/quote/1.0.45/download",
+      "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924",
+      "ids": [
+        "id-e2ef6bf401d6367d3f1f63875e3715d8f7a2c97a9426ff27ef0c28d00f2dcd24"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/rand/0.10.1/download",
+      "sha256": "d2e8e8bcc7961af1fdac401278c6a831614941f6164ee3bf4ce61b7edb162207",
+      "ids": [
+        "id-9a18ca25d60cf2f590b0945f10e825a8468fc9cd00d625e5767ef0a60c635c03"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/rand_core/0.10.1/download",
+      "sha256": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69",
+      "ids": [
+        "id-c2d253a918bc595158130cd78b9b14daa4b0c27ae029234ac283ad1e2482ff8f"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/regex-automata/0.4.14/download",
+      "sha256": "6e1dd4122fc1595e8162618945476892eefca7b88c52820e74af6262213cae8f",
+      "ids": [
+        "id-dabbfd6f6b418d97df491c451ac098570ea87153b6d70acbe153c8cb572d9b7a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/regex-syntax/0.8.10/download",
+      "sha256": "dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a",
+      "ids": [
+        "id-7f72dbc931c8f8ec2b1f5f484370fa04192edcba2d8b83a4bf806b868413b303"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/regex/1.12.3/download",
+      "sha256": "e10754a14b9137dd7b1e3e5b0493cc9171fdd105e0ab477f51b72e7f3ac0e276",
+      "ids": [
+        "id-407d9755cf9f9a4bd2598cc7962f4e38e0411d7d253982c1ecede2303e1dfbb5"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/resolv-conf/0.7.6/download",
+      "sha256": "1e061d1b48cb8d38042de4ae0a7a6401009d6143dc80d2e2d6f31f0bdd6470c7",
+      "ids": [
+        "id-dc633791237127eb02a0eb3cb485a799b170fc7f9c8411a43a2368198aa4507a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/ring/0.17.14/download",
+      "sha256": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+      "ids": [
+        "id-ecd567942e3bc0866ec5f0032419e8886c2bb6dafd99a7cdea3f504d4a0816bf"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/rustc-hash/2.1.3/download",
+      "sha256": "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d",
+      "ids": [
+        "id-3a4c403bd2579a4963014822435eb7a33ad13bb268c73700b707fa5ef732af85"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/rustls-pki-types/1.14.0/download",
+      "sha256": "be040f8b0a225e40375822a563fa9524378b9d63112f53e19ffff34df5d33fdd",
+      "ids": [
+        "id-fadc3e02926201cdbdbc98688226e5a039d6cb9b37a79b608be0224e0901d04f"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/rustls-webpki/0.103.16/download",
+      "sha256": "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281",
+      "ids": [
+        "id-bd070fc4c86846b80f9cd16c0b651b6fed2a6a70be078270dd5385986f4ad057"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/rustls/0.23.45/download",
+      "sha256": "0d41d731c7d2f962d1ccc364cec258de3c0e93b38c2fb3ba97ac74513048d634",
+      "ids": [
+        "id-d111ed1eb7eea15c28d6168252665d7ba1b88b2dbc75092b290b9ce5dd8f0043"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/scopeguard/1.2.0/download",
+      "sha256": "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49",
+      "ids": [
+        "id-6b0463e716330e201c5726fc5ccbf8cf856bcaed686e607c7412d30d33829bec"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/semver/1.0.25/download",
+      "sha256": "f79dfe2d285b0488816f30e700a7438c5a73d816b5b7d3ac72fbc48b0d185e03",
+      "ids": [
+        "id-3a15862876674ea36cff2ccf4769734a36bcd11fe55fb78f5d2b0446cde8498e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/serde-untagged/0.1.6/download",
+      "sha256": "2676ba99bd82f75cae5cbd2c8eda6fa0b8760f18978ea840e980dd5567b5c5b6",
+      "ids": [
+        "id-53e3d6b52d3b35d15c2e6a0c80766e43a4d407a652a25d615625f9b4c32d2b3e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/serde-value/0.7.0/download",
+      "sha256": "f3a1a3341211875ef120e117ea7fd5228530ae7e7036a779fdc9117be6b3282c",
+      "ids": [
+        "id-dc43eb2d51d33cc27e707cb8922663ed2857961b28bd4102956c3e0b7674b6a9"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/serde/1.0.228/download",
+      "sha256": "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e",
+      "ids": [
+        "id-bdab8e5698256d1b7d420434bffb49d1038662ce0789b46d7e028e0b815bfbe0"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/serde_core/1.0.228/download",
+      "sha256": "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad",
+      "ids": [
+        "id-d39cf2abdbe5d55dfbf623cdd4000aa4ba37535f626685cc9eef4e12687cf776"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/serde_derive/1.0.228/download",
+      "sha256": "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79",
+      "ids": [
+        "id-edc8e3bb44e0ff8cb2c608142adcd2916ebfeb6a457f90f2887cf4d8fceb2817"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/serde_json/1.0.149/download",
+      "sha256": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+      "ids": [
+        "id-e749bc9e26725daffde95107894562e8aab95c6d450751bed20986ac40c44bd7"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/serde_spanned/0.6.8/download",
+      "sha256": "87607cb1398ed59d48732e575a4c28a7a8ebf2454b964fe3f224f2afc07909e1",
+      "ids": [
+        "id-ad77d528faddb5102ab568668fad1abf1649de96fd58280a6c7751550a16b3e8"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/shlex/1.3.0/download",
+      "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64",
+      "ids": [
+        "id-87a3c5c7fec3999a2d794116169b424463bf3a69192d439c9bf17169cf6d34cf"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/shlex/2.0.1/download",
+      "sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "ids": [
+        "id-4fb92cf6776535fac98cd595979bc1602afc15a2b254f238c0de62055ca53c16"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/slab/0.4.12/download",
+      "sha256": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+      "ids": [
+        "id-cf4fecad6033b663b2a96755d2f7775418055ed067d781a809b61b1fb19005e2"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/smallvec/1.13.2/download",
+      "sha256": "3c5e1a9a646d36c3599cd173a41282daf47c44583ad367b8e6837255952e5c67",
+      "ids": [
+        "id-5e917cc5bdbe4a3a3e146c5a396e941be03d0a9535b51d5f2d0f391ec68bc414"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/smallvec/1.16.3/download",
+      "sha256": "5b3dc8af474f516a851ff4bd12db780f948b9250ad37211e4eec0bccea54e01b",
+      "ids": [
+        "id-69dca0da47947ca4842e08e2302d3ed4a5a022111065ef3e9187d1b14f259864"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/socket2/0.6.3/download",
+      "sha256": "3a766e1110788c36f4fa1c2b71b387a7815aa65f88ce0229841826633d93723e",
+      "ids": [
+        "id-0a370bb55c4541799914f6bc24a81502461bd0e466e02dbbf90bd5f0a85610be"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/stable_deref_trait/1.2.0/download",
+      "sha256": "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3",
+      "ids": [
+        "id-1c80a9e557dea3a5e86fae65d81c80ec457dbc187d78949ce5747c689551a0ca"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/stable_deref_trait/1.2.1/download",
+      "sha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+      "ids": [
+        "id-b69ca736203536bfcbcefaf97f3c0b9a8f2936294536658bbe4e00fab98c3ae0"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/subtle/2.6.1/download",
+      "sha256": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292",
+      "ids": [
+        "id-90c5c0825997930140a59ce3ba9e21ca81ec165d703b6b048473dd58a26a4db3"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/syn/2.0.117/download",
+      "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99",
+      "ids": [
+        "id-f21992d17c94384204ef208adfb6d951967aca469d7e04fc4aa3360c044e60fd"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/syn/2.0.98/download",
+      "sha256": "36147f1a48ae0ec2b5b3bc5b537d267457555a10dc06f3dbc8cb11ba3006d3b1",
+      "ids": [
+        "id-abb984493d6deb85e353bbdc381311f3a11e004129c0ab836f01da62730468dc"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/synstructure/0.13.1/download",
+      "sha256": "c8af7666ab7b6390ab78131fb5b0fce11d6b7a6951602017c35fa82800708971",
+      "ids": [
+        "id-a8fc7a2c50b19c9c6a215fe74cbb6542771254baec887716acdde1b9a3d29138"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/synstructure/0.13.2/download",
+      "sha256": "728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2",
+      "ids": [
+        "id-7de39aa428c6210869422b34d6244df4a8c7f08714f4aacf925d988b4fb8f015"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tagptr/0.2.0/download",
+      "sha256": "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417",
+      "ids": [
+        "id-12f2da70c5ad82d6db535dfdf81276100ed855278c35dfa9da769c5ac88bd46a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/termtree/0.5.1/download",
+      "sha256": "8f50febec83f5ee1df3015341d8bd429f2d1cc62bcba7ea2076759d315084683",
+      "ids": [
+        "id-75b8cb4a359ce79c1282dd8734c9cba6c1a282a4c65b92ad78cc9890a344bac7"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/thiserror-impl/1.0.69/download",
+      "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1",
+      "ids": [
+        "id-ffd0eb9b2bc66843f1eb994b70ea582c90c40a98213801aada562f5a9cb629a2"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/thiserror-impl/2.0.18/download",
+      "sha256": "ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5",
+      "ids": [
+        "id-f64585de39a75852fc3e9febaf15994e7de7ab13d7f07a4c94d26c5c0fd7d328"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/thiserror/1.0.69/download",
+      "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52",
+      "ids": [
+        "id-93cd1a275115c68ee79660efc0abccf47222953f444e04987a95f87523f99196"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/thiserror/2.0.18/download",
+      "sha256": "4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4",
+      "ids": [
+        "id-ea899112e485bfd6a14991c87a3b3f2c376ac2df8d9061b24eb57164128585c3"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/time-core/0.1.8/download",
+      "sha256": "7694e1cfe791f8d31026952abf09c69ca6f6fa4e1a1229e18988f06a04a12dca",
+      "ids": [
+        "id-db1906d66f3319a8f229745f56cf7ca7b305501a64036e89a759aa91140545e5"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/time/0.3.47/download",
+      "sha256": "743bd48c283afc0388f9b8827b976905fb217ad9e647fae3a379a9283c4def2c",
+      "ids": [
+        "id-407ef59360d3deb7e4d4dcb98caedf82c47c88ce2988d940d44a4cf89cd03102"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tinyjson/tinyjson-2.5.1.crate",
+      "sha256": "9ab95735ea2c8fd51154d01e39cf13912a78071c2d89abc49a7ef102a7dd725a",
+      "ids": [
+        "id-41748638968bc9ca9b8f07038a6c172a210ba8704dcf36fe6f602e1a979581ac"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tinystr/0.7.6/download",
+      "sha256": "9117f5d4db391c1cf6927e7bea3db74b9a1c1add8f7eda9ffd5364f40f57b82f",
+      "ids": [
+        "id-b4f75e129e953cee3008a9417558d017d42e2735139e5dd5a05d748f0c8a0a76"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tinystr/0.8.2/download",
+      "sha256": "42d3e9c45c09de15d06dd8acf5f4e0e399e85927b7f00711024eb7ae10fa4869",
+      "ids": [
+        "id-df480196c04b9fbf7c8b012ac3d66793b23204733af02e32c95b8357f9492d2a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tinyvec/1.11.0/download",
+      "sha256": "3e61e67053d25a4e82c844e8424039d9745781b3fc4f32b8d55ed50f5f667ef3",
+      "ids": [
+        "id-bfafc63db5140b784d6692abd1c99f9ea443f5c064351299b37bfecc2540d26e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tinyvec_macros/0.1.1/download",
+      "sha256": "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20",
+      "ids": [
+        "id-ea736f7209333cce65b70b1bbeae047ef0f49649af95a7badd29480d63bb8afe"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tokio-macros/2.6.1/download",
+      "sha256": "5c55a2eff8b69ce66c84f85e1da1c233edc36ceb85a2058d11b0d6a3c7e7569c",
+      "ids": [
+        "id-9f77aac533b79c4a01aeedee13835e243f25885753936b55aecdeea784ded51e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tokio-rustls/0.26.4/download",
+      "sha256": "1729aa945f29d91ba541258c8df89027d5792d85a8841fb65e8bf0f4ede4ef61",
+      "ids": [
+        "id-f64017a2318b79e3e907046a2033baa32c13fdfed06adc8c3e9e0b8fe96c6f4e"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tokio-util/0.7.18/download",
+      "sha256": "9ae9cec805b01e8fc3fd2fe289f89149a9b66dd16786abd8b19cfa7b48cb0098",
+      "ids": [
+        "id-d07d590d9eb42642e5ce7c5fffd9cde48f7f60a92c46986d1f2123b738fc726b"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tokio/1.50.0/download",
+      "sha256": "27ad5e34374e03cfffefc301becb44e9dc3c17584f414349ebe29ed26661822d",
+      "ids": [
+        "id-8d85b3249caefda7980be577ac9237172f8a1b8a67507c0e1d915a8ca051263d"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/toml/0.8.20/download",
+      "sha256": "cd87a5cdd6ffab733b2f74bc4fd7ee5fff6634124999ac278c35fc78c6120148",
+      "ids": [
+        "id-bec62f5e3133d21bc3f6311f057fd29f728a233473f2cfefb4d7eb0916835d86"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/toml_datetime/0.6.8/download",
+      "sha256": "0dd7358ecb8fc2f8d014bf86f6f638ce72ba252a2c3a2572f2a795f1d23efb41",
+      "ids": [
+        "id-42a623f17b22a2913b7cba346066e1796ab6d016b580968b3d02f4856eaed953"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/toml_edit/0.22.24/download",
+      "sha256": "17b4795ff5edd201c7cd6dca065ae59972ce77d1b80fa0a84d94950ece7d1474",
+      "ids": [
+        "id-a93e2b36a200740eb9d3936ce0872af8f1311dad20f821c1c8b1eff7295fddca"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tracing-core/0.1.36/download",
+      "sha256": "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a",
+      "ids": [
+        "id-ed4553bcb4b8dc01e1e92207e01fa2f076f43a1c00144ee0ff0ec3c97ce5ba70"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/tracing/0.1.44/download",
+      "sha256": "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100",
+      "ids": [
+        "id-caeb9e1c1d0332d8a11324ad4e047c4ae582e680b1040273d7efd45f10bb2bfd"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/typeid/1.0.2/download",
+      "sha256": "0e13db2e0ccd5e14a544e8a246ba2312cd25223f616442d7f2cb0e3db614236e",
+      "ids": [
+        "id-9b8e84e43d7bb9370316a2ea7f2952ad83015936ed9afc078d4459c5677db51a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/unicode-ident/1.0.16/download",
+      "sha256": "a210d160f08b701c8721ba1c726c11662f877ea6b7094007e1ca9a1041945034",
+      "ids": [
+        "id-50f6e64964a9c55016dd94cec70b628bc8bd930a5b87df400df0313fb160a8ed"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/unicode-ident/1.0.24/download",
+      "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+      "ids": [
+        "id-1697ad825d8afea28feecac20ead9e16b19bbf3fb42c62bac548a05bbb4b7f17"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/unicode-xid/0.2.6/download",
+      "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853",
+      "ids": [
+        "id-84c9065021343a49a6afbc45320417e73d5f66086adc1c94292f27d98c9931d9"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/untrusted/0.9.0/download",
+      "sha256": "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1",
+      "ids": [
+        "id-f0aab05069ee5164166832f7d063f1fe78c53b0a19fa2e09dd00faa2b51ff5a8"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/url/2.5.4/download",
+      "sha256": "32f8b686cadd1473f4bd0117a5d28d36b1ade384ea9b5069a1c40aefed7fda60",
+      "ids": [
+        "id-b40ae7790a22037faa9b7980736469a35280c48ce513b851ea4b7d9a312e5a0c"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/url/2.5.8/download",
+      "sha256": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed",
+      "ids": [
+        "id-c4a5c10646d42c703346eee08d7bc153fbec2a24df73ad4fdffe279f60609595"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/utf16_iter/1.0.5/download",
+      "sha256": "c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246",
+      "ids": [
+        "id-67de391903323f4a75ed7f16e3902390acc4d73e1065922d39cb9af7c7f556d8"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/utf8_iter/1.0.4/download",
+      "sha256": "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be",
+      "ids": [
+        "id-6223c78c13e0d7d318ad74d726c5a30234fe109e12215157667ac4a5a5ea3b96"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/uuid/1.22.0/download",
+      "sha256": "a68d3c8f01c0cfa54a75291d83601161799e4a89a39e0929f4b0354d88757a37",
+      "ids": [
+        "id-ba7df810e0b457a2efd7fc95ff9790578f1ef683d3771505eac1cbac3a0c92f6"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/webpki-roots/1.0.10/download",
+      "sha256": "1c1c8e20c8a38fc7d65abfe74eb7280e4aa667e8eec8bc84996d2874810748d9",
+      "ids": [
+        "id-9afc99167afee7259d7830eeb0316608fb85855956fcbd637f01793673580412"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/winnow/0.7.15/download",
+      "sha256": "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945",
+      "ids": [
+        "id-3d300de8a752f8b7c46ab0e1db5a7d622b3c4d405a2c72ad996e4a3b9573ed38"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/write16/1.0.0/download",
+      "sha256": "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936",
+      "ids": [
+        "id-fb27d04d8cc31a5a2c9af9977d5513a6e5acc14efa48eeedb9f3e98c174a7a33"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/writeable/0.5.5/download",
+      "sha256": "1e9df38ee2d2c3c5948ea468a8406ff0db0b29ae1ffde1bcf20ef305bcc95c51",
+      "ids": [
+        "id-b6f95909abc6f2bbd975dc012856b75439018376a16e0d0cbd300a3e65fad2ff"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/writeable/0.6.2/download",
+      "sha256": "9edde0db4769d2dc68579893f2306b26c6ecfbe0ef499b013d731b7b9247e0b9",
+      "ids": [
+        "id-104391e25baae3b4140ec7fba3749fcce1df137c280aa422706cb8fa07cbff35"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/yoke-derive/0.7.5/download",
+      "sha256": "2380878cad4ac9aac1e2435f3eb4020e8374b5f13c296cb75b4620ff8e229154",
+      "ids": [
+        "id-67df56ce45ba31ef5fe794f1017330cada4f5e35d953dbdd6cfeeec1a87ff811"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/yoke-derive/0.8.1/download",
+      "sha256": "b659052874eb698efe5b9e8cf382204678a0086ebf46982b79d6ca3182927e5d",
+      "ids": [
+        "id-e50c0bbb63f04a9cf458a6ff18fa16e92917444bff140dffb1327f77d858b543"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/yoke/0.7.5/download",
+      "sha256": "120e6aef9aa629e3d4f52dc8cc43a015c7724194c97dfaf45180d2daf2b77f40",
+      "ids": [
+        "id-797f067797e01e3884134ee2bd14e7f0a8956a44875c1818e43cbdc4e1af7844"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/yoke/0.8.1/download",
+      "sha256": "72d6e5c6afb84d73944e5cedb052c4680d5657337201555f9f2a16b7406d4954",
+      "ids": [
+        "id-11f7fe660381a1be0fcdacc264caba054e4d4c9484c71d00b2f6d3d77fb4117b"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerofrom-derive/0.1.5/download",
+      "sha256": "595eed982f7d355beb85837f651fa22e90b3c044842dc7f2c2842c086f295808",
+      "ids": [
+        "id-b6104f742119e31600795caecc68ce484953cbd6446c28be4ac8f914789c68b1"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerofrom-derive/0.1.6/download",
+      "sha256": "d71e5d6e06ab090c67b5e44993ec16b72dcbaabc526db883a360057678b48502",
+      "ids": [
+        "id-c551fc862a4581c026c513ccb43555b238a11ce50ffca9c34e0f89ed26db5d30"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerofrom/0.1.5/download",
+      "sha256": "cff3ee08c995dee1859d998dea82f7374f2826091dd9cd47def953cae446cd2e",
+      "ids": [
+        "id-1ff3f2f85d24a9a1eb198ab49ea5e06080b4b11e33ab3c69705848a235acdff2"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerofrom/0.1.6/download",
+      "sha256": "50cc42e0333e05660c3587f3bf9d0478688e15d870fab3346451ce7f8c9fbea5",
+      "ids": [
+        "id-40775a443cff3a539143b17acf8ec5233434d41bd7788830b43b90fc5e8d5c81"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zeroize/1.8.2/download",
+      "sha256": "b97154e67e32c85465826e8bcc1c59429aaaf107c1e4a9e53c8d8ccd5eff88d0",
+      "ids": [
+        "id-dc6358fdd9d7b93e686eaaa19f8153c8995243357b920d9df2da2b734e066d09"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerotrie/0.2.3/download",
+      "sha256": "2a59c17a5562d507e4b54960e8569ebee33bee890c70aa3fe7b97e85a9fd7851",
+      "ids": [
+        "id-7b4b9abbffca69793767a9a823b558fcbac08397c10dc140abef59ce3a8267d4"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerovec-derive/0.10.3/download",
+      "sha256": "6eafa6dfb17584ea3e2bd6e76e0cc15ad7af12b09abdd1ca55961bed9b1063c6",
+      "ids": [
+        "id-24e5110535ed7d4e3c17dabaad37e1c7410f915d1954481d714b0c8c4166713c"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerovec-derive/0.11.2/download",
+      "sha256": "eadce39539ca5cb3985590102671f2567e659fca9666581ad3411d59207951f3",
+      "ids": [
+        "id-1027fc47d9c6e99b1c0b21a8d8f3b638cf672a0d443eae037815f262ebfbcd8a"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerovec/0.10.4/download",
+      "sha256": "aa2b893d79df23bfb12d5461018d408ea19dfafe76c2c7ef6d4eba614f8ff079",
+      "ids": [
+        "id-481de20f6fede8eb2d319e28c9c98e8a3692d080026c4b8df61241a17eddb929"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zerovec/0.11.5/download",
+      "sha256": "6c28719294829477f525be0186d13efa9a3c602f7ec202ca9e353d310fb9a002",
+      "ids": [
+        "id-b18362eb268c4a839dfe5891b8888add034ae45e4fe980cad1083c867bb1c39b"
+      ]
+    },
+    {
+      "url": "https://static.crates.io/crates/zmij/1.0.21/download",
+      "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+      "ids": [
+        "id-c49eb8ccd4ff9dc55a85b9f9091759d8125da6c7878574041daf59377a64d440"
+      ]
+    },
+    {
+      "url": "https://www.antlr.org/download/antlr-4.13.2-complete.jar",
+      "sha256": "eae2dfa119a64327444672aff63e9ec35a20180dc5b8090b7a6ab85125df4d76",
+      "ids": [
+        "id-241c9adb8906223336c1f739551c1c4740c1fad160d327e3dc33c173c5e97f7e"
+      ]
+    }
+  ]
+}

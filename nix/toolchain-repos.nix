@@ -4,6 +4,7 @@
   lib,
   runCommand,
   replaceVars,
+  writeText,
   symlinkJoin,
   stdenv,
   autoPatchelfHook,
@@ -82,8 +83,8 @@ rec {
       done
       cp ${
         replaceVars ./toolchains/rust.BUILD.bazel {
-          inherit triple;
-          inherit (rust.rustc) version;
+          triple = builtins.toJSON triple;
+          version = builtins.toJSON rust.rustc.version;
         }
       } $out/BUILD.bazel
     '';
@@ -98,23 +99,9 @@ rec {
         ln -s ${python}/$directory $out/$directory
       done
       ln -s bin/python3 $out/python
-      cat > $out/BUILD.bazel <<'EOF'
-      load("@rules_python//python/private:hermetic_runtime_repo_setup.bzl", "define_hermetic_runtime_toolchain_impl")
-
-      package(default_visibility = ["//visibility:public"])
-
-      define_hermetic_runtime_toolchain_impl(
-          name = "define_runtime",
-          extra_files_glob_include = ["lib/**"],
-          extra_files_glob_exclude = [
-              "**/__pycache__/*.pyc*",
-              "**/__pycache__/*.pyo*",
-          ],
-          python_version = "${python.version}",
-          python_bin = "bin/python3",
-          coverage_tool = "",
-      )
-      EOF
+      cp ${
+        replaceVars ./toolchains/python.BUILD.bazel { version = builtins.toJSON python.version; }
+      } $out/BUILD.bazel
     '';
 
   # For the remotejdk repositories of rules_java.
@@ -123,16 +110,12 @@ rec {
     runCommand "bazel-repo-jdk-${jdk.version}" { } ''
       mkdir $out
       touch $out/REPO.bazel
-      cat > $out/BUILD.bazel <<'EOF'
-      load("@rules_java//java:defs.bzl", "java_runtime")
-
-      java_runtime(
-          name = "jdk",
-          java_home = "${jdk.home}",
-          version = ${lib.versions.major jdk.version},
-          visibility = ["//visibility:public"],
-      )
-      EOF
+      cp ${
+        replaceVars ./toolchains/jdk.BUILD.bazel {
+          home = builtins.toJSON jdk.home;
+          major = lib.toInt (lib.versions.major jdk.version);
+        }
+      } $out/BUILD.bazel
     '';
 
   # A directory laid out like a Debian sysroot, with the C library of
@@ -142,21 +125,7 @@ rec {
     touch $out/REPO.bazel
     ln -s ${lib.getDev stdenv.cc.libc}/include $out/usr/include
     ln -s ${lib.getLib stdenv.cc.libc}/lib $out/usr/lib
-    cat > $out/BUILD.bazel <<'EOF'
-    package(default_visibility = ["//visibility:public"])
-
-    exports_files(glob(["usr/include/**"]))
-
-    filegroup(
-        name = "headers",
-        srcs = glob(["usr/include/**"]),
-    )
-
-    filegroup(
-        name = "sysroot",
-        srcs = glob(["usr/**"]),
-    )
-    EOF
+    cp ${./toolchains/sysroot.BUILD.bazel} $out/BUILD.bazel
   '';
 
   # The hub repository that pip.parse of rules_python makes, with the
@@ -182,14 +151,8 @@ rec {
         mkdir $out
         touch $out/REPO.bazel
         echo 'exports_files(["requirements.bzl"])' > $out/BUILD.bazel
-        cat > $out/requirements.bzl <<'EOF'
-        def requirement(name):
-            return str(Label("//" + name.replace("-", "_").replace(".", "_").lower() + ":pkg"))
-
-        all_requirements = [${
-          lib.concatMapStringsSep ", " (name: "str(Label(\"//${name}:pkg\"))") (lib.attrNames packages)
-        }]
-        EOF
+        cp ${./toolchains/pip-requirements.bzl} $out/requirements.bzl
+        cp ${writeText "packages.bzl" "PACKAGES = ${builtins.toJSON (lib.attrNames packages)}\n"} $out/packages.bzl
       ''
       + lib.concatStrings (
         lib.mapAttrsToList (name: package: ''
@@ -200,48 +163,18 @@ rec {
               paths = python.pkgs.requiredPythonModules [ package ];
             }
           }/${python.sitePackages} $out/${name}/site-packages
-          cat > $out/${name}/BUILD.bazel <<'EOF'
-          load("@rules_cc//cc:cc_library.bzl", "cc_library")
-          load("@rules_python//python:py_library.bzl", "py_library")
-
-          package(default_visibility = ["//visibility:public"])
-
-          py_library(
-              name = "pkg",
-              srcs = glob(["site-packages/**/*.py"], allow_empty = True),
-              data = glob(["site-packages/**"], exclude = ["site-packages/**/*.py"], allow_empty = True),
-              imports = ["site-packages"],
-          )
-
-          alias(
-              name = "${name}",
-              actual = ":pkg",
-          )
-          ${lib.optionalString (headers ? ${name}) ''
-
-            cc_library(
-                name = "${name}_headers",
-                hdrs = glob(["site-packages/${headers.${name}}/**/*.h"]),
-                includes = ["site-packages/${headers.${name}}"],
-            )
-          ''}
-          EOF
+          ${lib.optionalString (
+            headers ? ${name}
+          ) "ln -s site-packages/${headers.${name}} $out/${name}/headers"}
         '') packages
       )
       + lib.concatMapStrings (name: ''
         mkdir $out/${name}
-        cat > $out/${name}/BUILD.bazel <<'EOF'
-        load("@rules_python//python:py_library.bzl", "py_library")
-
-        package(default_visibility = ["//visibility:public"])
-
-        py_library(name = "pkg")
-
-        alias(
-            name = "${name}",
-            actual = ":pkg",
-        )
-        EOF
       '') absent
+      + ''
+        for directory in $out/*/; do
+          cp ${./toolchains/pip-package.BUILD.bazel} $directory/BUILD.bazel
+        done
+      ''
     );
 }

@@ -1,0 +1,34 @@
+# The programs that record, build and make stand-ins.
+{
+  lib,
+  python3Packages,
+  bazel-buildtools,
+}:
+python3Packages.buildPythonApplication {
+  pname = "bazel-nix";
+  version = "0.1.0";
+  pyproject = true;
+
+  # Only the tooling, so that other changes here rebuild nothing.
+  src = lib.fileset.toSource {
+    root = ../.;
+    fileset = lib.fileset.unions [
+      ../pyproject.toml
+      ../bazel_nix
+    ];
+  };
+
+  build-system = [ python3Packages.uv-build ];
+
+  # Bazel files are edited by buildozer.
+  makeWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ bazel-buildtools ])
+  ];
+
+  pythonImportsCheck = [ "bazel_nix" ];
+
+  meta.mainProgram = "bazel-nix";
+}
