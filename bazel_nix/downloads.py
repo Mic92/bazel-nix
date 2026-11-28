@@ -1,13 +1,12 @@
 """Name the origin of every file in a Bazel repository cache.
 
-Run a build once with network access and an empty ``--repository_cache``.
-The cache then holds exactly what the build downloaded, keyed by hash. This
-finds the URL behind each hash so that Nix can fetch the files one by one.
+After an analysis with network access and an empty ``--repository_cache``
+the cache holds exactly what was downloaded, keyed by hash. This finds the
+URL behind each hash so that Nix can fetch the files one by one.
 """
 
 from __future__ import annotations
 
-import argparse
 import base64
 import json
 import sys
@@ -57,34 +56,34 @@ def origins(lock: dict, cache: Path) -> dict[str, str]:
     return found
 
 
+def varint(data: bytes, position: int) -> tuple[int, int]:
+    """The number at a position, and the position behind it."""
+    value = shift = 0
+    while True:
+        byte = data[position]
+        position += 1
+        value |= (byte & 0x7F) << shift
+        shift += 7
+        if byte < 0x80:
+            return value, position
+
+
 def fields(data: bytes) -> list[tuple[int, bytes]] | None:
     """The length-delimited fields of a protobuf message, if it is one."""
     found = []
     position = 0
-
-    def varint() -> int:
-        nonlocal position
-        value = shift = 0
-        while True:
-            byte = data[position]
-            position += 1
-            value |= (byte & 0x7F) << shift
-            shift += 7
-            if byte < 0x80:
-                return value
-
     try:
         while position < len(data):
-            key = varint()
+            key, position = varint(data, position)
             kind = key & 7
             if kind == 0:
-                varint()
+                _, position = varint(data, position)
             elif kind == 1:
                 position += 8
             elif kind == 5:
                 position += 4
             elif kind == 2:
-                length = varint()
+                length, position = varint(data, position)
                 if position + length > len(data):
                     return None
                 found.append((key >> 3, data[position : position + length]))
@@ -100,14 +99,7 @@ def delimited(data: bytes) -> Iterator[bytes]:
     """Messages that each follow their length."""
     position = 0
     while position < len(data):
-        length = shift = 0
-        while True:
-            byte = data[position]
-            position += 1
-            length |= (byte & 0x7F) << shift
-            shift += 7
-            if byte < 0x80:
-                break
+        length, position = varint(data, position)
         yield data[position : position + length]
         position += length
 
@@ -203,33 +195,3 @@ def write_downloads(
     for digest in unknown:
         size = (store / digest / "file").stat().st_size
         print(f"  {digest} ({size} bytes)", file=sys.stderr)
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--lockfile",
-        type=Path,
-        required=True,
-        help="MODULE.bazel.lock written by the build",
-    )
-    parser.add_argument(
-        "--cache",
-        type=Path,
-        required=True,
-        help="the --repository_cache directory the build filled",
-    )
-    parser.add_argument(
-        "--rules-log",
-        type=Path,
-        help="written by --experimental_workspace_rules_log_file",
-    )
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-
-    write_downloads(args.lockfile, args.cache, args.rules_log, args.output)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

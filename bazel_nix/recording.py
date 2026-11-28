@@ -16,8 +16,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from bazel_nix.downloads import write_downloads
 from bazel_nix.edit import pin_versions
-from bazel_nix.record import write_downloads
 
 NONEXISTENT = re.compile(r"overrides on nonexistent module\(s\): ([^\n]*)")
 REGISTRY_SOURCE = re.compile(r"/modules/([^/]+)/([^/]+)/source\.json$")
