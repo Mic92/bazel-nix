@@ -15,6 +15,7 @@ python3Packages.buildPythonApplication {
     fileset = lib.fileset.unions [
       ../pyproject.toml
       ../bazel_nix
+      ../tests
     ];
   };
 
@@ -26,6 +27,11 @@ python3Packages.buildPythonApplication {
     "PATH"
     ":"
     (lib.makeBinPath [ bazel-buildtools ])
+  ];
+
+  nativeCheckInputs = [
+    python3Packages.pytestCheckHook
+    bazel-buildtools
   ];
 
   pythonImportsCheck = [ "bazel_nix" ];

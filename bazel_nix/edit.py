@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from bazel_nix.starlark import call
+from bazel_nix.starlark import call, literal
 
 CC_RULES = ["cc_library", "cc_binary", "cc_test", "cc_shared_library"]
 MODULE = "//MODULE.bazel"
@@ -123,6 +123,8 @@ def reduced_module(root: Path, keep: list[str]) -> tuple[str, dict[str, str]]:
     return "".join(lines), repos
 
 
+PATCHES = re.compile(r"\bpatches\s*=\s*\[")
+
 OVERRIDES = [
     "single_version_override",
     "multiple_version_override",
@@ -203,11 +205,31 @@ def patch_modules(root: Path, patches: dict[str, list[str]]) -> None:
         _, line, _, strip = overrides[0]
         if strip not in ("1", "(missing)"):
             sys.exit(f"{name}: the override strips {strip} path components, not 1")
-        buildozer(
-            root,
-            ["add patches " + " ".join(labels), "set patch_strip 1"],
-            [f"{MODULE}:%{line}"],
-        )
+        target = f"{MODULE}:%{line}"
+        (listed,) = buildozer(root, ["print patches"], [target])
+        if listed == "(missing)":
+            buildozer(root, [f"add patches {labels[0]}", "set patch_strip 1"], [target])
+            labels = labels[1:]
+        append_patches(root / "MODULE.bazel", int(line), labels)
+
+
+def append_patches(file: Path, line: int, labels: list[str]) -> None:
+    """Put labels at the end of the patches of the call that starts on a line.
+
+    buildozer keeps a sorted list sorted when it adds to it, and patches
+    apply in the order they are listed.
+    """
+    lines = file.read_text().splitlines(keepends=True)
+    before, call_text = "".join(lines[: line - 1]), "".join(lines[line - 1 :])
+    start = PATCHES.search(call_text)
+    if not start:
+        sys.exit(f"{file}:{line}: no list of patches")
+    end = call_text.index("]", start.end())
+    listed = call_text[start.end() : end].rstrip().rstrip(",")
+    added = "".join(f", {literal(label)}" for label in labels)
+    file.write_text(
+        before + call_text[: start.end()] + listed + added + call_text[end:]
+    )
 
 
 def swap_cc_rules(root: Path, path: str) -> None:

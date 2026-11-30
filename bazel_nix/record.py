@@ -216,11 +216,11 @@ class Recording:
     def versions(self) -> dict[str, str]:
         """Version each module resolved to, for the ones that were fetched."""
         lock = json.loads(Path("MODULE.bazel.lock").read_text())
-        return dict(
-            match.groups()
+        return {
+            match.group(1): match.group(2)
             for url, digest in lock.get("registryFileHashes", {}).items()
             if digest != "not found" and (match := REGISTRY_SOURCE.search(url))
-        )
+        }
 
     def pin(self, versions: dict[str, str]) -> None:
         """Name the resolved versions in MODULE.bazel, for modules in the graph."""

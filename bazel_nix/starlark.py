@@ -8,8 +8,9 @@ their own that load the values.
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping, Sequence
 
-Value = str | bool | int | list["Value"] | dict[str, "Value"]
+Value = str | bool | int | Sequence["Value"] | Mapping[str, "Value"]
 
 
 def literal(value: Value) -> str:
@@ -20,9 +21,9 @@ def literal(value: Value) -> str:
         case str() | int():
             # Starlark reads the escapes JSON writes.
             return json.dumps(value)
-        case list():
+        case Sequence():
             return "[" + ", ".join(literal(item) for item in value) + "]"
-        case dict():
+        case Mapping():
             items = (f"{literal(key)}: {literal(item)}" for key, item in value.items())
             return "{" + ", ".join(items) + "}"
     raise TypeError(f"no Starlark for {value!r}")
