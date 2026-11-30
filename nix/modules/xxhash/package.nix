@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   xxhash,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = xxhash;
   libraries = [ "xxhash" ];
 }

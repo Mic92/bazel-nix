@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   gflags,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = gflags;
   # The library is built by a macro.
   libraries = [ "gflags" ];

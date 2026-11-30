@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   icu,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = icu;
   targets = [
     "//:headers"

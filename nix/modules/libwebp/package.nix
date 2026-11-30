@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   libwebp,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = libwebp;
   targets = [
     "//:webp_demux"

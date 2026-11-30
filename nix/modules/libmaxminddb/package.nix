@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   libmaxminddb,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = libmaxminddb;
   libraries = [ "maxminddb" ];
 }

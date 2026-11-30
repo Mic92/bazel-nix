@@ -1,12 +1,12 @@
 # perf_to_profile. Its .proto files are compiled by the protoc of nixpkgs.
 {
   lib,
-  buildBazelPackage,
-  bazelModules,
+  buildBazelModule,
+  bazelSystemModules,
   fetchFromGitHub,
   elfutils,
 }:
-buildBazelPackage {
+buildBazelModule {
   pname = "perf_data_converter";
   version = "0-unstable-2026-11-12";
 
@@ -30,7 +30,7 @@ buildBazelPackage {
   ];
 
   systemModules = {
-    inherit (bazelModules)
+    inherit (bazelSystemModules)
       abseil-cpp
       boringssl
       gflags

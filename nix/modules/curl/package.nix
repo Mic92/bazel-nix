@@ -1,9 +1,9 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   sourceFile,
   curl,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = curl;
   files."//:COPYING" = sourceFile curl "COPYING";
   libraries = [ "curl" ];

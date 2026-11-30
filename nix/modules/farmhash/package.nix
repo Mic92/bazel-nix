@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   farmhash,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = farmhash;
   libraries = [ "farmhash" ];
 }

@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   jsoncpp,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = jsoncpp;
   libraries = [ "jsoncpp" ];
 }

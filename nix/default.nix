@@ -4,14 +4,14 @@ lib.makeScope newScope (self: {
   # The programs behind the functions below.
   bazelNixTooling = self.callPackage ./tooling.nix { };
 
-  # Builds Bazel targets in the sandbox. See build-bazel-package.nix.
-  buildBazelPackage = self.callPackage ./build-bazel-package.nix { };
+  # Builds Bazel targets in the sandbox. See build-bazel-module.nix.
+  buildBazelModule = self.callPackage ./build-bazel-module.nix { };
 
   # Turns a nixpkgs package into a system module.
-  mkBazelModule = self.callPackage ./mk-bazel-module.nix { };
+  mkBazelSystemModule = self.callPackage ./mk-bazel-system-module.nix { };
 
   # System modules ready to be used in systemModules.
-  bazelModules = lib.recurseIntoAttrs (self.callPackage ./modules { });
+  bazelSystemModules = lib.recurseIntoAttrs (self.callPackage ./modules { });
 
   # Replacements for downloaded SDKs, for repositoryOverrides.
   bazelToolchainRepos = self.callPackage ./toolchain-repos.nix { };

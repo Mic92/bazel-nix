@@ -3,12 +3,12 @@
 # The .bzl files projects load for generated code stay.
 {
   lib,
-  mkBazelModule,
-  bazelModules,
+  mkBazelSystemModule,
+  bazelSystemModules,
   bazelPythonPackages,
   grpc,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = grpc;
   # Third-party sources are of no use here.
   src = grpc.src.override { fetchSubmodules = false; };
@@ -31,8 +31,8 @@ mkBazelModule {
     grpc_python_plugin = lib.getExe' grpc "grpc_python_plugin";
   };
   deps = [
-    bazelModules.abseil-cpp
-    bazelModules.protobuf
+    bazelSystemModules.abseil-cpp
+    bazelSystemModules.protobuf
   ];
   ruleSets = [
     "rules_proto"

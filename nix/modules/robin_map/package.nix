@@ -1,7 +1,7 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   robin-map,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = robin-map;
 }

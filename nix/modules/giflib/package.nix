@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   giflib,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = giflib;
   libraries = [ "gif" ];
 }

@@ -2,13 +2,13 @@
 # of nixpkgs, through a switch the project has for that.
 {
   lib,
-  buildBazelPackage,
-  bazelModules,
+  buildBazelModule,
+  bazelSystemModules,
   fetchFromGitHub,
   flex,
   bison,
 }:
-buildBazelPackage {
+buildBazelModule {
   pname = "verible";
   version = "0-unstable-2026-11-12";
 
@@ -33,7 +33,7 @@ buildBazelPackage {
   ];
 
   systemModules = {
-    inherit (bazelModules)
+    inherit (bazelSystemModules)
       abseil-cpp
       nlohmann_json
       protobuf

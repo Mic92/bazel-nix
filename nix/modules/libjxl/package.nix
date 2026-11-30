@@ -1,10 +1,10 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   lib,
   sourceFile,
   libjxl,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = libjxl;
   targets = [
     "//:jpegxl"

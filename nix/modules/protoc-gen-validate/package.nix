@@ -2,10 +2,10 @@
 # Go modules it is made of, which Go fetches by itself.
 {
   lib,
-  mkBazelModule,
+  mkBazelSystemModule,
   protoc-gen-validate,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = protoc-gen-validate;
   inherit (protoc-gen-validate) src;
   binaries.protoc-gen-validate = lib.getExe' protoc-gen-validate "protoc-gen-validate";

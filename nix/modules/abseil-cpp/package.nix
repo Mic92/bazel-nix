@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   abseil-cpp,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = abseil-cpp;
   inherit (abseil-cpp) src;
   libraries = [ "absl_*" ];

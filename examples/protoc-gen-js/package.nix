@@ -1,12 +1,12 @@
 # protoc-gen-js. A protoc plugin linking the compiler library of protobuf.
 {
   lib,
-  buildBazelPackage,
-  bazelModules,
+  buildBazelModule,
+  bazelSystemModules,
   fetchFromGitHub,
   protobuf,
 }:
-buildBazelPackage (finalAttrs: {
+buildBazelModule (finalAttrs: {
   pname = "protoc-gen-js";
   version = "4.0.3";
 
@@ -26,7 +26,7 @@ buildBazelPackage (finalAttrs: {
   ];
 
   systemModules = {
-    inherit (bazelModules) abseil-cpp protobuf;
+    inherit (bazelSystemModules) abseil-cpp protobuf;
   };
 
   installPhase = ''

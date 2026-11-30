@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   liburing,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = liburing;
   libraries = [ "uring" ];
 }

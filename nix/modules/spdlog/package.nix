@@ -1,10 +1,10 @@
 {
-  mkBazelModule,
-  bazelModules,
+  mkBazelSystemModule,
+  bazelSystemModules,
   spdlog,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = spdlog;
   libraries = [ "spdlog" ];
-  deps = [ bazelModules.fmt ];
+  deps = [ bazelSystemModules.fmt ];
 }

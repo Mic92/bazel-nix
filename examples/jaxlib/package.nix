@@ -2,9 +2,9 @@
 {
   lib,
   stdenv,
-  buildBazelPackage,
+  buildBazelModule,
   bazel_9,
-  bazelModules,
+  bazelSystemModules,
   abseil-cpp,
   bazelToolchainRepos,
   llvmPackages_latest,
@@ -34,7 +34,7 @@ let
       "${src}/third_party/absl/btree.patch"
     ];
   });
-  modules = bazelModules.override {
+  modules = bazelSystemModules.override {
     abseil-cpp = abseil;
     # Changes to their Bazel files go on the system modules.
     modulePatches = {
@@ -99,7 +99,7 @@ let
   '';
   cudaMajor = lib.versions.major cudaPackages.cudaMajorMinorVersion;
 in
-(buildBazelPackage.override { inherit (llvmPackages_latest) stdenv; }) (finalAttrs: {
+(buildBazelModule.override { inherit (llvmPackages_latest) stdenv; }) (finalAttrs: {
   pname = "jaxlib";
   inherit version src;
 

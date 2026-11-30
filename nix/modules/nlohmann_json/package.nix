@@ -1,9 +1,9 @@
 # Headers only.
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   nlohmann_json,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = nlohmann_json;
   inherit (nlohmann_json) src;
   ruleSets = [ "rules_license" ];

@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   fmt,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = fmt;
   libraries = [ "fmt" ];
 }

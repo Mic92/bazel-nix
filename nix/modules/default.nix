@@ -6,7 +6,7 @@
 {
   lib,
   callPackage,
-  mkBazelModule,
+  mkBazelSystemModule,
   abseil-cpp,
   protobuf,
   re2,
@@ -35,7 +35,7 @@ let
     protobuf = protobuf';
     re2 = re2';
     grpc = grpc';
-    bazelModules = self;
+    bazelSystemModules = self;
     sourceFile = callPackage ./source-file.nix { };
   };
   callFile =
@@ -43,7 +43,7 @@ let
     callPackage file (lib.intersectAttrs (lib.functionArgs (import file)) (given // extra));
   module =
     name: args:
-    mkBazelModule (
+    mkBazelSystemModule (
       {
         inherit name;
         patches = modulePatches.${name} or [ ];
@@ -52,7 +52,7 @@ let
     );
   # One directory for each, with package.nix in it.
   self = lib.mapAttrs (
-    name: _: callFile (./. + "/${name}/package.nix") { mkBazelModule = module name; }
+    name: _: callFile (./. + "/${name}/package.nix") { mkBazelSystemModule = module name; }
   ) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./.));
 in
 self

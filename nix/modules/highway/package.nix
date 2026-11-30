@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   libhwy,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = libhwy;
   inherit (libhwy) src;
   libraries = [ "hwy*" ];

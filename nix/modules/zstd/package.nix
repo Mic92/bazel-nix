@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   zstd,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = zstd;
   libraries = [ "zstd" ];
 }

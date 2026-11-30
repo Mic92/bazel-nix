@@ -2,8 +2,8 @@
 {
   lib,
   stdenv,
-  buildBazelPackage,
-  bazelModules,
+  buildBazelModule,
+  bazelSystemModules,
   bazelToolchainRepos,
   fetchFromGitHub,
   fetchurl,
@@ -32,7 +32,7 @@ let
     ];
   };
 in
-buildBazelPackage (finalAttrs: {
+buildBazelModule (finalAttrs: {
   pname = "envoy";
   inherit version;
 
@@ -54,7 +54,7 @@ buildBazelPackage (finalAttrs: {
   ];
 
   systemModules = {
-    inherit (bazelModules)
+    inherit (bazelSystemModules)
       abseil-cpp
       boringssl
       brotli
@@ -77,7 +77,7 @@ buildBazelPackage (finalAttrs: {
       zstd
       ;
   }
-  // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit (bazelModules) liburing; };
+  // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit (bazelSystemModules) liburing; };
 
   repositoryOverrides =
     bazelToolchainRepos.jdkOverrides jdk25_headless

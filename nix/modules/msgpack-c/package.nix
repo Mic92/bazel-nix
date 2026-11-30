@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   msgpack-cxx,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = msgpack-cxx;
   targets = [ "//:msgpack" ];
   defines = [ "MSGPACK_NO_BOOST" ];

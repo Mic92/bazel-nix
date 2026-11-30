@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   boringssl,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = boringssl;
   inherit (boringssl) src;
   libraries = [

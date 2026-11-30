@@ -2,8 +2,8 @@
 {
   lib,
   stdenv,
-  buildBazelPackage,
-  bazelModules,
+  buildBazelModule,
+  bazelSystemModules,
   abseil-cpp,
   protobuf,
   bazelToolchainRepos,
@@ -44,7 +44,7 @@ let
   protobuf' = protobuf.overrideAttrs (old: {
     patches = old.patches or [ ] ++ [ ./protobuf-repeated-registration.patch ];
   });
-  modules = bazelModules.override {
+  modules = bazelSystemModules.override {
     abseil-cpp = abseil;
     protobuf = protobuf';
     bazelPythonPackages = python.pkgs;
@@ -97,7 +97,7 @@ let
     ];
   };
 in
-(buildBazelPackage.override { inherit (llvmPackages_latest) stdenv; }) (finalAttrs: {
+(buildBazelModule.override { inherit (llvmPackages_latest) stdenv; }) (finalAttrs: {
   pname = "tensorflow";
   inherit version src;
 

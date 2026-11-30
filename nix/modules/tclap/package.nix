@@ -1,7 +1,7 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   tclap,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = tclap;
 }

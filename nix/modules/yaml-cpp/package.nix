@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   yaml-cpp,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = yaml-cpp;
   libraries = [ "yaml-cpp" ];
 }

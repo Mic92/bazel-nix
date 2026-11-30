@@ -1,11 +1,11 @@
 {
-  mkBazelModule,
-  bazelModules,
+  mkBazelSystemModule,
+  bazelSystemModules,
   re2,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = re2;
   inherit (re2) src;
   libraries = [ "re2" ];
-  deps = [ bazelModules.abseil-cpp ];
+  deps = [ bazelSystemModules.abseil-cpp ];
 }

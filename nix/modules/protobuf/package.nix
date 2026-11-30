@@ -1,11 +1,11 @@
 {
   lib,
-  mkBazelModule,
-  bazelModules,
+  mkBazelSystemModule,
+  bazelSystemModules,
   bazelPythonPackages,
   protobuf,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = protobuf;
   inherit (protobuf) src;
   libraries = [
@@ -36,7 +36,7 @@ mkBazelModule {
         "protoc-gen-upbdefs"
       ]
   );
-  deps = [ bazelModules.abseil-cpp ];
+  deps = [ bazelSystemModules.abseil-cpp ];
   sourceHeaders = {
     "third_party/utf8_range/utf8_validity.h" = "utf8_validity.h";
     "src/google" = "google";

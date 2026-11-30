@@ -11,8 +11,8 @@ tests, for example `nix build .#bant`.
 ## Usage
 
 ```nix
-{ buildBazelPackage, bazelModules, fetchFromGitHub }:
-buildBazelPackage (finalAttrs: {
+{ buildBazelModule, bazelSystemModules, fetchFromGitHub }:
+buildBazelModule (finalAttrs: {
   pname = "bant";
   version = "0.3.7";
   src = fetchFromGitHub { ... };
@@ -22,7 +22,7 @@ buildBazelPackage (finalAttrs: {
   bazelFlags = [ "--compilation_mode=opt" ];
 
   systemModules = {
-    inherit (bazelModules) abseil-cpp re2 protobuf;
+    inherit (bazelSystemModules) abseil-cpp re2 protobuf;
   };
 
   installPhase = "install -Dm755 bazel-bin/bant/bant $out/bin/bant";
@@ -34,7 +34,7 @@ Record what Bazel downloads into the `bazelLock` directory, then build:
     nix run .#bant.record -- examples/bant
     nix build .#bant
 
-`buildBazelPackage` extends `stdenv.mkDerivation`. It uses Bazel 8 unless
+`buildBazelModule` extends `stdenv.mkDerivation`. It uses Bazel 8 unless
 `bazel` is set.
 
 ## System modules
@@ -48,10 +48,10 @@ Labels, `.bzl` files and `.proto` files stay where projects expect them.
 # Name of the Bazel module -> system module that replaces it.
 systemModules = {
   # Ready-made, from nix/modules. gRPC brings abseil-cpp and protobuf along.
-  inherit (bazelModules) grpc re2;
+  inherit (bazelSystemModules) grpc re2;
 
   # Your own, for a library that nix/modules lacks.
-  libuv = mkBazelModule {
+  libuv = mkBazelSystemModule {
     package = libuv;
     libraries = [ "uv" ];
   };
@@ -64,7 +64,7 @@ names, and `src` keeps the Bazel files of the source for projects that
 load `.bzl` files or generate code with them.
 
 [nix/modules](nix/modules) has more examples, and
-[nix/mk-bazel-module.nix](nix/mk-bazel-module.nix) describes all arguments.
+[nix/mk-bazel-system-module.nix](nix/mk-bazel-system-module.nix) describes all arguments.
 
 Depending on the project, system modules need flags:
 
@@ -97,7 +97,7 @@ TensorFlow is one.
 
 ```nix
 let
-  modules = bazelModules.override {
+  modules = bazelSystemModules.override {
     # A patch to the code goes on the package. protobuf, re2 and gRPC
     # are rebuilt against this abseil.
     abseil-cpp = abseil-cpp.overrideAttrs (old: {
@@ -107,7 +107,7 @@ let
     modulePatches.grpc = [ "${src}/third_party/grpc/grpc.patch" ];
   };
 in
-buildBazelPackage {
+buildBazelModule {
   systemModules = {
     inherit (modules) abseil-cpp protobuf grpc;
   };
@@ -118,7 +118,7 @@ buildBazelPackage {
 Patches for a dependency that Bazel fetches go to the package:
 
 ```nix
-buildBazelPackage {
+buildBazelModule {
   modulePatches.pybind11_protobuf = [ ./protobuf-34.patch ];
   # ...
 }
@@ -202,7 +202,7 @@ let
     absent = [ "scipy" ];
   };
 in
-buildBazelPackage {
+buildBazelModule {
   dropExtensions = [ "pip" ];
   # The canonical name of the hub that MODULE.bazel calls "pypi".
   repositoryOverrides."rules_python++pip+pypi" = pipHub;
@@ -230,7 +230,7 @@ sources. A build with other targets fetches other files, so it has a
 recording of its own in `examples/jaxlib/cuda`.
 
 Projects that build protobuf's or gRPC's Python modules get them from
-nixpkgs with `bazelModules.override { bazelPythonPackages = python312.pkgs; }`.
+nixpkgs with `bazelSystemModules.override { bazelPythonPackages = python312.pkgs; }`.
 
 [examples/envoy](examples/envoy/package.nix),
 [examples/jaxlib](examples/jaxlib/package.nix) and
@@ -339,7 +339,7 @@ TensorFlow was only built with bazel-nix and records 96 files.
 
 - A system module still builds libraries from source when a macro creates
   them through `native.cc_library`.
-- Go is unsupported. `bazelModules.rules_go` turns the Go rules into
+- Go is unsupported. `bazelSystemModules.rules_go` turns the Go rules into
   no-ops, which is enough for dependencies that ship Go libraries beside
   the C++ ones a project uses.
 - The small examples build on x86_64-linux, aarch64-linux and

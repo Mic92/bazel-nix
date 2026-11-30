@@ -1,9 +1,9 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   sourceFile,
   libpng,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = libpng;
   files."//:LICENSE" = sourceFile libpng "LICENSE";
   libraries = [ "png" ];

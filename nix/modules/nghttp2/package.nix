@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   nghttp2,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = nghttp2;
   libraries = [ "nghttp2" ];
 }

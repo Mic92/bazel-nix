@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   hwloc,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = hwloc;
   libraries = [ "hwloc" ];
 }

@@ -8,7 +8,7 @@
 #                  `nix run .#<package>.record -- <directory>` writes both.
 #   bazel          the Bazel to build with, Bazel 8 by default
 #   systemModules  name of a Bazel module -> system module from
-#                  bazelModules or mkBazelModule, which Bazel uses in
+#                  bazelSystemModules or mkBazelSystemModule, which Bazel uses in
 #                  its place.
 #   linkAsNeeded   whether binaries and shared libraries only depend on
 #                  the libraries of system modules they use. Off for
@@ -16,7 +16,7 @@
 #                  another library links in.
 #   modulePatches  name of a Bazel module -> patches for its source, for
 #                  modules that Bazel fetches. Patches for a system
-#                  module go to bazelModules.override.
+#                  module go to bazelSystemModules.override.
 #   repositoryOverrides
 #                  canonical repository name -> directory, for the
 #                  repositories that module extensions create, such as
@@ -246,7 +246,7 @@ lib.extendMkDerivation {
         name: patches:
         assert lib.assertMsg (
           !systemModules ? ${name}
-        ) "modulePatches.${name}: patches for a system module go to bazelModules.override";
+        ) "modulePatches.${name}: patches for a system module go to bazelSystemModules.override";
         lib.imap0 (index: _: "//${patchPackage}:${name}-${toString index}.patch") patches
       ) fetchedPatches;
 
@@ -410,7 +410,7 @@ lib.extendMkDerivation {
 
       passthru = (args.passthru or { }) // {
         bazelCache = cache;
-        bazelModules = modules;
+        bazelSystemModules = modules;
 
         # Unpacks and patches the source like the build does, lets Bazel
         # analyse the targets with network access and an empty cache, and

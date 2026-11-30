@@ -14,7 +14,7 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      # buildBazelPackage, mkBazelModule and bazelModules.
+      # buildBazelModule, mkBazelSystemModule and bazelSystemModules.
       legacyPackages = forAllSystems (pkgs: pkgs.callPackage ./nix { });
 
       packages = forAllSystems (

@@ -1,10 +1,10 @@
 {
   lib,
-  buildBazelPackage,
-  bazelModules,
+  buildBazelModule,
+  bazelSystemModules,
   fetchFromGitHub,
 }:
-buildBazelPackage (finalAttrs: {
+buildBazelModule (finalAttrs: {
   pname = "bant";
   version = "0.3.7";
 
@@ -20,7 +20,7 @@ buildBazelPackage (finalAttrs: {
   bazelFlags = [ "--compilation_mode=opt" ];
 
   systemModules = {
-    inherit (bazelModules)
+    inherit (bazelSystemModules)
       abseil-cpp
       re2
       # bant has no .proto files. Bazel loads its proto rules from here.

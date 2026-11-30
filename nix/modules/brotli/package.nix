@@ -1,9 +1,9 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   sourceFile,
   brotli,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = brotli;
   files."//:LICENSE" = sourceFile brotli "LICENSE";
   libraries = [ "brotli*" ];

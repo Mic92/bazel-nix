@@ -1,8 +1,8 @@
 {
-  mkBazelModule,
+  mkBazelSystemModule,
   c-ares,
 }:
-mkBazelModule {
+mkBazelSystemModule {
   package = c-ares;
   targets = [ "//:ares" ];
   libraries = [ "cares" ];
