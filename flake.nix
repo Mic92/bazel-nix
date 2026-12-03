@@ -28,10 +28,13 @@
           "jaxlib"
           "tensorflow"
           "tensorflow-lite"
-          "perf_data_converter"
           "protoc-gen-js"
           "verible"
         ] (name: bazelNix.callPackage ./examples/${name}/package.nix { })
+        # It reads ELF files with elfutils.
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+          perf_data_converter = bazelNix.callPackage ./examples/perf_data_converter/package.nix { };
+        }
         // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
           jaxlib-cuda =
             let

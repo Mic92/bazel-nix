@@ -343,7 +343,7 @@ TensorFlow was only built with bazel-nix and records 96 files.
   no-ops, which is enough for dependencies that ship Go libraries beside
   the C++ ones a project uses.
 - The small examples build on x86_64-linux, aarch64-linux and
-  aarch64-darwin, and jaxlib, TensorFlow and TensorFlow Lite on
+  aarch64-darwin, except for perf_data_converter, which needs Linux, and jaxlib, TensorFlow and TensorFlow Lite on
   x86_64-linux and aarch64-darwin. Envoy is only built on x86_64-linux.
 - On macOS the toolchain is the one `rules_cc` configures, patched to
   compile Objective-C with the compiler of nixpkgs. Projects that need
