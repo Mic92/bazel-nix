@@ -342,9 +342,10 @@ TensorFlow was only built with bazel-nix and records 96 files.
 - Go is unsupported. `bazelSystemModules.rules_go` turns the Go rules into
   no-ops, which is enough for dependencies that ship Go libraries beside
   the C++ ones a project uses.
-- The small examples build on x86_64-linux, aarch64-linux and
-  aarch64-darwin, except for perf_data_converter, which needs Linux, and jaxlib, TensorFlow and TensorFlow Lite on
-  x86_64-linux and aarch64-darwin. Envoy is only built on x86_64-linux.
+- bant, verible and protoc-gen-js build on x86_64-linux, aarch64-linux
+  and aarch64-darwin. jaxlib, TensorFlow and TensorFlow Lite build on
+  x86_64-linux and aarch64-darwin. perf_data_converter needs Linux, and
+  Envoy is only built on x86_64-linux.
 - On macOS the toolchain is the one `rules_cc` configures, patched to
   compile Objective-C with the compiler of nixpkgs. Projects that need
   the rules of `apple_support` for more than that are untested.
