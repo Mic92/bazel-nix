@@ -4,6 +4,8 @@ TRIPLE = @triple@
 
 VERSION = @version@
 
+DYLIB_EXT = @dylibExt@
+
 RUSTLIB = "lib/rustlib/" + TRIPLE
 
 package(default_visibility = ["//visibility:public"])
@@ -28,9 +30,9 @@ filegroup(
     name = "rustc_lib",
     srcs = glob(
         [
-            "lib/*.so*",
-            RUSTLIB + "/codegen-backends/*.so",
-            RUSTLIB + "/lib/*.so*",
+            "lib/*" + DYLIB_EXT + "*",
+            RUSTLIB + "/codegen-backends/*" + DYLIB_EXT,
+            RUSTLIB + "/lib/*" + DYLIB_EXT + "*",
             RUSTLIB + "/lib/*.rmeta",
         ],
         allow_empty = True,
@@ -48,7 +50,7 @@ rust_stdlib_filegroup(
         [
             RUSTLIB + "/lib/*.rlib",
             RUSTLIB + "/lib/*.rmeta",
-            RUSTLIB + "/lib/*.so*",
+            RUSTLIB + "/lib/*" + DYLIB_EXT + "*",
             RUSTLIB + "/lib/*.a",
             RUSTLIB + "/lib/self-contained/**",
         ],
@@ -77,8 +79,8 @@ rust_toolchain(
     global_allocator_library = None,
     binary_ext = "",
     staticlib_ext = ".a",
-    dylib_ext = ".so",
-    stdlib_linkflags = ["-ldl", "-lpthread"],
+    dylib_ext = DYLIB_EXT,
+    stdlib_linkflags = @stdlibLinkflags@,
     default_edition = "2021",
     exec_triple = TRIPLE,
     target_triple = TRIPLE,

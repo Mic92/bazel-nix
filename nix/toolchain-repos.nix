@@ -85,6 +85,20 @@ rec {
         replaceVars ./toolchains/rust.BUILD.bazel {
           triple = builtins.toJSON triple;
           version = builtins.toJSON rust.rustc.version;
+          dylibExt = builtins.toJSON stdenv.hostPlatform.extensions.sharedLibrary;
+          # What rules_rust links the standard library with on each system.
+          stdlibLinkflags = builtins.toJSON (
+            if isDarwin then
+              [
+                "-lSystem"
+                "-lresolv"
+              ]
+            else
+              [
+                "-ldl"
+                "-lpthread"
+              ]
+          );
         }
       } $out/BUILD.bazel
     '';
