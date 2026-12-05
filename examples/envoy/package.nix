@@ -13,6 +13,7 @@
   rustPackages,
   rustPlatform,
   llvmPackages,
+  libiconv,
   symlinkJoin,
 }:
 let
@@ -124,6 +125,14 @@ buildBazelModule (finalAttrs: {
   postPatch = ''
     echo ${revision} > SOURCE_VERSION
     sed -i '/^envoy_llvm_ext = use_extension/a envoy_llvm_ext.host(path = "${llvmRoot}")' MODULE.bazel
+  ''
+  # Envoy finds the library directory of LLVM by its Linux file name, and
+  # sets a PATH of /usr/bin and Homebrew, where clang is a launcher for
+  # the one of Xcode.
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    sed -i '/^build:macos --\(host_\)\?action_env=PATH=/d' .bazelrc
+    substituteInPlace bazel/extensions.bzl \
+      --replace-fail '"libclang-cpp.so.%s" % major' '"libclang-cpp.dylib"'
   '';
 
   # A compiler download with sysroots, a GCC expected in /usr, and Go,
@@ -143,12 +152,6 @@ buildBazelModule (finalAttrs: {
     "--compilation_mode=opt"
     # Envoy uses zlib-ng through the interface of zlib.
     "--//bazel:zlib=@@zlib+//:zlib"
-    # What --config=gcc sets, without its platform for remote execution.
-    "--copt=-fno-debug-types-section"
-    "--cxxopt=-Wno-missing-requires"
-    "--cxxopt=-Wno-dangling-reference"
-    "--cxxopt=-Wno-nonnull-compare"
-    "--cxxopt=-Wno-trigraphs"
     # Envoy sets -Werror in the rules, after --copt. A newer GCC than
     # upstream tests finds new warnings; these flags come last.
     "--per_file_copt=.*@-Wno-error"
@@ -159,6 +162,30 @@ buildBazelModule (finalAttrs: {
     "--@proxy-wasm-cpp-host//bazel:engine=disabled"
     "--define=tcmalloc=disabled"
     "--allow_yanked_versions=all"
+  ]
+  # rules_rust withholds libtool, the archiver of the toolchain on macOS,
+  # from the build scripts of crates, which then look for ar.
+  ++ lib.optionals stdenv.hostPlatform.isDarwin (
+    let
+      ar = "AR_${
+        lib.replaceStrings [ "-" ] [ "_" ] stdenv.hostPlatform.rust.rustcTarget
+      }=${lib.getExe' stdenv.cc.bintools "ar"}";
+    in
+    [
+      "--action_env=${ar}"
+      "--host_action_env=${ar}"
+      # The standard library of Rust links libiconv.
+      "--linkopt=-L${lib.getLib libiconv}/lib"
+      "--host_linkopt=-L${lib.getLib libiconv}/lib"
+    ]
+  )
+  ++ lib.optionals stdenv.cc.isGNU [
+    # What --config=gcc sets, without its platform for remote execution.
+    "--copt=-fno-debug-types-section"
+    "--cxxopt=-Wno-missing-requires"
+    "--cxxopt=-Wno-dangling-reference"
+    "--cxxopt=-Wno-nonnull-compare"
+    "--cxxopt=-Wno-trigraphs"
   ];
 
   installPhase = ''

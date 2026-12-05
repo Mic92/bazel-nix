@@ -1,6 +1,288 @@
 {
   "moduleLockOf": "x86_64-linux",
   "systems": {
+    "aarch64-darwin": {
+      "unusedModules": [
+        "aws-c-auth-testdata",
+        "bazel-compdb",
+        "bazel_linux_packages",
+        "boost.headers",
+        "boringssl-fips",
+        "boringssl-source",
+        "buildifier_prebuilt",
+        "buildozer",
+        "colm",
+        "cpp-httplib",
+        "curl",
+        "cython",
+        "dragonbox",
+        "emsdk",
+        "fast_float",
+        "fp16",
+        "gawk",
+        "gazelle",
+        "google_benchmark",
+        "googleapis-go",
+        "googleapis-java",
+        "googleapis-python",
+        "googletest",
+        "gperftools",
+        "highway",
+        "hyperscan",
+        "icu",
+        "ipp-crypto",
+        "jemalloc",
+        "kafka",
+        "libbpf",
+        "libprotobuf-mutator",
+        "libsxg",
+        "liburing",
+        "m4",
+        "make",
+        "ninja",
+        "numactl",
+        "opencensus-cpp",
+        "openssl",
+        "opentracing-cpp",
+        "perfetto",
+        "pkgconf",
+        "prometheus-cpp",
+        "proxy-wasm-rust-sdk",
+        "qat-zstd",
+        "qatlib",
+        "qatzip",
+        "ragel",
+        "rapidyaml",
+        "rules_buf",
+        "rules_jvm_external",
+        "rules_proto_grpc",
+        "rules_proto_grpc_cpp",
+        "rules_shellcheck",
+        "simdutf",
+        "sql-parser",
+        "stardoc",
+        "su-exec",
+        "swift_argument_parser",
+        "tcmalloc",
+        "thrift",
+        "toolchains_llvm",
+        "uadk",
+        "vectorscan",
+        "vpp-vcl",
+        "wamr",
+        "wasmtime",
+        "xctestrunner",
+        "zlib-ng"
+      ],
+      "moduleVersions": {
+        "antlr4-cpp-runtime": "4.13.2.bcr.2",
+        "apple_support": "2.8.4",
+        "aspect_bazel_lib": "2.22.5",
+        "bazel_features": "1.51.0",
+        "bazel_lib": "3.2.0",
+        "bazel_skylib": "1.9.2",
+        "cel-cpp": "0.16.1.envoy",
+        "cel-spec": "0.25.1",
+        "cpp2sky": "0.6.0.envoy",
+        "dd-trace-cpp": "2.1.1.envoy",
+        "envoy_toolshed": "0.5.3.envoy",
+        "envoy_toolshed_jq": "0.5.3.envoy",
+        "googleapis": "0.0.0-20251003-2193a2bf",
+        "googleapis-cc": "1.0.0",
+        "googleapis-grpc-cc": "1.0.0",
+        "googleapis-rules-registry": "1.0.0",
+        "googleurl": "0.0.0-221103-dd4080f.envoy",
+        "grpc": "1.83.0.envoy",
+        "grpc-httpjson-transcoding": "0.0.0-20250507-a6e226f.envoy",
+        "hessian2-codec": "0.0.0-250114-6f5a647.envoy",
+        "jq.bzl": "0.1.0",
+        "libcircllhist": "0.3.2.envoy",
+        "libevent": "2.2.2-alpha.envoy",
+        "librdkafka": "2.15.0",
+        "luajit": "0.0.0-260126-871db2c.envoy",
+        "nghttp2": "1.66.0.envoy",
+        "ocp-diag-core": "0.0.0-230505-e965ac0.envoy",
+        "opentelemetry-cpp": "1.29.0",
+        "opentelemetry-proto": "1.8.0",
+        "package_metadata": "0.0.7",
+        "platforms": "1.1.0",
+        "prometheus-metrics-model": "0.6.2.envoy",
+        "proto-converter": "0.0.0-20260912-3850764.envoy",
+        "proto-field-extraction": "0.0.0-240710-d5d39f0.envoy",
+        "proto-processing": "0.0.0-250110-279353c.envoy",
+        "proxy-wasm-cpp-host": "0.0.0-260704-f2db56a.envoy",
+        "proxy-wasm-cpp-sdk": "0.0.0-250925-e5256b0.envoy",
+        "quiche": "0.0.0-261006-9e60ac2.envoy",
+        "rules_apple": "5.1.0",
+        "rules_cc": "0.2.25",
+        "rules_foreign_cc": "0.16.0",
+        "rules_fuzzing": "0.6.0",
+        "rules_java": "9.9.0",
+        "rules_license": "1.0.0",
+        "rules_pkg": "1.3.0",
+        "rules_proto": "7.1.0",
+        "rules_python": "2.3.3",
+        "rules_rust": "0.74.0.envoy",
+        "rules_shell": "0.8.0",
+        "rules_swift": "4.0.1",
+        "skywalking-data-collect-protocol": "10.4.0.envoy",
+        "tar.bzl": "0.5.1",
+        "toml.bzl": "0.4.1",
+        "v8": "14.6.202.10.envoy",
+        "wuffs": "0.4.0-alpha.9.envoy",
+        "xds": "0.0.0-20251210-ee656c7",
+        "yq.bzl": "0.4.0",
+        "zipkin-api": "1.0.0.bcr.1"
+      },
+      "moduleLock": {
+        "moduleExtensions": {
+          "//bazel:extensions.bzl%envoy_build_config_ext": {
+            "general": {
+              "bzlTransitiveDigest": "j4fO8ylrZV+ct5QmWbm8Yw2uVdXC9dV0S/ph7vAOFCk=",
+              "usagesDigest": "fYCIMdS3oy+FO3R9h5zy57tYRlDgNBHQhfcTM24nQ1c=",
+              "recordedFileInputs": {},
+              "recordedDirentsInputs": {},
+              "envVariables": {},
+              "generatedRepoSpecs": {
+                "envoy_build_config": {
+                  "repoRuleId": "@@//bazel:envoy_build_config.bzl%default_envoy_build_config",
+                  "attributes": {}
+                }
+              },
+              "recordedRepoMappingEntries": [
+                [
+                  "",
+                  "bazel_skylib",
+                  "bazel_skylib+"
+                ],
+                [
+                  "",
+                  "bazel_tools",
+                  "bazel_tools"
+                ],
+                [
+                  "",
+                  "cu",
+                  "+wasm_cargo+cu"
+                ],
+                [
+                  "",
+                  "envoy_toolshed",
+                  "envoy_toolshed+"
+                ],
+                [
+                  "",
+                  "rules_rust",
+                  "rules_rust+"
+                ],
+                [
+                  "rules_rust+",
+                  "bazel_tools",
+                  "bazel_tools"
+                ]
+              ]
+            }
+          },
+          "//bazel:extensions.bzl%envoy_llvm_extension": {
+            "general": {
+              "bzlTransitiveDigest": "j4fO8ylrZV+ct5QmWbm8Yw2uVdXC9dV0S/ph7vAOFCk=",
+              "usagesDigest": "wyG6YUT8k+ZJKe6JLzCKuR23f0OrtlVFcEMUavXFXtw=",
+              "recordedFileInputs": {},
+              "recordedDirentsInputs": {},
+              "envVariables": {},
+              "generatedRepoSpecs": {
+                "llvm_toolchain_llvm": {
+                  "repoRuleId": "@@//bazel:extensions.bzl%_host_llvm_repo",
+                  "attributes": {
+                    "llvm_version": "",
+                    "path": "/nix/store/9hxzsscva351lmmcs11y1b2dwlqp5gzd-llvm-21.1.8"
+                  }
+                }
+              },
+              "recordedRepoMappingEntries": [
+                [
+                  "",
+                  "bazel_skylib",
+                  "bazel_skylib+"
+                ],
+                [
+                  "",
+                  "bazel_tools",
+                  "bazel_tools"
+                ],
+                [
+                  "",
+                  "cu",
+                  "+wasm_cargo+cu"
+                ],
+                [
+                  "",
+                  "envoy_toolshed",
+                  "envoy_toolshed+"
+                ],
+                [
+                  "",
+                  "rules_rust",
+                  "rules_rust+"
+                ],
+                [
+                  "rules_rust+",
+                  "bazel_tools",
+                  "bazel_tools"
+                ]
+              ]
+            }
+          },
+          "//bazel:extensions.bzl%envoy_repo_extension": {
+            "general": {
+              "bzlTransitiveDigest": "j4fO8ylrZV+ct5QmWbm8Yw2uVdXC9dV0S/ph7vAOFCk=",
+              "usagesDigest": "nEJ7ZOo81ls0JRWKwUUKiW1choAM7fhX+sYRydrUIjs=",
+              "recordedFileInputs": {},
+              "recordedDirentsInputs": {},
+              "envVariables": {},
+              "generatedRepoSpecs": {
+                "envoy_repo": {
+                  "repoRuleId": "@@//bazel:repo.bzl%_envoy_repo",
+                  "attributes": {}
+                }
+              },
+              "recordedRepoMappingEntries": [
+                [
+                  "",
+                  "bazel_skylib",
+                  "bazel_skylib+"
+                ],
+                [
+                  "",
+                  "bazel_tools",
+                  "bazel_tools"
+                ],
+                [
+                  "",
+                  "cu",
+                  "+wasm_cargo+cu"
+                ],
+                [
+                  "",
+                  "envoy_toolshed",
+                  "envoy_toolshed+"
+                ],
+                [
+                  "",
+                  "rules_rust",
+                  "rules_rust+"
+                ],
+                [
+                  "rules_rust+",
+                  "bazel_tools",
+                  "bazel_tools"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
     "x86_64-linux": {
       "unusedModules": [
         "aws-c-auth-testdata",
@@ -746,8 +1028,18 @@
       ]
     },
     {
+      "url": "https://github.com/bazelbuild/rules_rust/releases/download/0.74.0/cargo-bazel-aarch64-apple-darwin",
+      "sha256": "53f6b548a29b2b4cceaf131824ff28489dfc8437ab9f5eb96fdc8500eb531a64",
+      "systems": [
+        "aarch64-darwin"
+      ]
+    },
+    {
       "url": "https://github.com/bazelbuild/rules_rust/releases/download/0.74.0/cargo-bazel-x86_64-unknown-linux-musl",
-      "sha256": "460522ed30a4ccc843cf6a91f1b17a98ef1e6447739fb8d07d532f7013512dbd"
+      "sha256": "460522ed30a4ccc843cf6a91f1b17a98ef1e6447739fb8d07d532f7013512dbd",
+      "systems": [
+        "x86_64-linux"
+      ]
     },
     {
       "url": "https://github.com/bazelbuild/rules_rust/releases/download/0.74.0/rules_rust-0.74.0.tar.gz",
@@ -974,6 +1266,19 @@
       "sha256": "a0017111e49727f54e7e0d684e69735d3ac79abe933de2aef8577b2808cbbe46",
       "ids": [
         "id-9e8ea440b6cb0eb6273c0fc58c8ecec7ac0c7fc747f49a3200a79acae4a2c5f2"
+      ]
+    },
+    {
+      "url": "https://mirror.bazel.build/bazel_java_tools/releases/java/v21.0/java_tools_darwin_arm64-v21.0.zip",
+      "mirrors": [
+        "https://github.com/bazelbuild/java_tools/releases/download/java_v21.0/java_tools_darwin_arm64-v21.0.zip"
+      ],
+      "sha256": "fcac51b9198e16bb0f3eaa583efc584cb87df9c22eb637b3e64a54d2998653ca",
+      "ids": [
+        "id-cc66319b974ff6cf6a72c4f8f108c7b7629223dd220ef6eccab82957141c1241"
+      ],
+      "systems": [
+        "aarch64-darwin"
       ]
     },
     {
