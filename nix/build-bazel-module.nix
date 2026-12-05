@@ -69,6 +69,7 @@
   bash,
   runCommand,
   writeShellScriptBin,
+  replaceVars,
   writeText,
 }:
 lib.extendMkDerivation {
@@ -211,18 +212,13 @@ lib.extendMkDerivation {
       # still name programs like perl.
       shell = runCommand "bazel-shell" { } ''
         mkdir -p $out/bin
-        for name in bash sh; do
-          cat > $out/bin/$name <<'EOF'
-        #!${lib.getExe bash}
-        case "$PATH" in
-          /no-such-path) export PATH=${toolPath} ;;
-          *${toolPath}*) ;;
-          *) export PATH=$PATH:${toolPath} ;;
-        esac
-        exec -a "$0" ${lib.getExe bash} "$@"
-        EOF
-          chmod +x $out/bin/$name
-        done
+        install -m 755 ${
+          replaceVars ./bazel-shell.sh {
+            bash = lib.getExe bash;
+            inherit toolPath;
+          }
+        } $out/bin/bash
+        ln -s bash $out/bin/sh
       '';
       tools = buildEnv {
         name = "bazel-tools";
@@ -416,45 +412,23 @@ lib.extendMkDerivation {
         # analyse the targets with network access and an empty cache, and
         # writes down what it fetched. Bazel fetches nothing after analysis.
         record = writeShellScriptBin "record-${finalAttrs.pname}" ''
-          set -euo pipefail
-          fresh=()
-          if [ "''${1:-}" = --fresh ]; then
-            fresh=(--fresh)
-            shift
-          fi
-          if [ $# != 1 ]; then
-            echo "usage: $0 [--fresh] <directory for bazel-nix.lock.json and MODULE.bazel.lock>" >&2
-            echo "--fresh ignores the unused modules of the previous recording" >&2
-            exit 1
-          fi
-          target=$(realpath "$1")
-          work=$(mktemp -d)
-          cd "$work"
-          set +u
-          source ${environment}
-          export NIX_BUILD_TOP=$work TMPDIR=$work TMP=$work TEMP=$work TEMPDIR=$work out=$work/out
-          source $stdenv/setup
-          phases="unpackPhase patchPhase" genericBuild
-          # After the setup of stdenv, which has an exit trap of its own.
-          trap 'status=$?; chmod -R u+w "$work"; if [ $status = 0 ] && [ -z "''${BAZEL_NIX_KEEP:-}" ]; then rm -rf "$work"; else echo "kept $work" >&2; fi' EXIT
-          ${setup}
-          ${lib.concatStrings (
-            lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}\n") recordEnv
-          )}
-          ${run "record"} \
-            --work "$work" --output "$target" --system ${system} "''${fresh[@]}" \
-            ${
-              lib.escapeShellArgs (
-                map (name: "--target=${name}") finalAttrs.bazelTargets
-                ++ map (name: "--keep=${name}") usedModules
-                ++ map (name: "--add=${name}") extraUnusedModules
-                ++ map (name: "--file=${name}") recordedFiles
-                ++ lib.optional (cargoDeps != [ ]) "--provided=${crates}"
-              )
-            } \
-            -- "''${bazelArgs[@]}" ${
-              lib.escapeShellArgs (fixedOverrides ++ toolchainFlags ++ finalAttrs.bazelFlags)
-            }
+          ${lib.toShellVars {
+            recordEnvironment = environment;
+            recordSystem = system;
+            recordTooling = lib.getExe bazelNixTooling;
+            recordVariables = lib.mapAttrsToList (name: value: "${name}=${value}") recordEnv;
+            recordArgs =
+              map (name: "--target=${name}") finalAttrs.bazelTargets
+              ++ map (name: "--keep=${name}") usedModules
+              ++ map (name: "--add=${name}") extraUnusedModules
+              ++ map (name: "--file=${name}") recordedFiles
+              ++ lib.optional (cargoDeps != [ ]) "--provided=${crates}";
+            recordFlags = fixedOverrides ++ toolchainFlags ++ finalAttrs.bazelFlags;
+          }}
+          recordSetup() {
+            ${setup}
+          }
+          source ${./record.sh}
         '';
       };
     };
