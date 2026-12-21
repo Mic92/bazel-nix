@@ -68,6 +68,8 @@ rec {
     {
       "rules_rust++rust+rust_${os}_${cpu}__${triple}__stable_tools" = repo;
       "rules_rust++rust_host_tools+rust_host_tools" = repo;
+      "rules_rust++rust+rust_${os}__stable__cargo" = repo;
+      "rules_rust++rust+rust_${os}_${cpu}__stable__cargo" = repo;
     };
 
   # Laid out like the release archives rules_rust unpacks. Takes a set
